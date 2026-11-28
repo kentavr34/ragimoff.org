@@ -22,6 +22,8 @@ from term_fix import fix_text
 D = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MAP = {"freud-aforizmlar": "freud-aphor", "freud-fliesse-mektublari": "freud-fliess", "phoenix-era": "era-feniksa",
        "shizofreniya": "pandemia-bezumiya"}
+# у отдельной книги афоризмов источник («— Kitab N, «…»») стоит на сайте подписью <footer>, в базе — в конце абзаца
+STRIP_TAIL = {"freud-aforizmlar": re.compile(r"\s+—\s+Kitab \d+, «.*$")}
 BLOCK = re.compile(r"<(p|h[1-6]|td|th)(\s[^>]*)?>(.*?)</\1>", re.S)
 LI = re.compile(r"<(li)(\s[^>]*)?>(.*?)</li>", re.S)
 TOK = re.compile(r"(<[^>]+>)")
@@ -133,18 +135,21 @@ def db_items(J, lang, path_hint):
     for a, s, k, x in J.get("extra", []):
         extra.setdefault(a, []).append(x)
     out = []
-    has_fn = any(r[2] == "footnote" for r in J["paras"])
+    # сноска: вид footnote (тома GW) или абзац, начинающийся «[N] » (книги, загруженные из Word вне серии)
+    FN_HEAD = re.compile(r"^\s*\[\d+\]\s")
+    has_fn = any(r[2] == "footnote" or FN_HEAD.match(r[5] or "") for r in J["paras"])
     for pid, o, kind, bt, lv, x in J["paras"]:
         for y in [x] + extra.get(pid, []):
             if not y or not y.strip():
                 continue
             y = norm(y)
+            is_note = kind == "footnote" or bool(FN_HEAD.match(y))
             if has_fn:              # номер сноски на сайте — отдельной разметкой, в тексте его нет
                 # в базе сноска начинается номером «[1]» или распознанным «¹)» = «i)» — на сайте номер отдельной ссылкой
-                y = re.sub(r"^(\[\d+\]|[il1¹]\))\s*", "", y) if kind == "footnote" else NOTE_MARK.sub("", y)
+                y = re.sub(r"^(\[\d+\]|[il1¹]\))\s*", "", y) if is_note else NOTE_MARK.sub("", y)
             if lang == "az":
                 y = fix_text(y, path=path_hint)[0]
-            out.append({"pid": pid, "kind": kind, "t": y, "note": kind == "footnote"})
+            out.append({"pid": pid, "kind": kind, "t": y, "note": is_note})
     return out
 
 
@@ -218,6 +223,9 @@ def main():
     J = json.load(open(os.path.join(src, f"{MAP.get(book, book)}__{lang}.json"), encoding="utf-8"))
     S, texts = site_blocks(book, lang)
     B = db_items(J, lang, os.path.join(D, "books", book, lang, "x.html"))
+    if book in STRIP_TAIL:
+        for b in B:
+            b["t"] = STRIP_TAIL[book].sub("", b["t"])
     anchors, pairs = align(S, B)
     pm_s = {i: j for i, j in pairs}; pm_b = {j: i for i, j in pairs}
     changed = 0
