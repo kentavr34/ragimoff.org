@@ -1,13 +1,13 @@
 /* test/11 — прототип книжного магазина (shop.html) и страницы книги (book.html?b=<id>).
    Каталог — data/shop/index.<lang>.json (собирает _tools/build_shop.py из действующего магазина /books/, который не меняется).
    Чтение и заказ ведут в действующий магазин: корзина и оплата остаются там. Рама — chrome.js, стили — site.css (раздел SHP). */
-import { initChrome, esc, ARR } from './chrome.js?v=11291314';
+import { initChrome, esc, ARR } from './chrome.js?v=11300055';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11131215', kind = document.body.dataset.kind, cache = {};
 const bid = new URLSearchParams((location.search || window.__Q || '')).get('b') || '';
-import { ORD } from './shop-order.js?v=11291314';
-import { fixImg } from './blocks.js?v=11291314';
+import { ORD } from './shop-order.js?v=11300055';
+import { fixImg } from './blocks.js?v=11300055';
 let turn = 0, filter = (location.hash || '').replace('#', '') || 'all';          /* shop.html#freud — каталог сразу на нужном авторе */
 
 async function load(lang) {
@@ -42,7 +42,12 @@ const acts = (it, lang) => { const T = ct(lang), o = ORD.items[it.ord || it.id];
 const AMZ = { 'klinik-psixiatriya': 'B0HSQ4FZ9Y', 'shizofreniya': 'B0HSQ4F6C2', 'virus-viny': 'B0HSNX72B6', 'phoenix-era': 'B0HCCRYQQ6' };
 const AMZ_T = { az: 'Amazon Kindle-da pulsuz fraqment', ru: 'Бесплатный фрагмент в Amazon Kindle', en: 'Free Kindle sample on Amazon', tr: 'Amazon Kindle’da ücretsiz örnek' };
 const amz = (it, lang) => AMZ[it.id] ? `<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>` : '';
-const btns = (it, d, lang) => `<div class="shp__btns">${it.read || it.closed ? '' : `<span class="shp__soon">${esc(d.u.soon)}</span>`}${acts(it, lang)}${amz(it, lang)}<p class="shp__cart"></p></div>`;
+/* 30.11.2026 (мост №64 от pr): у учебника — открытая глава на сайте (/cp/read/, английский текст Kindle-издания) и покупка
+   на Amazon через короткий адрес со счётчиком переходов (/cp/?s=book — метка источника «страница книги»). */
+const CPX = { az: ['Pulsuz fəsil saytda (ingiliscə)', 'Amazon-da alın'], ru: ['Бесплатная глава на сайте (на английском)', 'Купить на Amazon'],
+  en: ['Read a free chapter on this site', 'Get the book on Amazon'], tr: ['Sitede ücretsiz bölüm (İngilizce)', 'Amazon’dan satın alın'] };
+const cpx = (it, lang) => it.id === 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="/cp/read/">${esc((CPX[lang] || CPX.en)[0])} →</a></p><p class="shp__amz"><a href="/cp/?s=book" target="_blank" rel="noopener">${esc((CPX[lang] || CPX.en)[1])} ↗</a></p>` : '';
+const btns = (it, d, lang) => `<div class="shp__btns">${it.read || it.closed ? '' : `<span class="shp__soon">${esc(d.u.soon)}</span>`}${acts(it, lang)}${cpx(it, lang)}${amz(it, lang)}<p class="shp__cart"></p></div>`;
 
 /* ЕДИНАЯ КАРТОЧКА КНИГИ: обложка, название, сведения, цена, две кнопки. Одна на все книги каталога и на блок «Другие книги» —
    изменение здесь меняет вид всех книг сразу. Малые тексты (несколько страниц) выводятся строкой без обложки. */
