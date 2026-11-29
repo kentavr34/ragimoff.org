@@ -1,11 +1,11 @@
 /* test/11 — общая «рама» внутренних страниц: шапка, меню, тема, язык, соцсети, подвал. Тексты — из content.js, стили — из site.css.
    Страница передаёт onRender(t, L, lang): он вызывается при загрузке и при каждой смене языка. */
-import { initTop } from './totop.js?v=11282328';
-import { T, LINKS3 as LINKS } from './content.js?v=11282328';
-import { PROGRAMS } from './programs.js?v=11282328';
-import { initStats } from './stats.js?v=11282328';
-import { initApp } from './app.js?v=11282328';
-import { initSeo, switchLang } from './seo.js?v=11282328';
+import { initTop } from './totop.js?v=11291141';
+import { T, LINKS3 as LINKS } from './content.js?v=11291141';
+import { PROGRAMS } from './programs.js?v=11291141';
+import { initStats } from './stats.js?v=11291141';
+import { initApp } from './app.js?v=11291141';
+import { initSeo, switchLang } from './seo.js?v=11291141';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -22,11 +22,12 @@ export function initChrome({ home = 'index.html', onRender }) {
     const t = T[lang], L = LINKS(lang);
     document.documentElement.lang = lang;
     const groups = [
-      { k: 'spec', href: home + '#spec', sub: t.spec.p.map((p, i) => [L.spec[i], p.n]) },
+      /* 29.11.2026 (слово Кенана): первый раздел — «О нас»: специалисты, блог, контакты; «Перевод» из меню убран */
+      { k: 'about', href: home + '#spec', sub: t.spec.p.map((p, i) => [L.spec[i], p.n]).concat([[L.blogAll || 'blog.html', t.nav.blog], [L.contact, t.nav.contact]]) },
       { k: 'books', href: L.shop || home + '#books', sub: t.books.b.map((b, i) => [L.books[i], b.t]).concat(L.shop && t.books.allBooks ? [[L.shop, t.books.allBooks]] : []) },
       { k: 'edu', href: 'program.html', sub: PROGRAMS.order.map(s => [progUrl(s), PROGRAMS.items[s][lang].title]) },
       { k: 'cons', href: 'consult.html?c=index', sub: t.cons.t.map((x, i) => [L.cons[i], x[0]]) },
-      { k: 'corp', href: L.corp || 'corporate.html', sub: (t.corp.t || []).map(x => [L.corp || 'corporate.html', x]) }, { k: 'blog', href: L.blogAll || 'blog.html', sub: [] }, { k: 'tr', href: 'https://translate.ragimoff.org/', sub: [], ext: 1 }, { k: 'contact', href: L.contact, sub: [] },
+      { k: 'corp', href: L.corp || 'corporate.html', sub: (t.corp.t || []).map(x => [L.corp || 'corporate.html', x]) },
     ];
     $('#nav').innerHTML = groups.map(g => `<div class="nav__i"><a class="nav__l" href="${g.href}"${g.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(t.nav[g.k])}${g.sub.length ? CHEV : ''}</a>${g.sub.length ? `<div class="nav__dd">${g.sub.map(s => `<a href="${s[0]}">${esc(s[1])}</a>`).join('')}</div>` : ''}</div>`).join('');
     $('#mobIn').innerHTML = `<div class="mob__lg" role="group" aria-label="${esc((t.a11y && t.a11y.lang) || 'Language')}">${['az', 'ru', 'en'].map(k => `<button type="button" data-lang-btn="${k}" aria-pressed="${String(k === lang)}">${k.toUpperCase()}</button>`).join('')}</div><a class="btn mob__cta" href="#reg">${esc(t.nav.cta)}</a>` + groups.map(g => `<div class="mob__g"><div class="mob__row"><a class="mob__big" href="${g.href}"${g.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(t.nav[g.k])}</a>${g.sub.length ? `<button class="mob__tog" type="button" aria-label="+">${CHEV.replace('<svg', '<svg width="14" height="14"')}</button>` : ''}</div>${g.sub.length ? `<div class="mob__sub">${g.sub.map(s => `<a href="${s[0]}">${esc(s[1])}</a>`).join('')}</div>` : ''}</div>`).join('');
