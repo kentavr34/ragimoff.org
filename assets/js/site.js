@@ -1,12 +1,12 @@
 /* test/11 — главная: отрисовка из content.js, герой на кадрах, лента программ, книги в объёме, мифы, меню. */
-import { initTop } from './totop.js?v=11291141';
-import { T, LINKS3 as LINKS } from './content.js?v=11291141';
-import { regRender, regOpen } from './reg.js?v=11291141';
-import { initLight } from './light.js?v=11291141';
-import { initStats } from './stats.js?v=11291141';
-import { initApp } from './app.js?v=11291141';
-import { initAlign } from './align.js?v=11291141';
-import { initSeo, switchLang } from './seo.js?v=11291141';
+import { initTop } from './totop.js?v=11291314';
+import { T, LINKS3 as LINKS } from './content.js?v=11291314';
+import { regRender, regOpen } from './reg.js?v=11291314';
+import { initLight } from './light.js?v=11291314';
+import { initStats } from './stats.js?v=11291314';
+import { initApp } from './app.js?v=11291314';
+import { initAlign } from './align.js?v=11291314';
+import { initSeo, switchLang } from './seo.js?v=11291314';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
