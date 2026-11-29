@@ -213,7 +213,7 @@ footer{border-top:1px solid var(--line);font:13px/1.5 system-ui,sans-serif;color
 </div>
 </section>
 </main>
-<footer><div class="wrap">© 2026 Kenan Ragimoff · <a href="/en/">ragimoff.org</a> · The chapter is published for information; it is not a substitute for clinical judgement.</div></footer>
+<footer><div class="wrap">© 2026 Kenan Ragimoff · <a href="/en/">ragimoff.org</a> · <a href="/crosswalk/">ICD-11 / ICD-10 / DSM-5-TR crosswalk</a> · The chapter is published for information; it is not a substitute for clinical judgement.</div></footer>
 </body>
 </html>
 """ % {"TITLE": html.escape(TITLE), "DESC": html.escape(DESC), "CHAPTER": CHAPTER, "WORDS": words, "AMZ": AMZ,

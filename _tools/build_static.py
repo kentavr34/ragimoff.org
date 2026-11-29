@@ -23,6 +23,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 D = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(D)
 SITE = "https://ragimoff.org"
+STANDALONE = ["/crosswalk/", "/cp/read/"]   # отдельные страницы (EN): таблица МКБ-11/МКБ-10/DSM-5-TR и открытая глава учебника
 BASE = os.environ.get("BASE", "http://localhost:8812/")
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PORT = 9398
@@ -447,6 +448,8 @@ def build_maps(pages, chapters):
     for slug, lang, langs in allu:
         alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, url_of(slug, l)) for l in langs)
         x.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>" % (url_of(slug, lang), day, alts))
+    for u in STANDALONE:                         # отдельные английские страницы вне системы языков (30.11.2026, мост №64/№65)
+        x.append("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, day))
     x.append("</urlset>\n")
     write("sitemap.xml", "\n".join(x))
     robots = ("# robots.txt — ragimoff.org (13.11.2026): сайт открыт для поисковиков и ИИ-моделей\n"

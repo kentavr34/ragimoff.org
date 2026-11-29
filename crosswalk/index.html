@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICD-11 to DSM-5-TR and ICD-10 Crosswalk — Mental Disorders Code Table</title>
+<meta name="description" content="Free searchable crosswalk of 104 mental, behavioural and neurodevelopmental disorders: ICD-11 codes mapped to ICD-10 and DSM-5-TR (ICD-10-CM) codes, from the textbook Clinical Psychiatry by Kenan Ragimoff, MD.">
+<link rel="canonical" href="https://ragimoff.org/crosswalk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ICD-11 ↔ ICD-10 ↔ DSM-5-TR crosswalk for mental disorders">
+<meta property="og:description" content="Free searchable crosswalk of 104 mental, behavioural and neurodevelopmental disorders: ICD-11 codes mapped to ICD-10 and DSM-5-TR (ICD-10-CM) codes, from the textbook Clinical Psychiatry by Kenan Ragimoff, MD.">
+<meta property="og:url" content="https://ragimoff.org/crosswalk/">
+<meta property="og:image" content="https://ragimoff.org/assets/img/books/covers/klinik-en.jpg?v=1130">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ICD-11 to DSM-5-TR and ICD-10 Crosswalk — Mental Disorders Code Table", "description": "Free searchable crosswalk of 104 mental, behavioural and neurodevelopmental disorders: ICD-11 codes mapped to ICD-10 and DSM-5-TR (ICD-10-CM) codes, from the textbook Clinical Psychiatry by Kenan Ragimoff, MD.", "url": "https://ragimoff.org/crosswalk/", "inLanguage": "en", "about": [{"@type": "Thing", "name": "ICD-11"}, {"@type": "Thing", "name": "ICD-10"}, {"@type": "Thing", "name": "DSM-5-TR"}], "isPartOf": {"@type": "Book", "name": "Clinical Psychiatry: Diagnostic and Treatment Standards", "author": {"@type": "Person", "name": "Kenan Ragimoff", "honorificSuffix": "MD"}, "url": "https://www.amazon.com/dp/B0HSQ4FZ9Y"}}</script>
+<script>/* просмотр страницы — счётчик без личных данных (метка xwalk, источник ?s=) */
+(function(){try{var s=(new URLSearchParams(location.search).get('s')||'direct').replace(/[^\w-]/g,'').slice(0,24);var u='https://go.45-67-216-36.sslip.io/hit?k=xwalk&s='+encodeURIComponent(s);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u;}catch(e){}})();</script>
+<!-- Собрано _tools/build_crosswalk.py из закреплённой карты DX_MAP.tsv (sha256 8bc08eeb51a898bc). Не править вручную. -->
+<style>
+:root{--bg:#f7f5f0;--ink:#1d2430;--mut:#5b6573;--line:#ddd7cb;--acc:#1f4e8c;--accbg:#e8eef7;--card:#fff;--hl:#fff2b8}
+@media (prefers-color-scheme:dark){:root{--bg:#10161f;--ink:#e6e9ee;--mut:#9aa4b2;--line:#2a3442;--acc:#8fb6ff;--accbg:#182436;--card:#151d29;--hl:#4a3d0c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);font-size:14px}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+header.top a{text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.04em}
+.intro{display:grid;grid-template-columns:1fr 250px;gap:32px;padding:32px 0 20px;align-items:start}
+h1{font:700 32px/1.15 Georgia,"Times New Roman",serif;margin:0 0 12px}
+.lead{margin:0 0 10px;font-size:16px}.small{color:var(--mut);font-size:13px;margin:0 0 6px}
+.book{background:var(--accbg);border-radius:10px;padding:16px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
+.book img{width:72px;height:auto;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.book b{display:block;font:700 16px/1.2 Georgia,serif}.book span{display:block;font-size:12px;color:var(--mut);margin:2px 0 8px}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:6px}
+@media (prefers-color-scheme:dark){.btn{color:#0d1420}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.bar input{width:100%;font:16px system-ui,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.bar input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mut)}
+.jump{display:flex;gap:6px;flex-wrap:wrap}.jump a{text-decoration:none;font-size:12px;padding:2px 7px;border:1px solid var(--line);border-radius:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;background:var(--card)}
+thead th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:10px;border-bottom:2px solid var(--line);width:33.3%}
+tr.gh th{text-align:left;padding:18px 10px 8px;font:700 16px/1.3 Georgia,serif;background:var(--bg);border-bottom:1px solid var(--line)}
+tr.gh th span{font:600 12px/1 system-ui,sans-serif;color:var(--acc);letter-spacing:.06em;margin-right:6px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td .c{display:block;font:600 13px/1.3 ui-monospace,Consolas,monospace;color:var(--acc)}
+td .n{display:block;font-size:14px}
+tr:target td,tr.hit td{background:var(--hl)}
+.none{display:none;padding:24px 0;color:var(--mut)}
+.notes{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 10px;font-size:13px;color:var(--mut)}
+.notes h2{font:700 18px/1.3 Georgia,serif;color:var(--ink);margin:0 0 10px}.notes p{margin:0 0 8px}
+.end{background:var(--accbg);border-radius:10px;padding:20px;margin:18px 0}
+.end p{margin:0 0 12px;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mut);padding:18px 0 40px}
+@media (max-width:760px){.jump{display:none}.intro{grid-template-columns:1fr;gap:18px;padding:22px 0 12px}h1{font-size:25px}
+ thead{display:none}table,tbody,tr,td{display:block;width:100%}tr.gh th{display:block}
+ tr:not(.gh){border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:3px 8px;display:grid;grid-template-columns:78px 1fr;gap:8px}
+ td:before{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+ td:nth-child(1):before{content:"ICD-11"}td:nth-child(2):before{content:"ICD-10"}td:nth-child(3):before{content:"DSM-5-TR"}
+ td .c{display:inline}td .n{display:block;grid-column:2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/en/">RAGIMOFF.ORG</a><a href="/cp/?s=xwalk">Clinical Psychiatry on Amazon ↗</a></div></header>
+<main class="wrap">
+<div class="intro">
+<div>
+<h1>ICD-11 to DSM-5-TR and ICD-10 crosswalk for mental disorders</h1>
+<p class="lead">A free, searchable code table for clinicians: 104 mental, behavioural and neurodevelopmental disorders of ICD-11 Chapter 6 (with related sleep-wake and sexual health conditions), each matched to its ICD-10 category and its DSM-5-TR diagnosis with the ICD-10-CM code.</p>
+<p class="small">Search by any code (6A70, F32, F41.1) or by name (depression, PTSD, insomnia). DSM-5-TR is shown with its ICD-10-CM codes.</p>
+</div>
+<aside class="book">
+<img src="/assets/img/books/covers/klinik-en.jpg?v=1130" alt="Clinical Psychiatry — cover" width="640" height="960">
+<div><b>Clinical Psychiatry</b><span>Diagnostic and Treatment Standards · Kenan Ragimoff, MD</span><a class="btn" href="/cp/?s=xwalk">Get the book on Amazon</a></div>
+</aside>
+</div>
+<div class="bar">
+<input id="q" type="search" placeholder="Search a code or a diagnosis — e.g. 6A70, F41.1, bipolar" aria-label="Search the crosswalk" autocomplete="off">
+<div class="meta"><span id="cnt">104 disorders</span><nav class="jump" aria-label="ICD-11 blocks"><a href="#ch-6A00">6A00–6A0Z</a><a href="#ch-6A20">6A20–6A2Z</a><a href="#ch-6A40">6A40–6A4Z</a><a href="#ch-6A60">6A60–6A8Z</a><a href="#ch-6B00">6B00–6B0Z</a><a href="#ch-6B20">6B20–6B2Z</a><a href="#ch-6B40">6B40–6B4Z</a><a href="#ch-6B60">6B60–6B6Z</a><a href="#ch-6B80">6B80–6B8Z</a><a href="#ch-6C00">6C00–6C0Z</a><a href="#ch-6C20">6C20–6C2Z</a><a href="#ch-6C40">6C40–6C5Z</a><a href="#ch-6C70">6C70–6C7Z</a><a href="#ch-6C90">6C90–6C9Z</a><a href="#ch-6D10">6D10–6D1Z</a><a href="#ch-6D30">6D30–6D3Z</a><a href="#ch-6D50">6D50–6D5Z</a><a href="#ch-6D70">6D70–6D8Z</a><a href="#ch-6E20">6E20–6E2Z</a><a href="#ch-6E40">6E40</a><a href="#ch-6E60">6E60–6E6Z</a><a href="#ch-7A00">7A00–7B2Z</a><a href="#ch-HA00">HA00–HA2Z</a></nav></div>
+</div>
+<table id="t">
+<thead><tr><th>ICD-11 (WHO)</th><th>ICD-10 (WHO)</th><th>DSM-5-TR (APA)</th></tr></thead>
+<tbody class="g" id="ch-6A00"><tr class="gh"><th colspan="3"><span>6A00–6A0Z</span> Neurodevelopmental Disorders</th></tr>
+<tr id="6A00" data-k=""><td><b class="c">6A00</b><span class="n">Disorders of intellectual development</span></td><td><b class="c">F70–F79</b><span class="n">Mental retardation</span></td><td><b class="c">F70–F73</b><span class="n">Intellectual Developmental Disorder (Intellectual Disability)</span></td></tr>
+<tr id="6A01" data-k=""><td><b class="c">6A01</b><span class="n">Developmental speech or language disorders</span></td><td><b class="c">F80</b><span class="n">Specific developmental disorders of speech and language</span></td><td><b class="c">F80.2</b><span class="n">Language Disorder</span></td></tr>
+<tr id="6A02" data-k="asd autism"><td><b class="c">6A02</b><span class="n">Autism spectrum disorder</span></td><td><b class="c">F84.0</b><span class="n">Childhood autism</span></td><td><b class="c">F84.0</b><span class="n">Autism Spectrum Disorder</span></td></tr>
+<tr id="6A03" data-k=""><td><b class="c">6A03</b><span class="n">Developmental learning disorder</span></td><td><b class="c">F81</b><span class="n">Specific developmental disorders of scholastic skills</span></td><td><b class="c">F81.0</b><span class="n">Specific Learning Disorder, With Impairment in Reading</span></td></tr>
+<tr id="6A04" data-k=""><td><b class="c">6A04</b><span class="n">Developmental motor coordination disorder</span></td><td><b class="c">F82</b><span class="n">Specific developmental disorder of motor function</span></td><td><b class="c">F82</b><span class="n">Developmental Coordination Disorder</span></td></tr>
+<tr id="6A05" data-k="adhd"><td><b class="c">6A05</b><span class="n">Attention deficit hyperactivity disorder</span></td><td><b class="c">F90.0</b><span class="n">Disturbance of activity and attention</span></td><td><b class="c">F90.0–F90.2</b><span class="n">Attention-Deficit/Hyperactivity Disorder</span></td></tr>
+<tr id="6A06" data-k=""><td><b class="c">6A06</b><span class="n">Stereotyped movement disorder</span></td><td><b class="c">F98.4</b><span class="n">Stereotyped movement disorders</span></td><td><b class="c">F98.4</b><span class="n">Stereotypic Movement Disorder</span></td></tr>
+<tr id="8A050" data-k="tourette tics"><td><b class="c">8A05.0</b><span class="n">Primary tics or tic disorders</span></td><td><b class="c">F95.2</b><span class="n">Combined vocal and multiple motor tic disorder [de la Tourette]</span></td><td><b class="c">F95.2</b><span class="n">Tourette’s Disorder (and other tic disorders F95.0–F95.1)</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6A20"><tr class="gh"><th colspan="3"><span>6A20–6A2Z</span> Schizophrenia or Other Primary Psychotic Disorders</th></tr>
+<tr id="6A20" data-k="schizophrenia psychosis"><td><b class="c">6A20</b><span class="n">Schizophrenia</span></td><td><b class="c">F20</b><span class="n">Schizophrenia</span></td><td><b class="c">F20.9</b><span class="n">Schizophrenia</span></td></tr>
+<tr id="6A21" data-k="schizophrenia psychosis"><td><b class="c">6A21</b><span class="n">Schizoaffective disorder</span></td><td><b class="c">F25</b><span class="n">Schizoaffective disorders</span></td><td><b class="c">F25.0–F25.1</b><span class="n">Schizoaffective Disorder</span></td></tr>
+<tr id="6A22" data-k="schizophrenia psychosis"><td><b class="c">6A22</b><span class="n">Schizotypal disorder</span></td><td><b class="c">F21</b><span class="n">Schizotypal disorder</span></td><td><b class="c">F21</b><span class="n">Schizotypal Personality Disorder</span></td></tr>
+<tr id="6A23" data-k="tourette tics schizophrenia psychosis"><td><b class="c">6A23</b><span class="n">Acute and transient psychotic disorder</span></td><td><b class="c">F23</b><span class="n">Acute and transient psychotic disorders</span></td><td><b class="c">F23</b><span class="n">Brief Psychotic Disorder</span></td></tr>
+<tr id="6A24" data-k=""><td><b class="c">6A24</b><span class="n">Delusional disorder</span></td><td><b class="c">F22</b><span class="n">Persistent delusional disorders</span></td><td><b class="c">F22</b><span class="n">Delusional Disorder</span></td></tr>
+<tr id="6A25" data-k="tourette tics schizophrenia psychosis"><td><b class="c">6A25</b><span class="n">Symptomatic manifestations of primary psychotic disorders</span></td><td><b class="c">—</b><span class="n">No ICD-10 equivalent</span></td><td><b class="c">F29</b><span class="n">Unspecified Schizophrenia Spectrum and Other Psychotic Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6A40"><tr class="gh"><th colspan="3"><span>6A40–6A4Z</span> Catatonia</th></tr>
+<tr id="6A40" data-k=""><td><b class="c">6A40</b><span class="n">Catatonia associated with another mental disorder</span></td><td><b class="c">F06.1</b><span class="n">Organic catatonic disorder</span></td><td><b class="c">F06.1</b><span class="n">Catatonia Associated With Another Mental Disorder (Catatonia Specifier)</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6A60"><tr class="gh"><th colspan="3"><span>6A60–6A8Z</span> Mood Disorders</th></tr>
+<tr id="6A60" data-k="bipolar mania"><td><b class="c">6A60</b><span class="n">Bipolar type I disorder</span></td><td><b class="c">F31</b><span class="n">Bipolar affective disorder</span></td><td><b class="c">F31.1x</b><span class="n">Bipolar I Disorder, Current or Most Recent Episode Manic</span></td></tr>
+<tr id="6A61" data-k="bipolar mania"><td><b class="c">6A61</b><span class="n">Bipolar type II disorder</span></td><td><b class="c">F31</b><span class="n">Bipolar affective disorder</span></td><td><b class="c">F31.81</b><span class="n">Bipolar II Disorder</span></td></tr>
+<tr id="6A62" data-k=""><td><b class="c">6A62</b><span class="n">Cyclothymic disorder</span></td><td><b class="c">F34.0</b><span class="n">Cyclothymia</span></td><td><b class="c">F34.0</b><span class="n">Cyclothymic Disorder</span></td></tr>
+<tr id="6A70" data-k="mdd depression"><td><b class="c">6A70</b><span class="n">Single episode depressive disorder</span></td><td><b class="c">F32</b><span class="n">Depressive episode</span></td><td><b class="c">F32.x</b><span class="n">Major Depressive Disorder, Single Episode</span></td></tr>
+<tr id="6A71" data-k="mdd depression"><td><b class="c">6A71</b><span class="n">Recurrent depressive disorder</span></td><td><b class="c">F33</b><span class="n">Recurrent depressive disorder</span></td><td><b class="c">F33.x</b><span class="n">Major Depressive Disorder, Recurrent Episode</span></td></tr>
+<tr id="6A72" data-k="mdd depression"><td><b class="c">6A72</b><span class="n">Dysthymic disorder</span></td><td><b class="c">F34.1</b><span class="n">Dysthymia</span></td><td><b class="c">F34.1</b><span class="n">Persistent Depressive Disorder</span></td></tr>
+<tr id="GA3441" data-k="pmdd"><td><b class="c">GA34.41</b><span class="n">Premenstrual dysphoric disorder</span></td><td><b class="c">N94</b><span class="n">Pain and other conditions associated with female genital organs and menstrual cycle</span></td><td><b class="c">F32.81</b><span class="n">Premenstrual Dysphoric Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6B00"><tr class="gh"><th colspan="3"><span>6B00–6B0Z</span> Anxiety or Fear-related Disorders</th></tr>
+<tr id="6B00" data-k="gad"><td><b class="c">6B00</b><span class="n">Generalised anxiety disorder</span></td><td><b class="c">F41.1</b><span class="n">Generalized anxiety disorder</span></td><td><b class="c">F41.1</b><span class="n">Generalized Anxiety Disorder</span></td></tr>
+<tr id="6B01" data-k="panic"><td><b class="c">6B01</b><span class="n">Panic disorder</span></td><td><b class="c">F41.0</b><span class="n">Panic disorder [episodic paroxysmal anxiety]</span></td><td><b class="c">F41.0</b><span class="n">Panic Disorder</span></td></tr>
+<tr id="6B02" data-k=""><td><b class="c">6B02</b><span class="n">Agoraphobia</span></td><td><b class="c">F40.0</b><span class="n">Agoraphobia</span></td><td><b class="c">F40.00</b><span class="n">Agoraphobia</span></td></tr>
+<tr id="6B03" data-k=""><td><b class="c">6B03</b><span class="n">Specific phobia</span></td><td><b class="c">F40.2</b><span class="n">Specific (isolated) phobias</span></td><td><b class="c">F40.2xx</b><span class="n">Specific Phobia</span></td></tr>
+<tr id="6B04" data-k=""><td><b class="c">6B04</b><span class="n">Social anxiety disorder</span></td><td><b class="c">F40.1</b><span class="n">Social phobias</span></td><td><b class="c">F40.10</b><span class="n">Social Anxiety Disorder</span></td></tr>
+<tr id="6B05" data-k=""><td><b class="c">6B05</b><span class="n">Separation anxiety disorder</span></td><td><b class="c">F93.0</b><span class="n">Separation anxiety disorder of childhood</span></td><td><b class="c">F93.0</b><span class="n">Separation Anxiety Disorder</span></td></tr>
+<tr id="6B06" data-k=""><td><b class="c">6B06</b><span class="n">Selective mutism</span></td><td><b class="c">F94.0</b><span class="n">Elective mutism</span></td><td><b class="c">F94.0</b><span class="n">Selective Mutism</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6B20"><tr class="gh"><th colspan="3"><span>6B20–6B2Z</span> Obsessive-compulsive or related Disorders</th></tr>
+<tr id="6B20" data-k="ocd"><td><b class="c">6B20</b><span class="n">Obsessive-compulsive disorder</span></td><td><b class="c">F42</b><span class="n">Obsessive-compulsive disorder</span></td><td><b class="c">F42.2</b><span class="n">Obsessive-Compulsive Disorder</span></td></tr>
+<tr id="6B21" data-k="bdd"><td><b class="c">6B21</b><span class="n">Body dysmorphic disorder</span></td><td><b class="c">F45.2</b><span class="n">Hypochondriacal disorder</span></td><td><b class="c">F45.22</b><span class="n">Body Dysmorphic Disorder</span></td></tr>
+<tr id="6B22" data-k="ocd"><td><b class="c">6B22</b><span class="n">Olfactory reference disorder</span></td><td><b class="c">F42.8</b><span class="n">Other obsessive-compulsive disorders</span></td><td><b class="c">F42.8</b><span class="n">Other Specified Obsessive-Compulsive and Related Disorder (Olfactory Reference Syndrome)</span></td></tr>
+<tr id="6B23" data-k=""><td><b class="c">6B23</b><span class="n">Hypochondriasis</span></td><td><b class="c">F45.2</b><span class="n">Hypochondriacal disorder</span></td><td><b class="c">F45.21</b><span class="n">Illness Anxiety Disorder</span></td></tr>
+<tr id="6B24" data-k=""><td><b class="c">6B24</b><span class="n">Hoarding disorder</span></td><td><b class="c">F63.8</b><span class="n">Other habit and impulse disorders</span></td><td><b class="c">F42.3</b><span class="n">Hoarding Disorder</span></td></tr>
+<tr id="6B25" data-k=""><td><b class="c">6B25</b><span class="n">Body-focused repetitive behaviour disorders</span></td><td><b class="c">F63.3</b><span class="n">Trichotillomania</span></td><td><b class="c">F63.3 / F42.4</b><span class="n">Trichotillomania (Hair-Pulling Disorder) / Excoriation (Skin-Picking) Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6B40"><tr class="gh"><th colspan="3"><span>6B40–6B4Z</span> Disorders specifically associated with Stress</th></tr>
+<tr id="6B40" data-k="ptsd"><td><b class="c">6B40</b><span class="n">Post traumatic stress disorder</span></td><td><b class="c">F43.1</b><span class="n">Post-traumatic stress disorder</span></td><td><b class="c">F43.10</b><span class="n">Posttraumatic Stress Disorder</span></td></tr>
+<tr id="6B41" data-k="ptsd"><td><b class="c">6B41</b><span class="n">Complex post traumatic stress disorder</span></td><td><b class="c">F62.0</b><span class="n">Enduring personality change after catastrophic experience</span></td><td><b class="c">F43.10</b><span class="n">Posttraumatic Stress Disorder (no separate DSM-5-TR category)</span></td></tr>
+<tr id="6B42" data-k=""><td><b class="c">6B42</b><span class="n">Prolonged grief disorder</span></td><td><b class="c">F43</b><span class="n">Reaction to severe stress, and adjustment disorders</span></td><td><b class="c">F43.81</b><span class="n">Prolonged Grief Disorder</span></td></tr>
+<tr id="6B43" data-k=""><td><b class="c">6B43</b><span class="n">Adjustment disorder</span></td><td><b class="c">F43.2</b><span class="n">Adjustment disorders</span></td><td><b class="c">F43.2x</b><span class="n">Adjustment Disorder</span></td></tr>
+<tr id="6B44" data-k=""><td><b class="c">6B44</b><span class="n">Reactive attachment disorder</span></td><td><b class="c">F94.1</b><span class="n">Reactive attachment disorder of childhood</span></td><td><b class="c">F94.1</b><span class="n">Reactive Attachment Disorder</span></td></tr>
+<tr id="6B45" data-k=""><td><b class="c">6B45</b><span class="n">Disinhibited social engagement disorder</span></td><td><b class="c">F94.2</b><span class="n">Disinhibited attachment disorder of childhood</span></td><td><b class="c">F94.2</b><span class="n">Disinhibited Social Engagement Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6B60"><tr class="gh"><th colspan="3"><span>6B60–6B6Z</span> Dissociative Disorders</th></tr>
+<tr id="6B60" data-k=""><td><b class="c">6B60</b><span class="n">Dissociative neurological symptom disorder</span></td><td><b class="c">F44.4–F44.7</b><span class="n">Dissociative motor and sensory disorders</span></td><td><b class="c">F44.4–F44.7</b><span class="n">Functional Neurological Symptom Disorder (Conversion Disorder)</span></td></tr>
+<tr id="6B61" data-k=""><td><b class="c">6B61</b><span class="n">Dissociative amnesia</span></td><td><b class="c">F44.0</b><span class="n">Dissociative amnesia</span></td><td><b class="c">F44.0</b><span class="n">Dissociative Amnesia</span></td></tr>
+<tr id="6B64" data-k="did"><td><b class="c">6B64</b><span class="n">Dissociative identity disorder</span></td><td><b class="c">F44.8</b><span class="n">Other dissociative [conversion] disorders (including multiple personality disorder; note that F44.81 is an ICD-10-CM code and does not exist in the original WHO ICD-10, which uses F44.8)</span></td><td><b class="c">F44.81</b><span class="n">Dissociative Identity Disorder</span></td></tr>
+<tr id="6B65" data-k="did tourette tics"><td><b class="c">6B65</b><span class="n">Partial dissociative identity disorder</span></td><td><b class="c">F48.9</b><span class="n">Neurotic disorder, unspecified</span></td><td><b class="c">F44.89</b><span class="n">Other Specified Dissociative Disorder</span></td></tr>
+<tr id="6B66" data-k=""><td><b class="c">6B66</b><span class="n">Depersonalization-derealization disorder</span></td><td><b class="c">F48.1</b><span class="n">Depersonalization-derealization syndrome</span></td><td><b class="c">F48.1</b><span class="n">Depersonalization/Derealization Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6B80"><tr class="gh"><th colspan="3"><span>6B80–6B8Z</span> Feeding or Eating Disorders</th></tr>
+<tr id="6B80" data-k="anorexia"><td><b class="c">6B80</b><span class="n">Anorexia Nervosa</span></td><td><b class="c">F50.0</b><span class="n">Anorexia nervosa</span></td><td><b class="c">F50.0x</b><span class="n">Anorexia Nervosa</span></td></tr>
+<tr id="6B81" data-k="bulimia"><td><b class="c">6B81</b><span class="n">Bulimia Nervosa</span></td><td><b class="c">F50.2</b><span class="n">Bulimia nervosa</span></td><td><b class="c">F50.2</b><span class="n">Bulimia Nervosa</span></td></tr>
+<tr id="6B82" data-k="bed"><td><b class="c">6B82</b><span class="n">Binge eating disorder</span></td><td><b class="c">F50.9</b><span class="n">Eating disorder, unspecified</span></td><td><b class="c">F50.810–F50.819</b><span class="n">Binge-Eating Disorder</span></td></tr>
+<tr id="6B83" data-k="arfid"><td><b class="c">6B83</b><span class="n">Avoidant-restrictive food intake disorder</span></td><td><b class="c">F50.9</b><span class="n">Eating disorder, unspecified</span></td><td><b class="c">F50.82</b><span class="n">Avoidant/Restrictive Food Intake Disorder</span></td></tr>
+<tr id="6B84" data-k=""><td><b class="c">6B84</b><span class="n">Pica</span></td><td><b class="c">F98.3</b><span class="n">Pica of infancy and childhood</span></td><td><b class="c">F98.3 / F50.83</b><span class="n">Pica</span></td></tr>
+<tr id="6B85" data-k=""><td><b class="c">6B85</b><span class="n">Rumination-regurgitation disorder</span></td><td><b class="c">F98.2</b><span class="n">Feeding disorder of infancy and childhood</span></td><td><b class="c">F98.21 / F50.84</b><span class="n">Rumination Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6C00"><tr class="gh"><th colspan="3"><span>6C00–6C0Z</span> Elimination Disorders</th></tr>
+<tr id="6C00" data-k=""><td><b class="c">6C00</b><span class="n">Enuresis</span></td><td><b class="c">F98.0</b><span class="n">Nonorganic enuresis</span></td><td><b class="c">F98.0</b><span class="n">Enuresis</span></td></tr>
+<tr id="6C01" data-k=""><td><b class="c">6C01</b><span class="n">Encopresis</span></td><td><b class="c">F98.1</b><span class="n">Nonorganic encopresis</span></td><td><b class="c">F98.1</b><span class="n">Encopresis</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6C20"><tr class="gh"><th colspan="3"><span>6C20–6C2Z</span> Disorders of Bodily Distress or Bodily Experience</th></tr>
+<tr id="6C20" data-k=""><td><b class="c">6C20</b><span class="n">Bodily distress disorder</span></td><td><b class="c">F45.0</b><span class="n">Somatization disorder</span></td><td><b class="c">F45.1</b><span class="n">Somatic Symptom Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6C40"><tr class="gh"><th colspan="3"><span>6C40–6C5Z</span> Disorders due to Substance Use or Addictive Behaviours</th></tr>
+<tr id="6C40" data-k="aud alcohol"><td><b class="c">6C40</b><span class="n">Disorders due to use of alcohol</span></td><td><b class="c">F10</b><span class="n">Mental and behavioural disorders due to use of alcohol</span></td><td><b class="c">F10.20</b><span class="n">Alcohol Use Disorder, Moderate or Severe</span></td></tr>
+<tr id="6C41" data-k=""><td><b class="c">6C41</b><span class="n">Disorders due to use of cannabis</span></td><td><b class="c">F12</b><span class="n">Mental and behavioural disorders due to use of cannabinoids</span></td><td><b class="c">F12.20</b><span class="n">Cannabis Use Disorder, Moderate or Severe</span></td></tr>
+<tr id="6C43" data-k="oud opioid"><td><b class="c">6C43</b><span class="n">Disorders due to use of opioids</span></td><td><b class="c">F11</b><span class="n">Mental and behavioural disorders due to use of opioids</span></td><td><b class="c">F11.20</b><span class="n">Opioid Use Disorder, Moderate or Severe</span></td></tr>
+<tr id="6C44" data-k=""><td><b class="c">6C44</b><span class="n">Disorders due to use of sedatives, hypnotics or anxiolytics</span></td><td><b class="c">F13</b><span class="n">Mental and behavioural disorders due to use of sedatives or hypnotics</span></td><td><b class="c">F13.20</b><span class="n">Sedative, Hypnotic, or Anxiolytic Use Disorder, Moderate or Severe</span></td></tr>
+<tr id="6C45" data-k=""><td><b class="c">6C45</b><span class="n">Disorders due to use of cocaine</span></td><td><b class="c">F14</b><span class="n">Mental and behavioural disorders due to use of cocaine</span></td><td><b class="c">F14.20</b><span class="n">Stimulant Use Disorder, Cocaine, Moderate or Severe</span></td></tr>
+<tr id="6C46" data-k=""><td><b class="c">6C46</b><span class="n">Disorders due to use of stimulants including amphetamines, methamphetamine or methcathinone</span></td><td><b class="c">F15</b><span class="n">Mental and behavioural disorders due to use of other stimulants, including caffeine</span></td><td><b class="c">F15.20</b><span class="n">Stimulant Use Disorder, Amphetamine-Type Substance, Moderate or Severe</span></td></tr>
+<tr id="6C49" data-k=""><td><b class="c">6C49</b><span class="n">Disorders due to use of hallucinogens</span></td><td><b class="c">F16</b><span class="n">Mental and behavioural disorders due to use of hallucinogens</span></td><td><b class="c">F16.20</b><span class="n">Other Hallucinogen Use Disorder, Moderate or Severe</span></td></tr>
+<tr id="6C4A" data-k=""><td><b class="c">6C4A</b><span class="n">Disorders due to use of nicotine</span></td><td><b class="c">F17</b><span class="n">Mental and behavioural disorders due to use of tobacco</span></td><td><b class="c">F17.200</b><span class="n">Tobacco Use Disorder, Moderate or Severe</span></td></tr>
+<tr id="6C50" data-k="gambling"><td><b class="c">6C50</b><span class="n">Gambling disorder</span></td><td><b class="c">F63.0</b><span class="n">Pathological gambling</span></td><td><b class="c">F63.0</b><span class="n">Gambling Disorder</span></td></tr>
+<tr id="6C51" data-k=""><td><b class="c">6C51</b><span class="n">Gaming disorder</span></td><td><b class="c">F63.8</b><span class="n">Other habit and impulse disorders</span></td><td><b class="c">—</b><span class="n">Internet Gaming Disorder (Section III, Conditions for Further Study)</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6C70"><tr class="gh"><th colspan="3"><span>6C70–6C7Z</span> Impulse Control Disorders</th></tr>
+<tr id="6C70" data-k=""><td><b class="c">6C70</b><span class="n">Pyromania</span></td><td><b class="c">F63.1</b><span class="n">Pathological fire-setting [pyromania]</span></td><td><b class="c">F63.1</b><span class="n">Pyromania</span></td></tr>
+<tr id="6C71" data-k=""><td><b class="c">6C71</b><span class="n">Kleptomania</span></td><td><b class="c">F63.2</b><span class="n">Pathological stealing [kleptomania]</span></td><td><b class="c">F63.2</b><span class="n">Kleptomania</span></td></tr>
+<tr id="6C72" data-k=""><td><b class="c">6C72</b><span class="n">Compulsive sexual behaviour disorder</span></td><td><b class="c">F52.7</b><span class="n">Excessive sexual drive</span></td><td><b class="c">—</b><span class="n">No DSM-5-TR equivalent</span></td></tr>
+<tr id="6C73" data-k="ied"><td><b class="c">6C73</b><span class="n">Intermittent explosive disorder</span></td><td><b class="c">F63.8</b><span class="n">Other habit and impulse disorders</span></td><td><b class="c">F63.81</b><span class="n">Intermittent Explosive Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6C90"><tr class="gh"><th colspan="3"><span>6C90–6C9Z</span> Disruptive Behaviour or Dissocial Disorders</th></tr>
+<tr id="6C90" data-k="odd"><td><b class="c">6C90</b><span class="n">Oppositional defiant disorder</span></td><td><b class="c">F91.3</b><span class="n">Oppositional defiant disorder</span></td><td><b class="c">F91.3</b><span class="n">Oppositional Defiant Disorder</span></td></tr>
+<tr id="6C91" data-k=""><td><b class="c">6C91</b><span class="n">Conduct-dissocial disorder</span></td><td><b class="c">F91</b><span class="n">Conduct disorders</span></td><td><b class="c">F91.1</b><span class="n">Conduct Disorder, Childhood-Onset Type</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6D10"><tr class="gh"><th colspan="3"><span>6D10–6D1Z</span> Personality Disorders and related Traits</th></tr>
+<tr id="6D10" data-k=""><td><b class="c">6D10</b><span class="n">Personality disorder</span></td><td><b class="c">F60.9</b><span class="n">Personality disorder, unspecified</span></td><td><b class="c">F60.9</b><span class="n">Unspecified Personality Disorder</span></td></tr>
+<tr id="6D11" data-k="bpd"><td><b class="c">6D11</b><span class="n">Prominent personality traits or patterns</span></td><td><b class="c">—</b><span class="n">No ICD-10 equivalent</span></td><td><b class="c">F60.3</b><span class="n">Borderline Personality Disorder (matches only the 6D11.5 borderline pattern qualifier)</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6D30"><tr class="gh"><th colspan="3"><span>6D30–6D3Z</span> Paraphilic Disorders</th></tr>
+<tr id="6D30" data-k="tourette tics"><td><b class="c">6D30</b><span class="n">Exhibitionistic disorder</span></td><td><b class="c">F65.2</b><span class="n">Exhibitionism</span></td><td><b class="c">F65.2</b><span class="n">Exhibitionistic Disorder</span></td></tr>
+<tr id="6D31" data-k="tourette tics"><td><b class="c">6D31</b><span class="n">Voyeuristic disorder</span></td><td><b class="c">F65.3</b><span class="n">Voyeurism</span></td><td><b class="c">F65.3</b><span class="n">Voyeuristic Disorder</span></td></tr>
+<tr id="6D32" data-k=""><td><b class="c">6D32</b><span class="n">Pedophilic disorder</span></td><td><b class="c">F65.4</b><span class="n">Paedophilia</span></td><td><b class="c">F65.4</b><span class="n">Pedophilic Disorder</span></td></tr>
+<tr id="6D33" data-k=""><td><b class="c">6D33</b><span class="n">Coercive sexual sadism disorder</span></td><td><b class="c">F65.5</b><span class="n">Sadomasochism</span></td><td><b class="c">F65.52</b><span class="n">Sexual Sadism Disorder</span></td></tr>
+<tr id="6D34" data-k="tourette tics"><td><b class="c">6D34</b><span class="n">Frotteuristic disorder</span></td><td><b class="c">F65.8</b><span class="n">Other disorders of sexual preference</span></td><td><b class="c">F65.81</b><span class="n">Frotteuristic Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6D50"><tr class="gh"><th colspan="3"><span>6D50–6D5Z</span> Factitious Disorders</th></tr>
+<tr id="6D50" data-k=""><td><b class="c">6D50</b><span class="n">Factitious disorder imposed on self</span></td><td><b class="c">F68.1</b><span class="n">Intentional production or feigning of symptoms or disabilities, either physical or psychological [factitious disorder]</span></td><td><b class="c">F68.10</b><span class="n">Factitious Disorder Imposed on Self</span></td></tr>
+<tr id="6D51" data-k=""><td><b class="c">6D51</b><span class="n">Factitious disorder imposed on another</span></td><td><b class="c">F68.1</b><span class="n">Intentional production or feigning of symptoms or disabilities, either physical or psychological [factitious disorder]</span></td><td><b class="c">F68.A</b><span class="n">Factitious Disorder Imposed on Another</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6D70"><tr class="gh"><th colspan="3"><span>6D70–6D8Z</span> Neurocognitive Disorders</th></tr>
+<tr id="6D70" data-k="aud alcohol"><td><b class="c">6D70</b><span class="n">Delirium</span></td><td><b class="c">F05</b><span class="n">Delirium, not induced by alcohol and other psychoactive substances</span></td><td><b class="c">F05</b><span class="n">Delirium</span></td></tr>
+<tr id="6D71" data-k="dementia"><td><b class="c">6D71</b><span class="n">Mild neurocognitive disorder</span></td><td><b class="c">F06.7</b><span class="n">Mild cognitive disorder</span></td><td><b class="c">etiological code + F06.70–F06.71; G31.84 only for possible or unknown etiology (coding update, October 2022)</b><span class="n">Mild Neurocognitive Disorder</span></td></tr>
+<tr id="6D72" data-k="aud alcohol dementia tourette tics"><td><b class="c">6D72</b><span class="n">Amnestic disorder</span></td><td><b class="c">F04</b><span class="n">Organic amnesic syndrome, not induced by alcohol and other psychoactive substances</span></td><td><b class="c">F02.A0–F02.C4, coded after the underlying medical condition (coding update, October 2022)</b><span class="n">Major Neurocognitive Disorder Due to Another Medical Condition (amnestic presentation)</span></td></tr>
+<tr id="6D80" data-k="dementia"><td><b class="c">6D80</b><span class="n">Dementia due to Alzheimer disease</span></td><td><b class="c">F00</b><span class="n">Dementia in Alzheimer disease</span></td><td><b class="c">G30.9 + F02.A0–F02.C4 (major, probable; A/B/C = mild/moderate/severe; coding update, October 2022; formerly F02.80/F02.81)</b><span class="n">Major Neurocognitive Disorder Due to Alzheimer’s Disease</span></td></tr>
+<tr id="6D81" data-k="dementia"><td><b class="c">6D81</b><span class="n">Dementia due to cerebrovascular disease</span></td><td><b class="c">F01</b><span class="n">Vascular dementia</span></td><td><b class="c">F01.A– (mild), F01.B– (moderate), F01.C– (severe), e.g., F01.A0 without behavioral disturbance (coding update, October 2022; formerly F01.50/F01.51)</b><span class="n">Major Vascular Neurocognitive Disorder</span></td></tr>
+<tr id="6D82" data-k="dementia"><td><b class="c">6D82</b><span class="n">Dementia due to Lewy body disease</span></td><td><b class="c">F02</b><span class="n">Dementia in other diseases classified elsewhere</span></td><td><b class="c">G31.83 + F02.A0–F02.C4 (major) / G31.83 + F06.70–F06.71 (mild) (coding update, October 2022)</b><span class="n">Major or Mild Neurocognitive Disorder With Lewy Bodies</span></td></tr>
+<tr id="6D83" data-k="dementia"><td><b class="c">6D83</b><span class="n">Frontotemporal dementia</span></td><td><b class="c">F02.0</b><span class="n">Dementia in Pick disease</span></td><td><b class="c">G31.09 + F02.A0–F02.C4 (major) / G31.09 + F06.70–F06.71 (mild) (coding update, October 2022)</b><span class="n">Major or Mild Frontotemporal Neurocognitive Disorder</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6E20"><tr class="gh"><th colspan="3"><span>6E20–6E2Z</span> Mental or Behavioural Disorders associated with Pregnancy, Childbirth or the Puerperium</th></tr>
+<tr id="6E20" data-k="schizophrenia psychosis"><td><b class="c">6E20</b><span class="n">Mental or behavioural disorders associated with pregnancy, childbirth or the puerperium, without psychotic symptoms</span></td><td><b class="c">F53</b><span class="n">Mental and behavioural disorders associated with the puerperium, not elsewhere classified</span></td><td><b class="c">—</b><span class="n">Peripartum onset specifier (no separate DSM-5-TR category)</span></td></tr>
+<tr id="6E21" data-k="tourette tics schizophrenia psychosis"><td><b class="c">6E21</b><span class="n">Mental or behavioural disorders associated with pregnancy, childbirth or the puerperium, with psychotic symptoms</span></td><td><b class="c">F53</b><span class="n">Mental and behavioural disorders associated with the puerperium, not elsewhere classified</span></td><td><b class="c">F23</b><span class="n">Brief Psychotic Disorder with onset during pregnancy or within 4 weeks postpartum</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6E40"><tr class="gh"><th colspan="3"><span>6E40</span> Psychological and Behavioural Factors</th></tr>
+<tr id="6E40" data-k=""><td><b class="c">6E40</b><span class="n">Psychological or behavioural factors affecting disorders or diseases classified elsewhere</span></td><td><b class="c">F54</b><span class="n">Psychological and behavioural factors associated with disorders or diseases classified elsewhere</span></td><td><b class="c">F54</b><span class="n">Psychological Factors Affecting Other Medical Conditions</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-6E60"><tr class="gh"><th colspan="3"><span>6E60–6E6Z</span> Secondary Mental or Behavioural Syndromes associated with Disorders or Diseases classified elsewhere</th></tr>
+<tr id="6E61" data-k="tourette tics schizophrenia psychosis"><td><b class="c">6E61</b><span class="n">Secondary psychotic syndrome</span></td><td><b class="c">F06.2</b><span class="n">Organic delusional [schizophrenia-like] disorder</span></td><td><b class="c">F06.2</b><span class="n">Psychotic Disorder Due to Another Medical Condition, With Delusions</span></td></tr>
+<tr id="6E62" data-k="mdd depression"><td><b class="c">6E62</b><span class="n">Secondary mood syndrome</span></td><td><b class="c">F06.3</b><span class="n">Organic mood [affective] disorders</span></td><td><b class="c">F06.3x</b><span class="n">Depressive Disorder Due to Another Medical Condition</span></td></tr>
+<tr id="6E63" data-k=""><td><b class="c">6E63</b><span class="n">Secondary anxiety syndrome</span></td><td><b class="c">F06.4</b><span class="n">Organic anxiety disorder</span></td><td><b class="c">F06.4</b><span class="n">Anxiety Disorder Due to Another Medical Condition</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-7A00"><tr class="gh"><th colspan="3"><span>7A00–7B2Z</span> Sleep-wake Disorders</th></tr>
+<tr id="7A00" data-k="insomnia"><td><b class="c">7A00</b><span class="n">Chronic insomnia</span></td><td><b class="c">F51.0</b><span class="n">Nonorganic insomnia</span></td><td><b class="c">F51.01</b><span class="n">Insomnia Disorder</span></td></tr>
+<tr id="7A20" data-k=""><td><b class="c">7A20</b><span class="n">Narcolepsy</span></td><td><b class="c">G47.4</b><span class="n">Narcolepsy and cataplexy</span></td><td><b class="c">G47.4xx</b><span class="n">Narcolepsy</span></td></tr>
+<tr id="7A41" data-k=""><td><b class="c">7A41</b><span class="n">Obstructive sleep apnoea</span></td><td><b class="c">G47.3</b><span class="n">Sleep apnoea</span></td><td><b class="c">G47.33</b><span class="n">Obstructive Sleep Apnea Hypopnea</span></td></tr>
+<tr id="7A21" data-k=""><td><b class="c">7A21–7A26</b><span class="n">Hypersomnolence disorders</span></td><td><b class="c">F51.1</b><span class="n">Nonorganic hypersomnia</span></td><td><b class="c">F51.11</b><span class="n">Hypersomnolence Disorder</span></td></tr>
+<tr id="7A60" data-k=""><td><b class="c">7A60–7A65</b><span class="n">Circadian rhythm sleep-wake disorders</span></td><td><b class="c">G47.2</b><span class="n">Disorders of the sleep-wake schedule</span></td><td><b class="c">G47.20–G47.24, G47.26</b><span class="n">Circadian Rhythm Sleep-Wake Disorders (delayed, advanced, irregular, non-24-hour, shift work types)</span></td></tr>
+</tbody>
+<tbody class="g" id="ch-HA00"><tr class="gh"><th colspan="3"><span>HA00–HA2Z</span> Sexual Health</th></tr>
+<tr id="HA00" data-k=""><td><b class="c">HA00</b><span class="n">Hypoactive sexual desire dysfunction</span></td><td><b class="c">F52.0</b><span class="n">Lack or loss of sexual desire</span></td><td><b class="c">F52.0 / F52.22</b><span class="n">Male Hypoactive Sexual Desire Disorder / Female Sexual Interest/Arousal Disorder</span></td></tr>
+<tr id="HA011" data-k=""><td><b class="c">HA01.1</b><span class="n">Male erectile dysfunction</span></td><td><b class="c">F52.2</b><span class="n">Failure of genital response</span></td><td><b class="c">F52.21</b><span class="n">Erectile Disorder</span></td></tr>
+<tr id="HA020" data-k=""><td><b class="c">HA02.0</b><span class="n">Anorgasmia</span></td><td><b class="c">F52.3</b><span class="n">Orgasmic dysfunction</span></td><td><b class="c">F52.31 / F52.32</b><span class="n">Female Orgasmic Disorder / Delayed Ejaculation</span></td></tr>
+<tr id="HA030" data-k=""><td><b class="c">HA03.0</b><span class="n">Male early ejaculation</span></td><td><b class="c">F52.4</b><span class="n">Premature ejaculation</span></td><td><b class="c">F52.4</b><span class="n">Premature (Early) Ejaculation</span></td></tr>
+<tr id="HA20" data-k=""><td><b class="c">HA20</b><span class="n">Sexual pain-penetration disorder</span></td><td><b class="c">F52.5</b><span class="n">Nonorganic vaginismus</span></td><td><b class="c">F52.6</b><span class="n">Genito-Pelvic Pain/Penetration Disorder</span></td></tr>
+<tr id="HA40" data-k=""><td><b class="c">HA40</b><span class="n">Aetiological considerations in sexual dysfunctions and sexual pain disorders</span></td><td><b class="c">—</b><span class="n">No ICD-10 equivalent</span></td><td><b class="c">—</b><span class="n">—</span></td></tr>
+</tbody>
+</table>
+<p class="none" id="none">Nothing found. Try a shorter code (F32) or another name.</p>
+<div class="end">
+<p><strong>Codes are where diagnosis starts.</strong> For each of these disorders <em>Clinical Psychiatry</em> gives diagnostic criteria under ICD-11 and DSM-5-TR, differential diagnosis, assessment scales, treatment standards and prognosis.</p>
+<a class="btn" href="/cp/?s=xwalk">Get the book on Amazon</a> &nbsp; <a href="/cp/read/?s=xwalk">or read a free chapter</a>
+</div>
+<section class="notes">
+<h2>Sources and how the table was built</h2>
+<p><b>ICD-11</b> — WHO ICD-11 for Mortality and Morbidity Statistics (MMS), English titles.</p>
+<p><b>ICD-10</b> — WHO ICD-10 (2019). The category is the one ICD-10 itself names in its inclusion terms; otherwise the category given by the official WHO ICD-11 → ICD-10 mapping tables (release 2025-01).</p>
+<p><b>DSM-5-TR</b> — American Psychiatric Association, DSM-5-TR (2022) diagnosis names; codes are ICD-10-CM (CMS, FY2026) with APA coding updates 2022–2025.</p>
+<p>One row = one disorder as described in the textbook; a dash means the classification has no separate category. The table is for orientation and education; always confirm a code for clinical records and billing in the current official classification.</p>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Kenan Ragimoff · <a href="/en/">ragimoff.org</a> · <a href="/cp/read/">Free chapter: Mood disorders</a></div></footer>
+<script>
+(function(){
+  var q=document.getElementById('q'),rows=[].slice.call(document.querySelectorAll('#t tbody tr:not(.gh)')),groups=[].slice.call(document.querySelectorAll('#t tbody.g')),cnt=document.getElementById('cnt'),none=document.getElementById('none'),N=rows.length;
+  var norm=function(s){return s.toLowerCase().replace(/[.\s–—-]+/g,'');};
+  rows.forEach(function(r){r._t=(r.textContent+' '+(r.getAttribute('data-k')||'')).toLowerCase();r._c=norm(r.textContent);});
+  function run(){
+    var v=q.value.trim().toLowerCase(),c=norm(v),shown=0;
+    rows.forEach(function(r){var ok=!v||r._t.indexOf(v)>=0||(c.length>1&&r._c.indexOf(c)>=0);r.style.display=ok?'':'none';r.classList.toggle('hit',!!v&&ok);if(ok)shown++;});
+    groups.forEach(function(g){var any=[].some.call(g.querySelectorAll('tr:not(.gh)'),function(r){return r.style.display!=='none';});g.style.display=any?'':'none';});
+    cnt.textContent=v?(shown+' of '+N+' disorders'):(N+' disorders');none.style.display=shown?'none':'block';
+    try{history.replaceState(null,'',v?('?q='+encodeURIComponent(q.value.trim())):location.pathname);}catch(e){}
+  }
+  q.addEventListener('input',run);
+  try{var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run();}}catch(e){}
+})();
+</script>
+</body>
+</html>
