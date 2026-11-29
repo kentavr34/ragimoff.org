@@ -140,6 +140,8 @@ page = """<!doctype html>
 <meta property="og:url" content="https://ragimoff.org/cp/read/">
 <meta property="og:image" content="https://ragimoff.org/assets/img/books/covers/klinik-en.jpg?v=1130">
 <link rel="icon" href="/favicon.ico">
+<script>/* просмотр главы — тот же счётчик без личных данных (метка cpread, источник ?s=) */
+(function(){try{var s=(new URLSearchParams(location.search).get('s')||'direct').replace(/[^\\w-]/g,'').slice(0,24);var u='https://go.45-67-216-36.sslip.io/hit?k=cpread&s='+encodeURIComponent(s);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u;}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Clinical Psychiatry: Diagnostic and Treatment Standards","author":{"@type":"Person","name":"Kenan Ragimoff","honorificSuffix":"MD"},"inLanguage":"en","bookFormat":"https://schema.org/EBook","image":"https://ragimoff.org/assets/img/books/covers/klinik-en.jpg?v=1130","url":"https://www.amazon.com/dp/B0HSQ4FZ9Y"}</script>
 <!-- Собрано _tools/build_cp_sample.py из Kindle-издания (не править вручную). Глава: %(CHAPTER)s, слов: %(WORDS)d. -->
 <style>
