@@ -41,7 +41,10 @@ const acts = (it, lang) => { const T = ct(lang), o = ORD.items[it.ord || it.id];
    ASIN — из KDP (D:\Projects\PR\books\ОЖИДАЮТ_ВЫХОДА.md). Phoenix Era — добавлен 29.11.2026 после выхода Kindle. */
 const AMZ = { 'klinik-psixiatriya': 'B0HSQ4FZ9Y', 'shizofreniya': 'B0HSQ4F6C2', 'virus-viny': 'B0HSNX72B6', 'phoenix-era': 'B0HCCRYQQ6' };
 const AMZ_T = { az: 'Amazon Kindle-da pulsuz fraqment', ru: 'Бесплатный фрагмент в Amazon Kindle', en: 'Free Kindle sample on Amazon', tr: 'Amazon Kindle’da ücretsiz örnek' };
-const amz = (it, lang) => AMZ[it.id] ? `<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>` : '';
+/* 30.11.2026 (мост №111 от pr): у книг с Kindle — ещё и прямая ссылка на покупку (amazon.com/dp/ASIN); учебник покупается через /cp/ (cpx). */
+const AMZB_T = { az: 'Amazon-da alın', ru: 'Купить на Amazon', en: 'Get the book on Amazon', tr: 'Amazon’dan satın alın' };
+const amzBuy = (it, lang) => AMZ[it.id] && it.id !== 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="https://www.amazon.com/dp/${AMZ[it.id]}" target="_blank" rel="noopener">${esc(AMZB_T[lang] || AMZB_T.en)} ↗</a></p>` : '';
+const amz = (it, lang) => AMZ[it.id] ? `${amzBuy(it, lang)}<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>` : '';
 /* 30.11.2026 (мост №64 от pr): у учебника — открытая глава на сайте (/cp/read/, английский текст Kindle-издания) и покупка
    на Amazon через короткий адрес со счётчиком переходов (/cp/?s=book — метка источника «страница книги»). */
 const CPX = { az: ['Pulsuz fəsil saytda (ingiliscə)', 'Amazon-da alın'], ru: ['Бесплатная глава на сайте (на английском)', 'Купить на Amazon'],
