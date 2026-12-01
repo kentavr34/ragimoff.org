@@ -10,7 +10,7 @@ export const ORD = {
    "p": "30 ₼"
   },
   "shizofreniya": {
-   "o": "Şizofreniya. Cinnət pandemiyası",
+   "o": "Cinnət pandemiyası",
    "p": "30 ₼"
   },
   "phoenix-era": {

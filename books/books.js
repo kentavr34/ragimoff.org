@@ -350,7 +350,7 @@
      на сервере (epoint_routes.py, _MY_BOOK_KEYS). */
   var MY_BOOK_KEYS = ['klinik psixiatriya', 'клиническая психиатрия', 'clinical psychiatry', 'klinik psikiyatri',
                       'günahkarlıq virusu', 'вирус вины', 'guilt virus',
-                      'şizofreniya', 'шизофрения', 'schizophrenia',
+                      'şizofreniya', 'шизофрения', 'schizophrenia', 'cinnət pandemiyası', 'пандемия безумия', 'pandemic of madness',  /* 02.12.2026: новое название */
                       'feniks', 'феникс', 'phoenix'];
   var BUY_LANGS = [['az', 'AZ'], ['ru', 'RU'], ['en', 'EN']];
 

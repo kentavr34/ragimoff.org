@@ -35,7 +35,12 @@ CLOSED_READ = {("virus-viny", "en"), ("shizofreniya", "en"), ("klinik-psixiatriy
 
 
 # названия книг на английском пишутся по правилам заглавия (как на обложке и в каталоге)
-TITLE_FIX = {("virus-viny", "en"): "The Guilt Virus", ("shizofreniya", "en"): "Schizophrenia. A Pandemic of Madness"}
+TITLE_FIX = {("virus-viny", "en"): "The Guilt Virus", ("shizofreniya", "en"): "A Pandemic of Madness",
+             # 02.12.2026, слово Кенана: «шизофрения» из названия убрана на всех языках (база истины ещё со старым титулом)
+             ("shizofreniya", "az"): "Cinnət pandemiyası", ("shizofreniya", "ru"): "Пандемия безумия"}
+# подзаголовок «Пандемии безумия» — как у EN на Amazon (слово Кенана 23.11.2026)
+SUB_FIX = {("shizofreniya", "az"): "Psixi pozuntuların müalicəsi prizmasından insan cinnətinin tarixi", ("shizofreniya", "ru"): "История человеческого безумия через призму лечения психических расстройств",
+           ("shizofreniya", "en"): "A History of Human Madness Through the Lens of Treating Mental Illness"}
 
 
 def finish(P):
@@ -43,6 +48,9 @@ def finish(P):
     for (b, l), t in TITLE_FIX.items():
         if P["id"] == b and l in P.get("t", {}):
             P["t"][l] = t
+    for (b, l), t in SUB_FIX.items():
+        if P["id"] == b and isinstance(P.get("sub"), dict):
+            P["sub"][l] = t
     if P["id"] in OWN:
         P["coverKey"] = OWN[P["id"]]
         P["cover"] = ""
