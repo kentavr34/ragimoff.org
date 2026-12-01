@@ -44,7 +44,10 @@ const AMZ_T = { az: 'Amazon Kindle-da pulsuz fraqment', ru: 'Бесплатны�
 /* 30.11.2026 (мост №111 от pr): у книг с Kindle — ещё и прямая ссылка на покупку (amazon.com/dp/ASIN); учебник покупается через /cp/ (cpx). */
 const AMZB_T = { az: 'Amazon-da alın', ru: 'Купить на Amazon', en: 'Get the book on Amazon', tr: 'Amazon’dan satın alın' };
 const amzBuy = (it, lang) => AMZ[it.id] && it.id !== 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="https://www.amazon.com/dp/${AMZ[it.id]}" target="_blank" rel="noopener">${esc(AMZB_T[lang] || AMZB_T.en)} ↗</a></p>` : '';
-const amz = (it, lang) => AMZ[it.id] ? `${amzBuy(it, lang)}<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>` : '';
+/* 01.12.2026 (мост №255 от pr): у учебника на EN — второе Kindle-издание, DSM-5-TR (ASIN B0H4DVYLDZ). */
+const AMZ_DSM = { 'klinik-psixiatriya': 'B0H4DVYLDZ' };
+const amzDsm = (it, lang) => AMZ_DSM[it.id] && lang === 'en' ? `<p class="shp__amz"><a href="https://www.amazon.com/dp/${AMZ_DSM[it.id]}" target="_blank" rel="noopener">DSM-5-TR edition on Amazon Kindle ↗</a></p>` : '';
+const amz = (it, lang) => AMZ[it.id] ? `${amzBuy(it, lang)}<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>${amzDsm(it, lang)}` : '';
 /* 30.11.2026 (мост №64 от pr): у учебника — открытая глава на сайте (/cp/read/, английский текст Kindle-издания) и покупка
    на Amazon через короткий адрес со счётчиком переходов (/cp/?s=book — метка источника «страница книги»). */
 const CPX = { az: ['Pulsuz fəsil saytda (ingiliscə)', 'Amazon-da alın'], ru: ['Бесплатная глава на сайте (на английском)', 'Купить на Amazon'],
