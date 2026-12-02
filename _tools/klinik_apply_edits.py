@@ -14,7 +14,7 @@ rows = list(csv.DictReader(io.open(sys.argv[1], encoding="utf-8"), delimiter="\t
 files = {}
 for lang in ("az", "ru", "en", "tr"):
     for f in sorted(glob.glob("books/klinik-psixiatriya/%s/*.html" % lang)):
-        files[f] = io.open(f, encoding="utf-8").read()
+        files[f.replace("\\", "/")] = io.open(f, encoding="utf-8").read()  # Windows: glob даёт «\» — к «/» (03.12.2026)
 orig = dict(files)
 rep, stat = [], {}
 
