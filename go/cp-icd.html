@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical Psychiatry (ICD-11) — Amazon</title>
+<link rel="canonical" href="https://www.amazon.com/dp/B0HSQ2719Y">
+<noscript><meta http-equiv="refresh" content="0;url=https://www.amazon.com/dp/B0HSQ2719Y"></noscript>
+<style>body{font:16px/1.5 Georgia,serif;margin:18vh auto;max-width:34rem;padding:0 1rem;color:#333;text-align:center}a{color:#8a6d2b}</style>
+</head><body>
+<p>Clinical Psychiatry (ICD-11)</p>
+<p><a id="go" href="https://www.amazon.com/dp/B0HSQ2719Y">Amazon &rarr;</a></p>
+<script>
+(function () {
+  var BOOK = "cp-icd", MAIN = "B0HSQ2719Y", KINDLE = "B0HSQ4FZ9Y";
+  var q = new URLSearchParams(location.search);
+  var ch = (q.get("s") || q.get("utm_source") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "direct";
+  var asin = (q.get("f") === "kindle" && KINDLE) ? KINDLE : MAIN;
+  var url = "https://www.amazon.com/dp/" + asin;
+  document.getElementById("go").href = url;
+  try {
+    if (/(^|\.)ragimoff\.org$/.test(location.hostname) && !navigator.webdriver) {
+      var rid = function () { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); };
+      var vid = "", sid = "";
+      try { vid = localStorage.getItem("rgm_vid") || ""; if (!vid) { vid = rid(); localStorage.setItem("rgm_vid", vid); } } catch (e) { vid = rid(); }
+      try { sid = sessionStorage.getItem("rgm_sid") || rid(); } catch (e) { sid = rid(); }
+      var ev = [{ t: "click", v: vid, s: sid, p: "/go/" + BOOK, l: "", r: document.referrer || "", us: ch,
+                  d: innerWidth < 700 ? "mob" : innerWidth < 1100 ? "tab" : "desk", b: BOOK, x: "go:" + BOOK + ":" + asin }];
+      var body = JSON.stringify(ev), api = "https://api.ragimoff.org/api/s";
+      if (!(navigator.sendBeacon && navigator.sendBeacon(api, new Blob([body], { type: "text/plain" })))) {
+        fetch(api, { method: "POST", body: body, headers: { "Content-Type": "text/plain" }, keepalive: true, mode: "cors", credentials: "omit" }).catch(function () {});
+      }
+    }
+  } catch (e) {}
+  location.replace(url);
+})();
+</script>
+</body></html>

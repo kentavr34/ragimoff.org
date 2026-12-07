@@ -76,6 +76,13 @@ function onClick(e) {
   if (a.matches('[data-reg]') || /#reg$/.test(h) || a.matches('.head__cta, .mob__cta')) return stat('form', { x: 'form:' + location.pathname });
   if (a.matches('[data-cart]')) return stat('cart', { x: 'cart:' + a.dataset.cart });
   if (/read\.html|\/read\//.test(h)) return stat('click', { x: 'read:' + h.replace(/^\/(az|ru|en)\//, '').slice(0, 60) });
+  /* переход на Amazon со страниц сайта (поручение pr №691, 07.12.2026): какая книга (ASIN) и с какой страницы */
+  const am = h.match(/amazon\.[a-z.]+\/(?:[^?#]*\/)?(dp|sample)\/([A-Z0-9]{10})/i);
+  if (am) {
+    const kind = am[1].toLowerCase() === 'sample' ? 'amazon-sample:' : 'amazon:';
+    stat('click', { us: 'site', x: kind + am[2].toUpperCase() + ':' + location.pathname.slice(0, 60) });
+    return flush(true);
+  }
 }
 
 /* вызывать один раз на странице */
