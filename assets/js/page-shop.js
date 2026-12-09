@@ -1,13 +1,14 @@
 /* test/11 — прототип книжного магазина (shop.html) и страницы книги (book.html?b=<id>).
    Каталог — data/shop/index.<lang>.json (собирает _tools/build_shop.py из действующего магазина /books/, который не меняется).
    Чтение и заказ ведут в действующий магазин: корзина и оплата остаются там. Рама — chrome.js, стили — site.css (раздел SHP). */
-import { initChrome, esc, ARR } from './chrome.js?v=12091435';
+import { initChrome, esc, ARR } from './chrome.js?v=12091513';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11131215', kind = document.body.dataset.kind, cache = {};
 const bid = new URLSearchParams((location.search || window.__Q || '')).get('b') || '';
-import { ORD } from './shop-order.js?v=12091435';
-import { fixImg } from './blocks.js?v=12091435';
+import { ORD } from './shop-order.js?v=12091513';
+import { fixImg } from './blocks.js?v=12091513';
+import { cartRead, cartAdd } from './cart.js?v=12091513';
 let turn = 0, filter = (location.hash || '').replace('#', '') || 'all';          /* shop.html#freud — каталог сразу на нужном авторе */
 
 async function load(lang) {
@@ -22,7 +23,6 @@ const book3d = (it, lang, href) => `<a class="shp__obj${it.cov ? '' : ' shp__obj
 const url = it => 'book.html?b=' + encodeURIComponent(it.id);
 const price = (it, u) => it.price ? `<p class="shp__price"><span>${esc(u.price)}</span><b>${esc(it.price)}</b></p>` : '';
 /* корзина — общая со страницей заказа /books/ (тот же ключ в памяти браузера): здесь книга добавляется, оформление и оплата — там */
-const CKEY = 'ragimoff_cart_v1';
 const SET_OFF = 10;   /* скидка набора Фрейда, %; цену набора считает и сервер оплаты: число книг × 30 − 10 % (13.11.2026) */
 let SET_P = 0;
 const CT = {
@@ -31,9 +31,8 @@ const CT = {
   en: { read: 'Read for free', add: 'Add to cart', added: 'Added', cart: 'Cart', go: 'place the order', set: 'All of Freud’s books as one set', setN: 'books', setOld: 'instead of', setOff: 'discount', setAdd: 'Add the whole set to cart' },
 };
 const ct = lang => CT[lang] || CT.ru;
-const cartRead = () => { try { return JSON.parse(localStorage.getItem(CKEY) || '[]') || []; } catch (e) { return []; } };
-function cartAdd(o) { const a = cartRead(), x = a.find(i => i.title === o.o); if (x) x.qty = (x.qty || 1) + 1; else a.push({ title: o.o, qty: 1, price: o.p }); try { localStorage.setItem(CKEY, JSON.stringify(a)); } catch (e) {} }
-function cartNote(lang) { const n = cartRead().reduce((s2, i) => s2 + (i.qty || 1), 0), T = ct(lang); $$('.shp__cart').forEach(el => { el.innerHTML = n ? `<a class="btn btn--line btn--sm" href="/books/#sebet">${esc(T.cart)}: ${n} · ${esc(T.go)}</a>` : ''; }); }
+/* 09.12.2026: корзина — общий модуль cart.js (значок в шапке, страница cart.html) */
+function cartNote(lang) { const n = cartRead().reduce((s2, i) => s2 + (i.qty || 1), 0), T = ct(lang); $$('.shp__cart').forEach(el => { el.innerHTML = n ? `<a class="btn btn--line btn--sm" href="cart.html">${esc(T.cart)}: ${n} · ${esc(T.go)}</a>` : ''; }); }
 /* две кнопки книги: читать и в корзину — одни и те же в карточке каталога и на странице книги */
 const acts = (it, lang) => { const T = ct(lang), o = ORD.items[it.ord || it.id];
   return `<div class="shp__acts">${it.read ? `<a class="btn btn--sm" href="${esc(it.read_new || it.href)}">${esc(T.read)}</a>` : (it.closed ? `<span class="btn btn--sm btn--off" aria-disabled="true">${esc(T.read)}</span>` : '')}${o ? `<button type="button" class="btn btn--line btn--sm" data-cart="${esc(it.ord || it.id)}">${esc(T.add)}</button>` : ''}</div>`; };

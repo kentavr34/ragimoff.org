@@ -3,33 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ödəniş uğurlu oldu — RAGIMOFF</title>
+<title>Ödəniş uğurlu oldu — Doctor Ragimoff</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/books/books.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Cormorant+Garamond:wght@400;500&family=Oswald:wght@500&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-       background:#0f0f12;color:#e8e6e1;display:flex;min-height:100vh;
-       align-items:center;justify-content:center;padding:24px}
-  .pay{max-width:560px;text-align:center;background:#17171c;border:1px solid #2a2a33;
-       border-radius:18px;padding:40px 28px}
-  .pay__ico{font-size:56px;line-height:1;margin-bottom:16px}
-  .pay__t{font-size:24px;font-weight:700;margin:0 0 12px}
-  .pay__m{font-size:16px;line-height:1.6;color:#b9b6ae;margin:0 0 22px}
-  .pay__b{display:inline-block;padding:13px 26px;border-radius:12px;
-          background:#c9a227;color:#111;font-weight:700;text-decoration:none;margin:6px}
-  .pay__b--ghost{background:transparent;color:#c9a227;border:1px solid #c9a227}
-  .pay__note{font-size:13px;color:#8a8780;margin-top:20px;line-height:1.55}
+  /* 09.12.2026: оформление нового сайта (цвета и шрифты assets/css/site.css, тема «ночь») */
+  body{margin:0;background:#07090E;color:#CFC9BD;font:400 17px/1.55 Alegreya,Georgia,serif;display:flex;flex-direction:column;min-height:100vh}
+  .pay__top{padding:22px 28px}.pay__logo{font:500 20px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.22em;color:#F2EDE3;text-decoration:none}
+  .pay__logo b{color:#C9A961;font-weight:500}
+  .pay{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+  .pay__in{max-width:600px;width:100%;background:#0F131B;border:1px solid rgba(242,237,227,.13);border-radius:22px;padding:44px 34px;text-align:center}
+  .pay__ico{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:1px solid #C9A961;color:#C9A961;display:grid;place-items:center;font-size:28px}
+  .pay__t{font:400 clamp(30px,4vw,42px)/1.1 'Cormorant Garamond',Georgia,serif;color:#F2EDE3;margin:0 0 14px}
+  .pay__m{margin:0 0 26px;color:#CFC9BD}
+  .pay__b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;background:#C9A961;color:#0B0D12;
+          font:500 16px/1 Alegreya,Georgia,serif;text-decoration:none;margin:6px}
+  .pay__b:hover{background:#E6CE93}
+  .pay__b--ghost{background:transparent;color:#F2EDE3;border:1px solid rgba(201,169,97,.6)}.pay__b--ghost:hover{background:#C9A961;color:#0B0D12}
+  .pay__note{font:400 14px/1.55 Alegreya,Georgia,serif;color:#948F85;margin:22px 0 0}
 </style>
 </head>
 <body>
-  <main class="pay">
-    <div class="pay__ico">&#10004;</div>
+  <header class="pay__top"><a class="pay__logo" href="/">R<b>A</b>GIMOFF</a></header>
+  <main class="pay"><div class="pay__in">
+    <div class="pay__ico">&#10003;</div>
     <h1 class="pay__t">Ödəniş uğurlu oldu</h1>
     <p class="pay__m">Sifarişiniz qeydə alındı və ödəniş təsdiqləndi. Kitablarınız çapdan çıxarılır və ünvana çatdırılır. Operator tezliklə əlaqə saxlayacaq.</p>
     <a class="pay__b" href="/books/">Kitabxanaya qayıt</a>
     <a class="pay__b pay__b--ghost" href="/">Ana səhifə</a>
     <p class="pay__note">Sifariş GÖNDƏRİLDİKDƏN SONRA təsdiqlənir: əvvəlcə kitabı əldə edirsiniz, sonra ödəyirsiniz. Əgər bu ödənişi siz etməmisinizsə, bizimlə əlaqə saxlayın.</p>
-  </main>
+  </div></main>
+<script>window.__PAY_T = { ru: { title: 'Оплата прошла — Doctor Ragimoff', t: 'Оплата прошла успешно', m: 'Заказ зарегистрирован, оплата подтверждена. Книги печатаются и будут доставлены по адресу. Оператор скоро свяжется с вами.', b0: 'Вернуться к книгам', b1: 'Главная', n: 'Если эту оплату совершали не вы, свяжитесь с нами.' },
+  en: { title: 'Payment successful — Doctor Ragimoff', t: 'Payment successful', m: 'Your order is registered and the payment is confirmed. The books are being printed and will be delivered to your address. An operator will contact you soon.', b0: 'Back to the books', b1: 'Home', n: 'If you did not make this payment, please contact us.' } };</script>
+<script>
+/* 09.12.2026: язык страницы — тот, на котором человек смотрел сайт */
+(function () {
+  var l = 'az'; try { l = localStorage.getItem('r11_lang') || localStorage.getItem('rgm_pay_lang') || 'az'; } catch (e) {}
+  if (l !== 'ru' && l !== 'en') return;
+  document.documentElement.lang = l;
+  var T = window.__PAY_T && window.__PAY_T[l]; if (!T) return;
+  [['.pay__t', 't'], ['.pay__m', 'm'], ['.pay__note', 'n']].forEach(function (x) { var e = document.querySelector(x[0]); if (e && T[x[1]]) e.textContent = T[x[1]]; });
+  var b = document.querySelectorAll('.pay__b'); if (b[0] && T.b0) b[0].textContent = T.b0; if (b[1] && T.b1) b[1].textContent = T.b1;
+  if (T.title) document.title = T.title;
+})();
+</script>
 <script>
 /* КРУПНЫЙ ЗАКАЗ ОПЛАЧИВАЕТСЯ ЧАСТЯМИ.
    У Epoint есть предел одной операции (найден перебором: 480 ₼ проходит,
@@ -80,6 +98,7 @@
           /* банк ещё подтверждает предыдущую часть — спрашиваем снова */
           setTimeout(ask, 3000);
         } else if (d && d.ok && d.done) {
+          if (!consult && !training) { try { localStorage.removeItem('ragimoff_cart_v1'); } catch (e) {} }   /* 09.12.2026 */
           var multi = d.parts && d.parts.length > 1;
           if (box) box.textContent = consult ? nextText('consult') : training
             ? (multi && lang === 'az' ? 'Bütün hissələr ödənildi. ' : '') + nextText('training')

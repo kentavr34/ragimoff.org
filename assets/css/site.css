@@ -670,6 +670,26 @@ main, .foot { position: relative; z-index: 1; }
 .reg__pay { display: flex; flex-direction: column; gap: var(--s2); } .reg__pay .btn { white-space: normal; padding: var(--s2) var(--s3); line-height: 1.2; }
 .reg__msg { font: 500 15px/1.45 var(--f-sub); color: var(--gold-hi); } .reg__msg.is-err { color: #D0705A; } .reg__msg a { text-decoration: underline; }
 @media (max-width: 900px) { .reg__f { grid-template-columns: 1fr; } .reg__side { position: static; } }
+/* 09.12.2026 (слово Кенана): корзина в новом дизайне — значок со счётчиком в шапке каждой страницы и страница cart.html */
+.head__cart { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); color: var(--milk); flex: 0 0 auto; transition: border-color var(--t1), color var(--t1); }
+.head__cart:hover { border-color: var(--gold); color: var(--gold); }
+.head__cnt { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 var(--p4); border-radius: 99px; background: var(--gold); color: var(--on-gold); font: 600 11.5px/19px var(--f-sub); text-align: center; font-variant-numeric: tabular-nums; }
+.crt__f { margin-top: 0; }
+.crt__list { gap: 0; }
+.crt__row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto 40px; align-items: center; gap: var(--p16); padding: var(--p16) 0; border-bottom: 1px solid var(--line); }
+.crt__row:first-child { padding-top: 0; }
+.crt__cv img, .crt__ph { display: block; width: 64px; height: 96px; object-fit: cover; border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.crt__ph { display: grid; place-items: center; background: var(--layer2); color: var(--gold); font: 400 30px/1 var(--f-display); }
+.crt__t { display: flex; flex-direction: column; gap: var(--p4); min-width: 0; } .crt__t b { font: 500 18px/1.3 var(--f-read); color: var(--milk); } .crt__t span { font: 400 13.5px/1.3 var(--f-sub); color: var(--smoke); letter-spacing: .04em; }
+.crt__row .step { gap: var(--p6); } .crt__row .step__b { width: 36px; height: 36px; font-size: 18px; } .crt__row .step__v { font-size: 22px; min-width: 1.4em; }
+.crt__p { font: 400 22px/1 var(--f-display); color: var(--milk); white-space: nowrap; font-variant-numeric: lining-nums; }
+.crt__x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid transparent; color: var(--smoke); font: 400 24px/1 var(--f-sub); } .crt__x:hover { border-color: var(--line); color: var(--milk); }
+.crt__more { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--p12); padding-top: var(--p20); font: 400 15px/1.4 var(--f-sub); } .crt__more a { color: var(--gold); }
+.crt__clr { color: var(--smoke); font: 400 14px/1.4 var(--f-sub); text-decoration: underline; text-underline-offset: 3px; }
+.crt__brief { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--p6); font: 400 14.5px/1.35 var(--f-sub); color: var(--text); } .crt__brief li { display: flex; justify-content: space-between; gap: var(--p12); } .crt__brief b { color: var(--milk); font-weight: 500; white-space: nowrap; }
+.crt__note { margin-top: 0; } .crt__addr { min-height: 92px; padding-top: var(--p12); padding-bottom: var(--p12); line-height: 1.4; resize: vertical; }
+.crt__empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--p20); font: 400 20px/1.5 var(--f-read); color: var(--text); }
+@media (max-width: 760px) { .crt__row { grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--p10) var(--p12); } .crt__x { justify-self: end; } .crt__p { font-size: 20px; } .crt__cv { grid-row: span 2; } .crt__cv img, .crt__ph { width: 56px; height: 84px; } .crt__x { grid-column: 3; grid-row: 1; } .crt__row .step { grid-column: 2; } .crt__p { grid-column: 3; text-align: right; } }
 @media (max-width: 760px) { .reg__kinds { grid-template-columns: 1fr 1fr; } .reg__kind { font-size: 14px; min-height: var(--btn-h-sm); } .reg__me, .reg__files { grid-template-columns: 1fr; } .reg__main, .reg__side { padding: var(--r1); } .chip { padding: 0 var(--s2); font-size: 14.5px; } }
 
 /* ═══ подпись героя — как на действующем сайте: узкий жирный шрифт, крупнее; текст на фото выше, до кнопок — воздух (владелец, 11.11) ═══ */

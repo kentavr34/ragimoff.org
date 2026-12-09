@@ -18,13 +18,13 @@ MAP = len(sys.argv) > 1 and sys.argv[1] == "map"
 LANGS = ("az", "ru", "en", "tr")
 ROOT_FILES = {"index.html": "главная", "program.html": "программа обучения (?p=)", "specialist.html": "специалист (?s=)", "consult.html": "консультация (?c=)",
               "contact.html": "контакты", "corporate.html": "тренинги для компаний", "blog.html": "блог", "article.html": "статья (?a=)", "law.html": "переадресация на блок «Юридические основы»",
-              "shop.html": "книжный магазин", "book.html": "страница книги (?b=)", "read.html": "читалка (?b=&c=)", "test.html": "тест для студентов",
+              "shop.html": "книжный магазин (живёт по адресу /<язык>/books.html)", "cart.html": "корзина и оформление заказа книг", "book.html": "страница книги (?b=)", "read.html": "читалка (?b=&c=)", "test.html": "тест для студентов",
               "README.md": "описание проекта", "FILE_MAP.md": "карта файлов (собирается этим стражем)", ".gitignore": "что не публикуется",
               "404.html": "страница «не найдено»: переводит прежние адреса сайта на новые", "CLAUDE.md": "вводная для агента"}
 # служебные файлы корня: домен, значки, приложение, поисковики, переход с прежнего сайта
 ROOT_SERVICE = {"CNAME": "домен ragimoff.org", ".nojekyll": "публиковать как есть", "robots.txt": "правила для поисковиков", "sitemap.xml": "карта сайта (build_sitemap.py)",
                 "sw.js": "снимает сохранённые копии прежнего сайта с устройств", "favicon.ico": "значок", "app.webmanifest": "описание приложения", "site.webmanifest": "описание приложения",
-                "browserconfig.xml": "значки для Windows", "indexnow_key.txt": "ключ оповещения поисковиков", "_lang-switch.js": "нужен странице заказа книг (временно)"}
+                "browserconfig.xml": "значки для Windows", "indexnow_key.txt": "ключ оповещения поисковиков"}
 ROOT_SERVICE.update({"llms.txt": "справка о сайте для ИИ-моделей (build_static.py)"})
 ROOT_FILES.update(ROOT_SERVICE)
 ROOT_FILES.update(dict((n, "значок") for n in os.listdir(".") if n.startswith("apple-touch-icon") and n.endswith(".png")))
