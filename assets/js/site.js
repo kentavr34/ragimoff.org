@@ -1,13 +1,14 @@
 /* test/11 — главная: отрисовка из content.js, герой на кадрах, лента программ, книги в объёме, мифы, меню. */
-import { initTop } from './totop.js?v=12091513';
-import { T, LINKS3 as LINKS } from './content.js?v=12091513';
-import { regRender, regOpen } from './reg.js?v=12091513';
-import { initLight } from './light.js?v=12091513';
-import { initStats } from './stats.js?v=12091513';
-import { initApp } from './app.js?v=12091513';
-import { initAlign } from './align.js?v=12091513';
-import { initSeo, switchLang } from './seo.js?v=12091513';
-import { initCartIcon } from './cart.js?v=12091513';
+import { initTop } from './totop.js?v=12091847';
+import { T, LINKS3 as LINKS } from './content.js?v=12091847';
+import { regRender, regOpen } from './reg.js?v=12091847';
+import { initLight } from './light.js?v=12091847';
+import { initStats } from './stats.js?v=12091847';
+import { initApp } from './app.js?v=12091847';
+import { initAlign } from './align.js?v=12091847';
+import { initSeo, switchLang } from './seo.js?v=12091847';
+import { initCartIcon } from './cart.js?v=12091847';
+import { renderCal } from './cal.js?v=12091847';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -59,6 +60,7 @@ function render() {
 
   $('#progs').innerHTML = t.edu.p.map((p, i) => `<article class="pc"><span class="pc__n">0${i + 1} / 07</span><h3 class="pc__t">${esc(p.t)}</h3><p class="pc__d">${esc(p.d)}</p><div class="pc__m">${p.m.map(m => `<span>${esc(m)}</span>`).join('')}</div><p class="pc__p">${esc(p.price)}</p><a class="btn btn--line btn--sm" href="${L.prog[i]}">${esc(t.edu.more)} ${ARR}</a></article>`).join('');
 
+  try { renderCal($('#cal'), lang, L.prog || []); } catch (e) { window.__calErr = String(e && e.stack || e); }   /* расписание 2027 (09.12.2026); сбой таблицы не должен ломать главную */
   $('#topics').innerHTML = t.cons.t.map((x, i) => `<li class="topic rv" style="--d:${i * .05}s"><a href="${L.cons[i]}"><span class="topic__n">0${i + 1}</span><span class="topic__t">${esc(x[0])}</span><span class="topic__s">${esc(x[1])}</span><span class="topic__a arrow">→</span></a></li>`).join('')
     + `<li class="topic topic--other rv"><a href="${L.wa}" target="_blank" rel="noopener"><span class="topic__n">+</span><span class="topic__t">${esc(t.cons.other[0])}</span><span class="topic__s">${esc(t.cons.other[1])}</span><span class="topic__a arrow">→</span></a></li>`;   /* клиент может обратиться с любой темой */
   const cb = $('#consBtn'); cb.textContent = t.cons.cta; cb.href = '#reg'; cb.dataset.reg = 'consult'; cb.removeAttribute('target'); $('#fab').href = L.wa;

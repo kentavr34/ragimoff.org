@@ -327,7 +327,7 @@ export const PROGRAMS = {
           ['Длительность', '12 месяцев'],
           ['Объём', '864 часа: 72 ч. в месяц (36 живых + 36 видео); супервизия — 2 индивидуальные сессии в месяц'],
           ['Формат', 'Онлайн + офлайн; группы до 8 человек'],
-          ['Начало', 'Запись открыта'],
+          ['Начало', 'Январь 2027 (январь–декабрь); запись открыта'],
           ['Документ', 'Международный сертификат IPAS/BPA (проверка по QR-коду)']
         ],
         includes: [
@@ -337,6 +337,7 @@ export const PROGRAMS = {
           'Закрытая Telegram-группа практикума'
         ],
         program: [
+          { t: 'Модули 2027 года (по 3 месяца)', items: ['Психодиагностика — январь–март 2027', 'Когнитивно-поведенческая терапия — апрель–июнь 2027', 'Семейная терапия: терапия пары — июль–сентябрь 2027', 'Психоанализ — октябрь–декабрь 2027'] },
           { t: 'I квартал', items: ['Месяц 1 — Первичная оценка и сбор анамнеза · 72 ч.', 'Месяц 2 — Психодиагностика: практика тестовых батарей · 72 ч.', 'Месяц 3 — Первая сессия при расстройствах адаптации · 72 ч.'] },
           { t: 'II квартал', items: ['Месяц 4 — Работа с депрессией и нарушениями настроения · 72 ч.', 'Месяц 5 — Тревога и панические атаки: техники экспозиции · 72 ч.', 'Месяц 6 — Травма: этап стабилизации · 72 ч.'] },
           { t: 'III квартал', items: ['Месяц 7 — Семейная динамика: системный подход · 72 ч.', 'Месяц 8 — Детская психология: нарушения развития · 72 ч.', 'Месяц 9 — Расстройства личности: долгосрочная работа · 72 ч.'] },
@@ -368,7 +369,7 @@ export const PROGRAMS = {
           ['Müddət', '12 ay'],
           ['Həcm', '864 saat: ayda 72 saat (36 canlı + 36 video); superviziya — ayda 2 fərdi sessiya'],
           ['Format', 'Onlayn + əyani; maksimum 8 nəfərlik qruplar'],
-          ['Başlanğıc', 'Qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Yanvar 2027 (yanvar–dekabr); qeydiyyat açıqdır'],
           ['Sənəd', 'Beynəlxalq IPAS/BPA sertifikatı (QR kodla yoxlanılır)']
         ],
         includes: [
@@ -378,6 +379,7 @@ export const PROGRAMS = {
           'Praktikumun qapalı Telegram qrupu'
         ],
         program: [
+          { t: '2027-ci ilin modulları (hər biri 3 ay)', items: ['Psixodiaqnostika — yanvar–mart 2027', 'Koqnitiv-davranış terapiyası — aprel–iyun 2027', 'Ailə terapiyası: cütlük terapiyası — iyul–sentyabr 2027', 'Psixoanaliz — oktyabr–dekabr 2027'] },
           { t: 'I rüb', items: ['Ay 1 — İlkin qiymətləndirmə və anamnez toplama · 72 saat', 'Ay 2 — Psixodiaqnostika: test batareyası praktikası · 72 saat', 'Ay 3 — Uyğunlaşma pozuntularında ilk seans · 72 saat'] },
           { t: 'II rüb', items: ['Ay 4 — Depressiya və əhval pozuntularında iş · 72 saat', 'Ay 5 — Təşviş və panik tutmaları: ekspozisiya texnikaları · 72 saat', 'Ay 6 — Travma: stabilizasiya mərhələsi · 72 saat'] },
           { t: 'III rüb', items: ['Ay 7 — Ailə dinamikası: sistemli yanaşma · 72 saat', 'Ay 8 — Uşaq psixologiyası: inkişaf pozuntuları · 72 saat', 'Ay 9 — Şəxsiyyət pozuntuları: uzunmüddətli iş · 72 saat'] },
@@ -409,7 +411,7 @@ export const PROGRAMS = {
           ['Duration', '12 months'],
           ['Volume', '864 hours: 72 hrs per month (36 live + 36 video); supervision — 2 individual sessions per month'],
           ['Format', 'Online + offline; groups of up to 8 participants'],
-          ['Start', 'Enrolment is open'],
+          ['Start', 'January 2027 (January–December); enrolment is open'],
           ['Document', 'International IPAS/BPA certificate (verified by QR code)']
         ],
         includes: [
@@ -419,6 +421,7 @@ export const PROGRAMS = {
           'A closed Telegram group for the practicum'
         ],
         program: [
+          { t: '2027 modules (3 months each)', items: ['Psychodiagnostics — January–March 2027', 'Cognitive Behavioural Therapy — April–June 2027', 'Family therapy: couple therapy — July–September 2027', 'Psychoanalysis — October–December 2027'] },
           { t: 'Q1', items: ['Month 1 — Initial Assessment and History Taking · 72 hrs', 'Month 2 — Psychodiagnostics: Test Battery Practice · 72 hrs', 'Month 3 — First Session in Adjustment Disorders · 72 hrs'] },
           { t: 'Q2', items: ['Month 4 — Working with Depression and Mood Disorders · 72 hrs', 'Month 5 — Anxiety and Panic Attacks: Exposure Techniques · 72 hrs', 'Month 6 — Trauma: Stabilisation Phase · 72 hrs'] },
           { t: 'Q3', items: ['Month 7 — Family Dynamics: Systems Approach · 72 hrs', 'Month 8 — Child Psychology: Developmental Disorders · 72 hrs', 'Month 9 — Personality Disorders: Long-Term Work · 72 hrs'] },
@@ -456,7 +459,7 @@ export const PROGRAMS = {
           ['Длительность', '3 месяца обучения + 6 месяцев групповой супервизии'],
           ['Объём', 'Обучение: 2 раза в неделю × 2 часа; супервизия: 1 раз в неделю, 6 месяцев'],
           ['Формат', 'Очно или онлайн; видеозаписи занятий — без ограничений'],
-          ['Начало', 'Запись открыта'],
+          ['Начало', 'Январь–март 2027; запись открыта'],
           ['Документ', 'Международный сертификат IPAS']
         ],
         includes: [
@@ -495,7 +498,7 @@ export const PROGRAMS = {
           ['Müddət', '3 ay təlim + 6 ay qrupda superviziya'],
           ['Həcm', 'Təlim: həftədə 2 dəfə × 2 saat; superviziya: həftədə 1 dəfə, 6 ay'],
           ['Format', 'Əyani və ya onlayn; dərs videoyazılarına limitsiz baxış'],
-          ['Başlanğıc', 'Qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Yanvar–mart 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'Beynəlxalq IPAS sertifikatı']
         ],
         includes: [
@@ -534,7 +537,7 @@ export const PROGRAMS = {
           ['Duration', '3 months of training + 6 months of group supervision'],
           ['Volume', 'Classes: twice a week × 2 hours; supervision: weekly, 6 months'],
           ['Format', 'In person or online; class recordings available without limit'],
-          ['Start', 'Enrolment is open'],
+          ['Start', 'January–March 2027; enrolment is open'],
           ['Document', 'International IPAS certificate']
         ],
         includes: [
@@ -576,7 +579,7 @@ export const PROGRAMS = {
           ['Длительность', '3 месяца обучения + 6 месяцев групповой супервизии'],
           ["Объём", "48 часов: 2 занятия в неделю по 2 часа + 24 сессии супервизии"],
           ["Формат", "Очно или онлайн"],
-          ['Начало', 'Запись открыта'],
+          ['Начало', 'Апрель–июнь 2027; запись открыта'],
           ['Документ', 'Международный сертификат']
         ],
         includes: ["24 занятия: теория, демонстрация и практика в парах", "Рабочие бланки: дневник мыслей, концептуализация случая, иерархия экспозиции", "6 месяцев групповой супервизии на собственных случаях", "Аттестация по завершении программы"],
@@ -597,7 +600,7 @@ export const PROGRAMS = {
           ['Müddət', '3 ay təlim + 6 ay qrupda superviziya'],
           ["Həcm", "48 saat: həftədə 2 dərs, hər biri 2 saat + 24 superviziya sessiyası"],
           ["Format", "Əyani və ya onlayn"],
-          ['Başlanğıc', 'Qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Aprel–iyun 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'Beynəlxalq sertifikat']
         ],
         includes: ["24 dərs: nəzəriyyə, nümayiş və cütlərdə praktika", "İş blankları: fikir gündəliyi, keysin konseptuallaşdırılması, ekspozisiya iyerarxiyası", "Öz klinik hallarınız üzrə 6 ay qrup superviziyası", "Proqramın sonunda attestasiya"],
@@ -618,7 +621,7 @@ export const PROGRAMS = {
           ['Duration', '3 months of training + 6 months of group supervision'],
           ["Volume", "48 hours: 2 classes a week, 2 hours each + 24 supervision sessions"],
           ["Format", "In person or online"],
-          ['Start', 'Enrolment is open'],
+          ['Start', 'April–June 2027; enrolment is open'],
           ['Document', 'International certificate']
         ],
         includes: ["24 classes: theory, demonstration and practice in pairs", "Worksheets: thought record, case conceptualisation, exposure hierarchy", "6 months of group supervision on your own cases", "Assessment at the end of the programme"],
@@ -651,7 +654,7 @@ export const PROGRAMS = {
           ['Длительность', '3 месяца теории + 6 месяцев групповой супервизии'],
           ['Объём', '48 часов теории + 24 сессии супервизии'],
           ['Формат', 'Очно или онлайн; видеозаписи занятий — без ограничений'],
-          ['Начало', 'Запись открыта'],
+          ['Начало', 'Октябрь–декабрь 2027; запись открыта'],
           ['Документ', 'Международный сертификат IPAS']
         ],
         includes: [
@@ -688,7 +691,7 @@ export const PROGRAMS = {
           ['Müddət', '3 ay nəzəriyyə + 6 ay qrupda superviziya'],
           ['Həcm', '48 saat nəzəriyyə + 24 superviziya sessiyası'],
           ['Format', 'Əyani və ya onlayn; dərs videoyazılarına limitsiz baxış'],
-          ['Başlanğıc', 'Qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Oktyabr–dekabr 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'Beynəlxalq IPAS sertifikatı']
         ],
         includes: [
@@ -725,7 +728,7 @@ export const PROGRAMS = {
           ['Duration', '3 months of theory + 6 months of group supervision'],
           ['Volume', '48 hours of theory + 24 supervision sessions'],
           ['Format', 'In person or online; class recordings available without limit'],
-          ['Start', 'Enrolment is open'],
+          ['Start', 'October–December 2027; enrolment is open'],
           ['Document', 'International IPAS certificate']
         ],
         includes: [
@@ -768,9 +771,9 @@ export const PROGRAMS = {
         teachers: [['Самира Рагимова', 'ведёт тренинг: отношения в паре, связь родителя с ребёнком, трудные подростки']],
         facts: [
           ['Длительность', '3 месяца обучения + 6 месяцев групповой супервизии'],
-          ['Объём', 'Каждый модуль: 48 часов обучения (2 раза в неделю по 2 часа) и 48 часов супервизии (раз в неделю); 16 занятий в модуле'],
+          ['Объём', 'Каждый модуль: 48 часов обучения (2 раза в неделю по 2 часа) и 48 часов супервизии (раз в неделю)'],
           ['Формат', 'Очно или онлайн (цена одинакова); вторник и четверг, 14:00–16:00'],
-          ['Начало', 'Запись открыта'],
+          ['Начало', 'Модуль 2 «Отношения ребёнка и родителей» — февраль–апрель 2027; модуль 1 «Терапия пары» — июль–сентябрь 2027; запись открыта'],
           ['Документ', 'Сертификат IPAS (в конце курса — экзамен)']
         ],
         includes: [
@@ -779,8 +782,10 @@ export const PROGRAMS = {
           'Экзамен и сертификат Международной ассоциации психотерапии в конце курса'
         ],
         program: [
-          { t: 'Модуль 1 — Терапия пары (отношения мужчины и женщины)', items: ['Выявление дисгармонии в семейной системе — диагностика', 'Первичный приём в терапии пары', 'Разбор конфликтной ситуации', 'Генограмма — жизненный цикл семьи', 'Определение ролей в семейной системе и напряжённые границы', 'Психодрама — психотерапевтические техники в модели семьи', 'Неписаные правила — распределение обязанностей и цена их нарушения', 'Выявление паттернов в отношениях', 'Применение методов классических и современных школ семейной терапии', 'Круг задач, которые решает системная семейная терапия', 'Удовлетворение личных потребностей и свобода выбора', 'Методы коммуникации (теория Г. Бейтсона)', 'Психотерапевтические приёмы в семейных отношениях и разбор случаев', 'Работа в критический период (измена, насилие, подход на пороге развода)', 'Разбор отношений с человеком, страдающим зависимостью (алкоголь, наркотики, игра и др.)', 'Поддерживающий этап в семейной терапии'] },
-          { t: 'Модуль 2 — Отношения родителя и ребёнка (семейная терапия для родителей)', items: ['Этапы психофизиологического развития ребёнка', 'Критические моменты этапов развития', 'Диагностика по признакам в семейной терапии', 'Функциональные нарушения внутри семьи', 'Системный разбор семейных историй', 'Построение модели общения с ребёнком', 'Выходы из напряжённых отношений, коррекция родительских методов воспитания', 'Модели поведения детей в проблемных семьях', 'Невротические и поведенческие нарушения у детей', 'Игровая терапия — коррекция модели поведения', 'Агрессивное поведение у детей — модель наказания', 'Детские страхи и практические выходы', 'Проблемы отставания в учёбе', 'Регуляция психики детей в неполной семье', 'Методы полового воспитания в семье', 'Управление семейными отношениями с человеком с особым заболеванием или ограничением поведения'] }
+          { t: 'Модуль 2 — Отношения ребёнка и родителей · февраль–апрель 2027. Первый месяц: диагностика и развитие', items: ['Этапы психофизиологического развития ребёнка', 'Критические моменты этапов развития', 'Диагностика по признакам в семейной терапии', 'Функциональные нарушения внутри семьи', 'Системный разбор семейных историй', 'Построение модели общения с ребёнком', 'Выходы из напряжённых отношений, коррекция родительских методов воспитания', 'Модели поведения детей в проблемных семьях'], poster: 'assets/img/programs/family-modul2.jpg', posterCap: 'Модуль 2 — афиша' },
+          { t: 'Модуль 2. Второй месяц: невротизм, травма, идентификация личности', items: ['Невротические и поведенческие нарушения у детей', 'Детские страхи и практические выходы', 'Агрессивное поведение у детей — модель наказания', 'Методы работы с травмой и утратой в детской психике', 'Психологическая поддержка ребёнка при разводе и расставании', 'Регуляция психики детей в неполной семье', 'Формирование половой идентичности у детей и роль родителей', 'Методы полового воспитания в семье'] },
+          { t: 'Модуль 2. Третий месяц: практические методы', items: ['Игровая терапия — коррекция модели поведения', 'Проблемы отставания в учёбе и обучении', 'Треугольник «школа — родитель — терапевт»: системный подход к проблемам в учёбе', 'Отношения братьев и сестёр: соперничество, ревность и семейная иерархия', 'Границы родителя и ребёнка: гиперконтроль, безразличие и здоровый баланс', 'Отношения детей и родителей в цифровой среде: экранная зависимость и границы', 'Эмоциональное выгорание родителей и забота о себе: ресурсная модель', 'Управление семейными отношениями с человеком с особым заболеванием или ограничением поведения'] },
+          { t: 'Модуль 1 — Терапия пары (отношения мужчины и женщины) · июль–сентябрь 2027', items: ['Выявление дисгармонии в семейной системе — диагностика', 'Первичный приём в терапии пары', 'Разбор конфликтной ситуации', 'Генограмма — жизненный цикл семьи', 'Определение ролей в семейной системе и напряжённые границы', 'Психодрама — психотерапевтические техники в модели семьи', 'Неписаные правила — распределение обязанностей и цена их нарушения', 'Выявление паттернов в отношениях', 'Применение методов классических и современных школ семейной терапии', 'Круг задач, которые решает системная семейная терапия', 'Удовлетворение личных потребностей и свобода выбора', 'Методы коммуникации (теория Г. Бейтсона)', 'Психотерапевтические приёмы в семейных отношениях и разбор случаев', 'Работа в критический период (измена, насилие, подход на пороге развода)', 'Разбор отношений с человеком, страдающим зависимостью (алкоголь, наркотики, игра и др.)', 'Поддерживающий этап в семейной терапии'] }
         ],
         doc: {
           t: 'Сертификат Международной психотерапевтической ассоциации (IPAS)',
@@ -805,9 +810,9 @@ export const PROGRAMS = {
         teachers: [['Samirə Rəhimova', 'təlimi aparır: kişi-qadın münasibətləri, valideyn-övlad bağı, çətin yeniyetmələrlə iş']],
         facts: [
           ['Müddət', '3 ay təlim + 6 ay qrupda superviziya'],
-          ['Həcm', 'Hər modul: 48 saat tədris (həftədə 2 dəfə, hər dərs 2 saat) və 48 saat superviziya (həftədə 1 dəfə); modulda 16 dərs'],
+          ['Həcm', 'Hər modul: 48 saat tədris (həftədə 2 dəfə, hər dərs 2 saat) və 48 saat superviziya (həftədə 1 dəfə)'],
           ['Format', 'Əyani və ya onlayn (qiymət eynidir); çərşənbə axşamı və cümə axşamı, saat 14:00–16:00'],
-          ['Başlanğıc', 'Qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Modul 2 «Övlad-valideyn münasibətləri» — fevral–aprel 2027; Modul 1 «Cütlük terapiyası» — iyul–sentyabr 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'IPAS sertifikatı (kursun sonunda imtahan)']
         ],
         includes: [
@@ -816,8 +821,10 @@ export const PROGRAMS = {
           'Kursun sonunda imtahan və Beynəlxalq Psixoterapiya Assosiasiyasının sertifikatı'
         ],
         program: [
-          { t: 'Modul 1 — Cütlük terapiyası (kişi-qadın münasibətləri)', items: ['Ailə sistemində disharmoniyanın müəyyən edilməsi — diaqnostika', 'Cütlük terapiyasında ilkin qəbul', 'Münaqişəli vəziyyətin təhlili', 'Genoqramma — ailənin həyat dövrü', 'Ailə sistemində rolların müəyyən olunması və gərgin sərhədlər', 'Psixodrama — ailə modelində psixoterapevtik texnikalar', 'Yazılmayan qaydalar — öhdəliklərin paylaşılması və pozulduqda cəzası', 'Münasibətlərdə nümunələrin müəyyən olunması', 'Ailə terapiyasında klassik və müasir məktəblərin metodlarının tətbiqi', 'Sistemli ailə terapiyasının həll etdiyi problemlər dairəsi', 'Şəxsi ehtiyacların ödənilməsi və seçim azadlığı', 'Ünsiyyət metodları (Q. Beytson nəzəriyyəsi)', 'Ailə münasibətlərində psixoterapevtik metodlar və hazır keyslər', 'Kritik dönəmdə iş prosesi (xəyanət, təcavüz, boşanma ərəfəsində psixoterapevtik yanaşma)', 'Asılılığın müxtəlif formalarından (alkoqol, narkotik, qumar və s.) əziyyət çəkənlə münasibətin təhlili', 'Ailə terapiyasında dəstəkləyici mərhələ'] },
-          { t: 'Modul 2 — Valideyn-övlad münasibətləri (valideynlər üçün ailə terapiyası)', items: ['Uşağın psixofizioloji inkişaf mərhələləri', 'İnkişaf mərhələlərində kritik məqamlar', 'Ailə terapiyasında əlamətlərə görə diaqnostika', 'Ailə daxilində funksional pozuntular', 'Ailə əhvalatlarının sistemli təhlil prosesi', 'Uşaqla ünsiyyət modelinin qurulması', 'Gərgin münasibətlərdən çıxış yolları, valideynlərin tərbiyə metodlarının korreksiyası', 'Problemli ailələrdə uşaqların davranış modelləri', 'Uşaqlarda nevrotik və davranış pozuntuları', 'Oyun terapiyası — davranış modelinin korreksiyası', 'Uşaqlarda aqressiv davranışlar — cəza modeli', 'Uşaqlarda qorxular və praktiki çıxış yolları', 'Tədris və təhsildən geridə qalma problemləri', 'Natamam ailədə uşaqların psixikasının tənzimlənməsi', 'Ailədə cinsi tərbiyə metodları', 'Xüsusi xəstəlik və ya davranış məhdudiyyəti olan insanlarla ailə münasibətlərinin idarə olunması'] }
+          { t: 'Modul 2 — Övlad-valideyn münasibətləri · fevral–aprel 2027. Birinci ay: diaqnostika və inkişaf', items: ['Uşağın psixofizioloji inkişaf mərhələləri', 'İnkişaf mərhələlərində kritik məqamlar', 'Ailə terapiyasında əlamətlərə görə diaqnostika', 'Ailə daxilində funksional pozuntular', 'Ailə əhvalatlarının sistemli təhlil prosesi', 'Uşaqla ünsiyyət modelinin qurulması', 'Gərgin münasibətlərdən çıxış yolları, valideynlərin tərbiyə metodlarının korreksiyası', 'Problemli ailələrdə uşaqların davranış modelləri'], poster: 'assets/img/programs/family-modul2.jpg', posterCap: 'Modul 2 — afişa' },
+          { t: 'Modul 2. İkinci ay: nevrotizm, travma, şəxsiyyət identifikasiyası', items: ['Uşaqlarda nevrotik və davranış pozuntuları', 'Uşaqlarda qorxular və praktiki çıxış yolları', 'Uşaqlarda aqressiv davranışlar — cəza modeli', 'Uşaq psixikasında travma və itki ilə işləmə metodları', 'Boşanma və ayrılıq prosesində uşağın psixoloji dəstəyi', 'Natamam ailədə uşaqların psixikasının tənzimlənməsi', 'Uşaqlarda cins kimliyinin formalaşması və valideynlərin rolu', 'Ailədə cinsi tərbiyə metodları'] },
+          { t: 'Modul 2. Üçüncü ay: praktik metodlar', items: ['Oyun terapiyası — davranış modelinin korreksiyası', 'Tədris və təhsildən geridə qalma problemləri', 'Məktəb-valideyn-terapevt üçbucağı: təhsil problemlərində sistemli yanaşma', 'Qardaş-bacı münasibətləri: rəqabət, qısqanclıq və ailə iyerarxiyası', 'Valideyn-uşaq sərhədləri: hipernəzarət, laqeydlik və sağlam balans', 'Rəqəmsal mühitdə uşaq-valideyn münasibətləri: ekran asılılığı və sərhədlər', 'Valideynlərin emosional tükənməsi və özünə qayğı: resurs modeli', 'Xüsusi xəstəlik və ya davranış məhdudiyyəti olan insanlarla ailə münasibətlərinin idarə olunması'] },
+          { t: 'Modul 1 — Cütlük terapiyası (kişi-qadın münasibətləri) · iyul–sentyabr 2027', items: ['Ailə sistemində disharmoniyanın müəyyən edilməsi — diaqnostika', 'Cütlük terapiyasında ilkin qəbul', 'Münaqişəli vəziyyətin təhlili', 'Genoqramma — ailənin həyat dövrü', 'Ailə sistemində rolların müəyyən olunması və gərgin sərhədlər', 'Psixodrama — ailə modelində psixoterapevtik texnikalar', 'Yazılmayan qaydalar — öhdəliklərin paylaşılması və pozulduqda cəzası', 'Münasibətlərdə nümunələrin müəyyən olunması', 'Ailə terapiyasında klassik və müasir məktəblərin metodlarının tətbiqi', 'Sistemli ailə terapiyasının həll etdiyi problemlər dairəsi', 'Şəxsi ehtiyacların ödənilməsi və seçim azadlığı', 'Ünsiyyət metodları (Q. Beytson nəzəriyyəsi)', 'Ailə münasibətlərində psixoterapevtik metodlar və hazır keyslər', 'Kritik dönəmdə iş prosesi (xəyanət, təcavüz, boşanma ərəfəsində psixoterapevtik yanaşma)', 'Asılılığın müxtəlif formalarından (alkoqol, narkotik, qumar və s.) əziyyət çəkənlə münasibətin təhlili', 'Ailə terapiyasında dəstəkləyici mərhələ'] }
         ],
         doc: {
           t: 'Beynəlxalq Psixoterapiya Assosiasiyasının (IPAS) sertifikatı',
@@ -842,9 +849,9 @@ export const PROGRAMS = {
         teachers: [['Samira Ragimova', 'leads the training: couple relationships, the parent-child bond, difficult adolescents']],
         facts: [
           ['Duration', '3 months of training + 6 months of group supervision'],
-          ['Volume', 'Each module: 48 hours of classes (twice a week, 2 hours each) and 48 hours of supervision (once a week); 16 lessons per module'],
+          ['Volume', 'Each module: 48 hours of classes (twice a week, 2 hours each) and 48 hours of supervision (once a week)'],
           ['Format', 'In person or online (same price); Tuesday and Thursday, 14:00–16:00'],
-          ['Start', 'Enrolment is open'],
+          ['Start', 'Module 2 “Child-Parent Relationships” — February–April 2027; Module 1 “Couple Therapy” — July–September 2027; enrolment is open'],
           ['Document', 'IPAS certificate (the course ends with an exam)']
         ],
         includes: [
@@ -853,8 +860,10 @@ export const PROGRAMS = {
           'An exam and a certificate from the International Psychotherapy Association at the end of the course'
         ],
         program: [
-          { t: 'Module 1 — Couple Therapy (man-woman relationships)', items: ['Identifying disharmony in the family system — assessment', 'The intake session in couple therapy', 'Analysis of the conflict situation', 'The genogram — the family life cycle', 'Defining roles in the family system and strained boundaries', 'Psychodrama — psychotherapeutic techniques in the family model', 'Unwritten rules — sharing obligations and the cost of breaking them', 'Identifying patterns in the relationship', 'Applying methods from classical and contemporary schools of family therapy', 'The range of problems systemic family therapy addresses', 'Meeting personal needs and freedom of choice', 'Methods of communication (G. Bateson’s theory)', 'Psychotherapeutic techniques in family relationships and worked cases', 'Work in a critical period (infidelity, abuse, the approach on the verge of divorce)', 'Analysing the relationship with a person suffering from addiction (alcohol, drugs, gambling and so on)', 'The supportive stage in family therapy'] },
-          { t: 'Module 2 — Parent-Child Relationships (family therapy for parents)', items: ['Stages of a child’s psychophysiological development', 'Critical points in the stages of development', 'Symptom-based assessment in family therapy', 'Functional disorders within the family', 'Systemic analysis of family stories', 'Building a model of communication with the child', 'Ways out of strained relationships, correcting parental methods', 'Children’s behaviour patterns in troubled families', 'Neurotic and behavioural disorders in children', 'Play therapy — correcting the behaviour model', 'Aggressive behaviour in children — the punishment model', 'Children’s fears and practical ways out', 'Problems of falling behind in schooling', 'Regulating a child’s psyche in a single-parent family', 'Methods of sex education in the family', 'Managing family relationships with a person who has a specific illness or behavioural limitation'] }
+          { t: 'Module 2 — Child-Parent Relationships · February–April 2027. Month one: assessment and development', items: ['Stages of a child’s psychophysiological development', 'Critical points in the stages of development', 'Symptom-based assessment in family therapy', 'Functional disorders within the family', 'Systemic analysis of family stories', 'Building a model of communication with the child', 'Ways out of strained relationships, correcting parental methods of upbringing', 'Children’s behaviour patterns in troubled families'], poster: 'assets/img/programs/family-modul2.jpg', posterCap: 'Module 2 — poster' },
+          { t: 'Module 2. Month two: neuroticism, trauma, identity', items: ['Neurotic and behavioural disorders in children', 'Children’s fears and practical ways out', 'Aggressive behaviour in children — the punishment model', 'Methods of working with trauma and loss in a child’s psyche', 'Psychological support for a child through divorce and separation', 'Regulating a child’s psyche in a single-parent family', 'The formation of gender identity in children and the role of parents', 'Methods of sex education in the family'] },
+          { t: 'Module 2. Month three: practical methods', items: ['Play therapy — correcting the behaviour model', 'Falling behind in learning and schooling', 'The school–parent–therapist triangle: a systemic approach to learning problems', 'Sibling relationships: rivalry, jealousy and the family hierarchy', 'Parent-child boundaries: overcontrol, neglect and a healthy balance', 'Child-parent relationships in the digital environment: screen dependence and boundaries', 'Parental emotional burnout and self-care: the resource model', 'Managing family relationships with a person who has a specific illness or behavioural limitation'] },
+          { t: 'Module 1 — Couple Therapy (man-woman relationships) · July–September 2027', items: ['Identifying disharmony in the family system — assessment', 'The intake session in couple therapy', 'Analysis of the conflict situation', 'The genogram — the family life cycle', 'Defining roles in the family system and strained boundaries', 'Psychodrama — psychotherapeutic techniques in the family model', 'Unwritten rules — sharing obligations and the cost of breaking them', 'Identifying patterns in the relationship', 'Applying methods from classical and contemporary schools of family therapy', 'The range of problems systemic family therapy addresses', 'Meeting personal needs and freedom of choice', 'Methods of communication (G. Bateson’s theory)', 'Psychotherapeutic techniques in family relationships and worked cases', 'Work in a critical period (infidelity, abuse, the approach on the verge of divorce)', 'Analysing the relationship with a person suffering from addiction (alcohol, drugs, gambling and so on)', 'The supportive stage in family therapy'] }
         ],
         doc: {
           t: 'Certificate of the International Psychotherapy Association (IPAS)',

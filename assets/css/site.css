@@ -1422,3 +1422,39 @@ body[data-kind="read"] .rdr__lg--toc .rdr__lib { font-size: calc(15px * min(var(
   .rdr__lg--toc .rdr__fs { display: inline-flex; gap: var(--p6); margin-left: auto; }
   .rdr__lg--toc .rdr__fs button { min-width: var(--tap); min-height: var(--tap); padding: 0 var(--p12); border-radius: 99px; border: 1px solid var(--line); font: 600 14px/1 var(--f-sub); color: var(--text); }
 }
+
+/* афиша модуля в программе обучения (семейная терапия, модуль 2 — 09.12.2026) */
+.prog__poster { width: min(100%, 320px); margin: var(--p16) 0 var(--p8); }
+.prog__poster img { height: auto; aspect-ratio: 1131 / 1600; object-fit: cover; object-position: 50% 50%; }
+
+/* главная, «Обучение»: расписание 2027 года (09.12.2026) */
+.cal { margin-top: var(--r3); }
+.cal__h { font: 500 clamp(24px, 2.2vw, 32px)/1.15 var(--f-display); color: var(--text); }
+.cal__s { margin-top: var(--p8); color: var(--smoke); font: 400 16px/1.45 var(--f-read); }
+.cal__w { margin-top: var(--p20); overflow-x: auto; border: 1px solid var(--line); border-radius: var(--rad); background: var(--layer); }
+.cal__t { width: 100%; border-collapse: collapse; font: 400 15px/1.35 var(--f-read); color: var(--text); }
+.cal__t th, .cal__t td { padding: var(--p12) var(--p14); text-align: left; vertical-align: middle; border-top: 1px solid var(--line); }
+.cal__t thead th { border-top: 0; font: 600 12px/1.2 var(--f-sub); letter-spacing: .08em; text-transform: uppercase; color: var(--smoke); white-space: nowrap; }
+.cal__t tbody th { font-weight: 600; min-width: 200px; }
+.cal__t tbody th a { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); }
+.cal__t tbody th a:hover { color: var(--gold); }
+.cal__t td { white-space: nowrap; }
+.cal__grp td { font: 600 12px/1.2 var(--f-sub); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: color-mix(in srgb, var(--gold) 6%, transparent); }
+.cal__bar { width: 34%; min-width: 240px; }
+.cal__g { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--p2); }
+.cal__g i { height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.cal__g i.on { background: var(--gold); }
+.cal__g--m b { font: 600 11px/1 var(--f-sub); text-align: center; letter-spacing: 0; text-transform: none; }
+.cal__n { margin-top: var(--p12); font: 400 14px/1.45 var(--f-read); color: var(--smoke); max-width: 72ch; }
+@media (max-width: 760px) {
+  .cal__w { border: 0; background: none; overflow: visible; }
+  .cal__t thead { display: none; }
+  .cal__t, .cal__t tbody, .cal__t tr { display: block; }
+  .cal__t tbody { display: grid; gap: var(--p12); margin-bottom: var(--p16); }
+  .cal__t tr { border: 1px solid var(--line); border-radius: var(--p12); background: var(--layer); padding: var(--p12) var(--p14); }
+  .cal__t tr.cal__grp { border: 0; background: none; padding: 0; }
+  .cal__t th, .cal__t td { display: block; border: 0; padding: var(--p4) 0; white-space: normal; }
+  .cal__t tbody th { min-width: 0; }
+  .cal__bar { width: auto; min-width: 0; }
+  .cal__t td[data-l]::before { content: attr(data-l) ': '; color: var(--smoke); }
+}
