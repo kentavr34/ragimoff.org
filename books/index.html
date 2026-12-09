@@ -1,14 +1,20 @@
 <!doctype html>
 <html lang="az" data-theme="dark">
 <head>
-<script>/* 17.11.2026 (слово Кенана): прежний каталог книг закрыт — /books/ ведёт в новый магазин /<язык>/shop.html.
-   Здесь остаются только корзина и оплата (/books/#sebet): из нового магазина сюда приходят по кнопке корзины. */
+<script src="/assets/js/geo-lang.js"></script>
+<script>/* 17.11.2026 (слово Кенана): прежний каталог книг закрыт; 09.12.2026: магазин живёт по адресу /<язык>/books.html.
+   Здесь остаются только корзина и оплата (/books/#sebet): из магазина сюда приходят по кнопке корзины.
+   Язык магазина: явный выбор переключателем → страна посетителя (Азербайджан — az, Россия и СНГ — ru, мир — en) → прежний язык. */
 (function () {
   if (location.hash === '#sebet') return;
-  var m = location.pathname.match(/^\/books\/(ru|en)\//), l = m ? m[1] : null;
-  if (!l) { try { l = localStorage.getItem('r11_lang'); } catch (e) {} }
-  l = (l === 'ru' || l === 'en') ? l : 'az';
-  location.replace('/' + l + '/shop.html' + (location.hash === '#freud' ? '#freud' : ''));
+  window.__R11_GO = 1;
+  var h = location.hash === '#freud' ? '#freud' : '', s = null;
+  try { s = localStorage.getItem('r11_lang'); } catch (e) {}
+  var go = function (l) { location.replace('/' + (l === 'ru' || l === 'en' ? l : 'az') + '/books.html' + h); };
+  var G = window.R11GEO;
+  if (!G) return go(s);
+  if (!G.direct()) return go(G.pick() || s);
+  G.resolve(function (l) { go(l || s); });
 })();
 </script>
 
@@ -21,6 +27,7 @@
      /books/ru/ и /books/en/ — адреса конкретного языка, их не перенаправляем никогда (скрипта там нет). */
   (function () {
     try {
+      if (window.__R11_GO) return;   /* 09.12.2026: уже уходим в магазин */
       if (/[?&]lang=az/.test(location.search)) return;
       var ref = document.referrer && document.referrer.indexOf(location.host) !== -1 ? new URL(document.referrer).pathname : '';
       if (ref) {  /* пришёл со своего сайта: RU/EN-страницы ведут на /books/ — отдаём их язык; переключатель каталога и AZ-страницы не трогаем */

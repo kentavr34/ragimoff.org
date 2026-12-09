@@ -98,7 +98,12 @@ def book_desc(bid, lang):
         sub = (FT.get(az_t) or {}).get("sub", "") if lang == "az" else ""
         return "%s — %s.%s%s %s" % (it.get("t", ""), FREUD_AZ[lang], (" " + sub + ".") if sub else "", meta, FREE[lang])
     f0 = (it.get("f") or [""])[0]
-    return "%s — %s. %s%s %s" % (it.get("t", ""), it.get("g", ""), f0, meta, FREE[lang])
+    # 09.12.2026 (слово Кенана): английская версия на Amazon — страница книги ведёт туда, чтение на сайте закрыто
+    end = "Available on Amazon: Kindle and print editions." if lang == "en" and bid in AMZ_EN else FREE[lang]
+    return "%s — %s. %s%s %s" % (it.get("t", ""), it.get("g", ""), f0, meta, end)
+
+
+AMZ_EN = ("klinik-psixiatriya", "shizofreniya", "virus-viny", "phoenix-era")   # те же книги, что AMZ в assets/js/page-shop.js
 
 
 # ---------- адреса: ссылка шаблона → адрес снимка (тот же порядок, что assets/js/seo.js)
@@ -114,7 +119,9 @@ def static_href(h, lang):
     P = lambda s: "/%s/%s.html%s" % (lang, s, hs)
     if page == "index":
         return None if m.group(2) else "/%s/%s" % (lang, hs)
-    if page in ("shop", "blog", "contact", "corporate", "test"):
+    if page == "shop":          # 09.12.2026 (слово Кенана): магазин живёт по адресу books; shop — переадресация
+        return None if m.group(2) else P("books")
+    if page in ("blog", "contact", "corporate", "test"):
         return None if m.group(2) else P(page)
     if page == "program":
         return P("program-" + (q.get("p") or "general"))
@@ -150,9 +157,9 @@ progs = re.findall(r"'([\w-]+)'", re.search(r"order:\s*\[([^\]]*)\]", io.open("a
 
 def page_list():
     out = []   # (url шаблона, slug снимка, тип, [языки])
-    for u, s in (("index.html", "index"), ("shop.html", "shop"), ("blog.html", "blog"), ("contact.html", "contact"), ("corporate.html", "corporate"),
+    for u, s in (("index.html", "index"), ("shop.html", "books"), ("blog.html", "blog"), ("contact.html", "contact"), ("corporate.html", "corporate"),
                  ("test.html", "test"), ("consult.html?c=index", "consult")):
-        out.append((u, s, s, LANGS))
+        out.append((u, s, "shop" if s == "books" else s, LANGS))
     out += [("program.html?p=" + p, "program-" + p, "program", LANGS) for p in progs]
     for s in sorted(set(slugs("spec", "az")) | set(slugs("spec", "ru"))):
         out.append(("specialist.html?s=" + s, "specialist-" + s, "specialist", [l for l in LANGS if os.path.exists("data/spec/%s.%s.json" % (s, l))]))
@@ -229,6 +236,10 @@ def jsonld(kind, slug, lang, o):
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
 
 
+# 09.12.2026 (слово Кенана): язык страницы по стране посетителя — после ссылок hreflang, до первой отрисовки
+GEO = '<script src="/assets/js/geo-lang.js"></script>'
+
+
 def head_block(kind, slug, lang, langs, o, q=""):
     url = url_of(slug, lang)
     alts = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, url_of(slug, l)) for l in langs)
@@ -238,7 +249,7 @@ def head_block(kind, slug, lang, langs, o, q=""):
     boot = "<script>window.__LANG=%s;window.__Q=%s;try{localStorage.setItem('r11_lang',%s)}catch(e){}</script>" % (json.dumps(lang), json.dumps(q), json.dumps(lang))
     og_type = {"book": "book", "article": "article", "chapter": "article"}.get(kind, "website")
     return ("<!--seo-->" + boot + '<base href="/">'
-            '<meta name="description" content="%s"><link rel="canonical" href="%s">%s'
+            '<meta name="description" content="%s"><link rel="canonical" href="%s">%s' + GEO +
             '<meta property="og:site_name" content="Doctor Ragimoff"><meta property="og:type" content="%s"><meta property="og:title" content="%s">'
             '<meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:locale" content="%s">%s'
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">'
@@ -278,7 +289,8 @@ GRAB = r"""
 
 
 async def snap_pages(todo):
-    prof = tempfile.mkdtemp()
+    os.makedirs("D:/Projects/_tmp", exist_ok=True)
+    prof = tempfile.mkdtemp(dir="D:/Projects/_tmp")      # профиль Chrome — на D (слово Кенана 18.11.2026), удаляется в finally
     p = subprocess.Popen([CHROME, "--headless=new", "--remote-debugging-port=%d" % PORT, "--user-data-dir=" + prof, "--hide-scrollbars", "--window-size=1366,900", "about:blank"],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     ws_url = None
@@ -387,7 +399,7 @@ def build_pages():
             s = io.open(p, encoding="utf-8").read()
             s = re.sub(r"<!--seo-->.*?<!--/seo-->\n*", "", s, flags=re.S)
             oo = base[3]
-            blk = ('<!--seo--><meta name="description" content="%s"><meta property="og:site_name" content="Doctor Ragimoff"><meta property="og:type" content="website">'
+            blk = ('<!--seo-->' + GEO + '<meta name="description" content="%s"><meta property="og:site_name" content="Doctor Ragimoff"><meta property="og:type" content="website">'
                    '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:locale" content="az_AZ">'
                    '<meta name="twitter:card" content="summary_large_image"><!--/seo-->') % (E(oo["desc"]), E(oo["title"]), E(oo["desc"]), E(SITE + OG_DEFAULT))
             w += write(p, s.replace("<head>", "<head>\n" + blk, 1))
@@ -470,7 +482,7 @@ def build_llms():
         L += ["## %s" % head, "",
               "- [%s](%s)" % ({"az": "Ana səhifə", "ru": "Главная", "en": "Home"}[lang], url_of("index", lang)),
               "- [%s](%s)" % (KENAN[lang], url_of("specialist-kenan", lang)),
-              "- [%s](%s)" % (SHOP[lang]["title"], url_of("shop", lang))]
+              "- [%s](%s)" % (SHOP[lang]["title"], url_of("books", lang))]
         for p in progs:
             L.append("- [%s](%s)" % (p, url_of("program-" + p, lang)))
         for bid, x in it.items():

@@ -2,7 +2,7 @@
    Статичные снимки страниц лежат в /az/, /ru/, /en/ (их собирает _tools/build_static.py): в них уже есть текст страницы,
    заголовок, описание, превью и разметка для поисковиков и ИИ. Здесь внутренние ссылки сайта переводятся на эти адреса,
    а смена языка на снимке ведёт на снимок того же адреса на другом языке. */
-import { BOOK_LANGS } from './seo-map.js?v=12080012';
+import { BOOK_LANGS } from './seo-map.js?v=12091435';
 
 const store = { set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const LANGS = ['az', 'ru', 'en'];
@@ -16,7 +16,8 @@ export function staticHref(h, lang) {
   const P = (s) => '/' + lang + '/' + s + '.html' + hash;
   switch (page) {
     case 'index': return m[2] ? null : '/' + lang + '/' + hash;
-    case 'shop': case 'blog': case 'contact': case 'corporate': case 'test': return m[2] ? null : P(page);
+    case 'shop': return m[2] ? null : P('books');   /* 09.12.2026 (слово Кенана): магазин живёт по адресу books; shop — переадресация */
+    case 'blog': case 'contact': case 'corporate': case 'test': return m[2] ? null : P(page);
     case 'program': return P('program-' + (q.get('p') || 'general'));   /* без программы — первая (общая психология), как в шаблоне */
     case 'specialist': return q.get('s') ? P('specialist-' + q.get('s')) : null;
     case 'consult': { const c = q.get('c'); return !c || c === 'index' ? P('consult') : P('consult-' + c); }
@@ -52,6 +53,7 @@ export function initSeo(getLang) {
 export function switchLang(lang) {
   if (LANGS.indexOf(lang) < 0) return false;
   store.set('r11_lang', lang);
+  store.set('r11_lang_pick', lang);   /* явный выбор посетителя главнее страны (geo-lang.js) */
   if (!window.__LANG) return false;
   const alt = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
   const to = alt && alt.href ? new URL(alt.href).pathname : '';          /* путь, без домена: работает и на ragimoff.org, и на локальной копии */

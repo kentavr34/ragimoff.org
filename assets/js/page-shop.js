@@ -1,13 +1,13 @@
 /* test/11 — прототип книжного магазина (shop.html) и страницы книги (book.html?b=<id>).
    Каталог — data/shop/index.<lang>.json (собирает _tools/build_shop.py из действующего магазина /books/, который не меняется).
    Чтение и заказ ведут в действующий магазин: корзина и оплата остаются там. Рама — chrome.js, стили — site.css (раздел SHP). */
-import { initChrome, esc, ARR } from './chrome.js?v=12080012';
+import { initChrome, esc, ARR } from './chrome.js?v=12091435';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11131215', kind = document.body.dataset.kind, cache = {};
 const bid = new URLSearchParams((location.search || window.__Q || '')).get('b') || '';
-import { ORD } from './shop-order.js?v=12080012';
-import { fixImg } from './blocks.js?v=12080012';
+import { ORD } from './shop-order.js?v=12091435';
+import { fixImg } from './blocks.js?v=12091435';
 let turn = 0, filter = (location.hash || '').replace('#', '') || 'all';          /* shop.html#freud — каталог сразу на нужном авторе */
 
 async function load(lang) {
@@ -53,7 +53,18 @@ const amz = (it, lang) => AMZ[it.id] ? `${amzBuy(it, lang)}<p class="shp__amz"><
 const CPX = { az: ['Pulsuz fəsil saytda (ingiliscə)', 'Amazon-da alın'], ru: ['Бесплатная глава на сайте (на английском)', 'Купить на Amazon'],
   en: ['Read a free chapter on this site', 'Get the book on Amazon'], tr: ['Sitede ücretsiz bölüm (İngilizce)', 'Amazon’dan satın alın'] };
 const cpx = (it, lang) => it.id === 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="/cp/read/">${esc((CPX[lang] || CPX.en)[0])} →</a></p><p class="shp__amz"><a href="/cp/?s=book" target="_blank" rel="noopener">${esc((CPX[lang] || CPX.en)[1])} ↗</a></p>` : '';
-const btns = (it, d, lang) => `<div class="shp__btns">${it.read || it.closed ? '' : `<span class="shp__soon">${esc(d.u.soon)}</span>`}${acts(it, lang)}${cpx(it, lang)}${amz(it, lang)}<p class="shp__cart"></p></div>`;
+/* 09.12.2026 (слово Кенана): английская версия книги уже на Amazon — страница книги на EN становится страницей перехода:
+   описание книги, переход к книге на Amazon (через /go/ со счётчиком) и к профилю автора на Amazon. Мёртвая кнопка «Read for free»
+   и повтор ссылки «Get the book» здесь не показываются; бесплатный фрагмент Kindle и печатная книга (корзина) остаются. */
+const AMZ_GO = { 'virus-viny': '/go/guilt-virus.html?s=site_en', 'shizofreniya': '/go/pandemic.html?s=site_en', 'phoenix-era': '/go/phoenix.html?s=site_en', 'klinik-psixiatriya': '/cp/?s=book' };
+const AMZ_AUTHOR = 'https://www.amazon.com/author/kenanragimoff';
+const amzEn = (it, lang) => lang === 'en' && AMZ_GO[it.id];
+const amzBox = it => `<div class="shp__amzbox"><p class="shp__amzlead">The English edition is available on Amazon: Kindle and print.</p>${(it.f || []).length ? `<ul class="shp__feat">${it.f.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="shp__amzgo"><a class="btn btn--sm" href="${AMZ_GO[it.id]}" target="_blank" rel="noopener">Open on Amazon ↗</a><a class="btn btn--line btn--sm" href="${AMZ_AUTHOR}" target="_blank" rel="noopener">Kenan Ragimoff on Amazon ↗</a></p></div>`;
+const amzSample = (it, lang) => AMZ[it.id] ? `<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>${amzDsm(it, lang)}` : '';
+const actsEn = (it, lang) => acts(Object.assign({}, it, { read: false, closed: false }), lang);
+const btns = (it, d, lang) => amzEn(it, lang)
+  ? `<div class="shp__btns">${amzBox(it)}${actsEn(it, lang)}${it.id === 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="/cp/read/">${esc(CPX.en[0])} →</a></p>` : ''}${amzSample(it, lang)}<p class="shp__cart"></p></div>`
+  : `<div class="shp__btns">${it.read || it.closed ? '' : `<span class="shp__soon">${esc(d.u.soon)}</span>`}${acts(it, lang)}${cpx(it, lang)}${amz(it, lang)}<p class="shp__cart"></p></div>`;
 
 /* ЕДИНАЯ КАРТОЧКА КНИГИ: обложка, название, сведения, цена, две кнопки. Одна на все книги каталога и на блок «Другие книги» —
    изменение здесь меняет вид всех книг сразу. Малые тексты (несколько страниц) выводятся строкой без обложки. */
