@@ -74,6 +74,9 @@ DESC = {
     "blog": {"az": "Psixiatr və psixoterapevtin psixi sağlamlıq, münasibətlər və psixoterapiya haqqında məqalələri — Doctor Ragimoff bloqu.",
              "ru": "Статьи психиатра и психотерапевта о психическом здоровье, отношениях и психотерапии — блог Doctor Ragimoff.",
              "en": "Articles by a psychiatrist and psychotherapist on mental health, relationships and psychotherapy — the Doctor Ragimoff blog."},
+    "education": {"az": "Psixoloqlar üçün təhsil: əlavə təhsil (DPO), psixoterapiya praktikumu və 3 aylıq təlimlər — 2027-ci ilin təqvimi, başlanğıc və son tarixləri, sənədlər, qiymətlər.",
+                  "ru": "Обучение психологов: ДПО, практикум по психотерапии и трёхмесячные тренинги — расписание на 2027 год, даты начала и конца, документы, стоимость.",
+                  "en": "Training for psychologists: CPD, a psychotherapy practicum and three-month courses — the 2027 schedule, start and end dates, documents and prices."},
     "contact": {"az": "Doctor Ragimoff ilə əlaqə: konsultasiyaya yazılış, təhsil və təlimlər haqqında suallar — telefon, WhatsApp, ünvan (Bakı).",
                 "ru": "Контакты Doctor Ragimoff: запись на консультацию, вопросы об обучении и тренингах — телефон, WhatsApp, адрес в Баку.",
                 "en": "Contact Doctor Ragimoff: book a consultation, ask about training and courses — phone, WhatsApp, address in Baku."},
@@ -121,7 +124,7 @@ def static_href(h, lang):
         return None if m.group(2) else "/%s/%s" % (lang, hs)
     if page == "shop":          # 09.12.2026 (слово Кенана): магазин живёт по адресу books; shop — переадресация
         return None if m.group(2) else P("books")
-    if page in ("blog", "contact", "corporate", "test"):
+    if page in ("blog", "contact", "corporate", "test", "education"):
         return None if m.group(2) else P(page)
     if page == "program":
         return P("program-" + (q.get("p") or "general"))
@@ -157,7 +160,7 @@ progs = re.findall(r"'([\w-]+)'", re.search(r"order:\s*\[([^\]]*)\]", io.open("a
 
 def page_list():
     out = []   # (url шаблона, slug снимка, тип, [языки])
-    for u, s in (("index.html", "index"), ("shop.html", "books"), ("blog.html", "blog"), ("contact.html", "contact"), ("corporate.html", "corporate"),
+    for u, s in (("index.html", "index"), ("shop.html", "books"), ("blog.html", "blog"), ("contact.html", "contact"), ("corporate.html", "corporate"), ("education.html", "education"),
                  ("test.html", "test"), ("consult.html?c=index", "consult")):
         out.append((u, s, "shop" if s == "books" else s, LANGS))
     out += [("program.html?p=" + p, "program-" + p, "program", LANGS) for p in progs]

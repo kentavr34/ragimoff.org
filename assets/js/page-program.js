@@ -1,8 +1,8 @@
 /* test/11 — страница программы обучения: один шаблон на все программы. Данные — programs.js, подписи — content.js (T[l].pp), форма — reg.js. */
-import { PROGRAMS } from './programs.js?v=12091920';
-import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12091920';
-import { rich, fixImg } from './blocks.js?v=12091920';
-import { regRender, regOpen } from './reg.js?v=12091920';
+import { PROGRAMS } from './programs.js?v=12100339';
+import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12100339';
+import { rich, fixImg } from './blocks.js?v=12100339';
+import { regRender, regOpen } from './reg.js?v=12100339';
 
 const $ = s => document.querySelector(s);
 const slug = (() => { const p = new URLSearchParams((location.search || window.__Q || '')).get('p'); return PROGRAMS.items[p] ? p : PROGRAMS.order[0]; })();
@@ -25,7 +25,7 @@ const page = initChrome({
   onRender(t, L, lang) {
     const d = P[lang], u = t.pp;
     document.title = d.title + ' — Doctor Ragimoff';
-    $('#ppBack').innerHTML = '← ' + esc(u.back); $('#ppBack').href = 'index.html#edu';
+    $('#ppBack').innerHTML = '← ' + esc(u.back); $('#ppBack').href = 'education.html';
     $('#ppKind').textContent = P.kind === 'long' ? u.long : u.short;
     $('#ppT').textContent = d.title; $('#ppLead').textContent = d.lead;
     $('#ppFacts').innerHTML = d.facts.filter(f => f[1]).map(f => `<div class="fact"><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');

@@ -1460,3 +1460,25 @@ body[data-kind="read"] .rdr__lg--toc .rdr__lib { font-size: calc(15px * min(var(
   .cal__t td[data-l]::before { content: attr(data-l) ': '; color: var(--smoke); }
   .cal__t td:nth-child(3), .cal__t td:nth-child(4) { display: inline-block; margin-right: var(--p16); }
 }
+
+/* ───────── страница «Обучение» (education.html, 10.12.2026): перечень программ; поля карточек ряда на одной высоте — подсеткой ───────── */
+.ed .pp__cta { display: flex; flex-wrap: wrap; gap: var(--p12); }
+.ed #cal .cal { margin-top: 0; }
+.edl__h { margin-top: var(--r2); font: 600 12.5px/1.3 var(--f-sub); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.edl__h:first-child { margin-top: 0; }
+.edl { margin-top: var(--p14); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--p20); align-items: start; }
+.edl > .edc { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: var(--p14); align-content: start; padding: var(--r1) var(--r1) var(--r1); border: 1px solid var(--line); border-radius: var(--rad); background: var(--layer); transition: border-color var(--t1); }
+.edl > .edc:hover { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+.edc__k { font: 400 12px/1.3 var(--f-num); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.edc__t { font: 400 clamp(24px, 2vw, 29px)/1.12 var(--f-display); color: var(--milk); text-wrap: balance; }
+.edc__t a { color: inherit; text-decoration: none; }
+.edc__t a:hover { color: var(--gold-hi); }
+.edc__f { display: grid; gap: var(--p8); }
+.edc__f dt { font: 600 11px/1.2 var(--f-sub); letter-spacing: .1em; text-transform: uppercase; color: var(--smoke); }
+.edc__f dd { margin: var(--p2) 0 0; font: 400 15px/1.4 var(--f-read); color: var(--text); }
+.edc__p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--p8); padding-top: var(--p12); border-top: 1px solid var(--line); }
+.edc__p span { font: 400 14px/1.3 var(--f-read); color: var(--smoke); }
+.edc__p b { font: 400 clamp(21px, 1.7vw, 25px)/1.1 var(--f-display); color: var(--gold-hi); }
+.edc .btn { width: 100%; }
+.edu__all { margin-top: var(--r3); display: flex; flex-wrap: wrap; gap: var(--p12); justify-content: center; }
+.edu__all .btn { max-width: 100%; white-space: normal; text-align: center; text-wrap: balance; height: auto; }

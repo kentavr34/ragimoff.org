@@ -1,4 +1,4 @@
-/* Главная, раздел «Обучение»: расписание 2027 года — какие месяцы идёт каждая программа, начало, конец, документ
+/* Страница «Обучение» (education.html; до 10.12.2026 — на главной): расписание 2027 года — какие месяцы идёт каждая программа, начало, конец, документ
    (слово Кенана 09.12.2026). Порядок ссылок — как PROGRAMS.order: general, clinical, practicum, psychodiagnostics, cbt, psychoanalysis, family. */
 const ROWS = [   /* [ключ ссылки, первый месяц, последний месяц, вид: long — ДПО и практикум, short — отдельный сертификат] */
   ['general', 1, 12, 'long'], ['clinical', 1, 12, 'long'], ['practicum', 1, 12, 'long'],
@@ -36,7 +36,18 @@ const TX = {
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function renderCal(el, lang, progLinks) {
+/* страница «Обучение» (education.html, слово Кенана 10.12.2026): подписи страницы и ссылка на неё с главной */
+export const EDU = {
+  az: { kind: 'Psixologiya Məktəbi', h: 'Təhsil', lead: 'Psixoloqlar üçün yeddi proqram: bir illik əlavə təhsil (DPO) və praktikum, həmçinin üç aylıq qısamüddətli təlimlər — hər biri ayrıca sertifikatla. 2027-ci ilin təqvimi və bütün proqramlar bir səhifədə.',
+        go: 'Bütün proqramlar', progH: 'Bütün proqramlar', progS: 'Proqramı seçin: müddət, başlanğıc, sənəd və qiymət. Ətraflı — proqramın səhifəsində.', more: 'Ətraflı', back: 'Ana səhifə', toPage: '2027-ci ilin təqvimi və bütün proqramlar', title: 'Təhsil — 2027-ci ilin təqvimi və proqramlar' },
+  ru: { kind: 'Школа психологии', h: 'Обучение', lead: 'Семь программ для психологов: годичные ДПО и практикум, а также трёхмесячные тренинги — каждый с отдельным сертификатом. Расписание на 2027 год и все программы — на одной странице.',
+        go: 'Все программы', progH: 'Все программы', progS: 'Выберите программу: длительность, начало, документ и стоимость. Подробно — на странице программы.', more: 'Подробнее', back: 'Главная', toPage: 'Расписание 2027 года и все программы', title: 'Обучение — расписание на 2027 год и программы' },
+  en: { kind: 'School of Psychology', h: 'Education', lead: 'Seven programmes for psychologists: one-year CPD and practicum, plus three-month trainings, each with its own certificate. The 2027 schedule and every programme on one page.',
+        go: 'All programmes', progH: 'All programmes', progS: 'Choose a programme: duration, start, document and price. Full details are on each programme’s page.', more: 'Learn more', back: 'Home', toPage: '2027 schedule and all programmes', title: 'Education — 2027 schedule and programmes' },
+};
+export const calGroups = lang => { const x = TX[lang] || TX.az; return { long: x.long, short: x.short }; };
+
+export function renderCal(el, lang, progLinks, tag = 'h3') {
   if (!el) return;
   const x = TX[lang] || TX.az;
   const row = r => {
@@ -45,7 +56,7 @@ export function renderCal(el, lang, progLinks) {
     return `<tr><th scope="row"><a href="${esc(href)}">${esc(x.t[k])}</a></th><td class="cal__bar" aria-hidden="true"><span class="cal__g">${cells}</span></td><td data-l="${esc(x.head[1])}">${esc(x.mf[a - 1])} 2027</td><td data-l="${esc(x.head[2])}">${esc(x.mf[b - 1])} 2027</td><td data-l="${esc(x.head[3])}">${esc(kind === 'long' ? x.d[k] : x.d.short)}</td></tr>`;
   };
   const grp = (kind, cap) => `<tbody><tr class="cal__grp"><td colspan="5">${esc(cap)}</td></tr>${ROWS.filter(r => r[3] === kind).map(row).join('')}</tbody>`;
-  el.innerHTML = `<h3 class="cal__h">${esc(x.h)}</h3><p class="cal__s">${esc(x.sub)}</p>
+  el.innerHTML = `<${tag} class="cal__h">${esc(x.h)}</${tag}><p class="cal__s">${esc(x.sub)}</p>
   <div class="cal__w"><table class="cal__t"><thead><tr><th scope="col">${esc(x.head[0])}</th><th scope="col" class="cal__bar"><span class="cal__g cal__g--m">${x.m.map(m => `<b>${esc(m)}</b>`).join('')}</span></th><th scope="col">${esc(x.head[1])}</th><th scope="col">${esc(x.head[2])}</th><th scope="col">${esc(x.head[3])}</th></tr></thead>
   ${grp('long', x.long)}${grp('short', x.short)}</table></div><p class="cal__n">${esc(x.note)}</p>`;
 }
