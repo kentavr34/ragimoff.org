@@ -4,9 +4,9 @@
    → оплата на странице ePoint: сразу картой или в рассрочку (оформляет банк, 04.11.2026).
    Сервер оплаты не менялся: тот же запрос /api/billing/epoint/create, что у прежней корзины; сумму считает сервер.
    Книги Фрейда продаются только на азербайджанском; книги Кенана и Самиры — на AZ, RU, EN (08.11.2026). */
-import { initChrome, esc, ARR } from './chrome.js?v=12091847';
-import { ORD } from './shop-order.js?v=12091847';
-import { cartRead, cartWrite } from './cart.js?v=12091847';
+import { initChrome, esc, ARR } from './chrome.js?v=12091920';
+import { ORD } from './shop-order.js?v=12091920';
+import { cartRead, cartWrite } from './cart.js?v=12091920';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PAY_API = 'https://api.ragimoff.org/api/billing/epoint/create';

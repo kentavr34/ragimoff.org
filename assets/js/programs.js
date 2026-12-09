@@ -64,7 +64,7 @@ export const PROGRAMS = {
           ['Длительность', '1 год (6+6 мес.)'],
           ['Объём', '1 556 академических часов, 22 дисциплины'],
           ['Формат', 'Онлайн + офлайн'],
-          ['Начало', 'Запись открыта'],
+          ['Начало', 'Январь–декабрь 2027; запись открыта'],
           ['Документ', 'Диплом о профессиональной переподготовке (ДПО), Санкт-Петербургский институт ДПО']
         ],
         includes: [
@@ -105,7 +105,7 @@ export const PROGRAMS = {
           ['Müddət', '1 il (6+6 ay)'],
           ['Həcm', '1 556 akademik saat, 22 fənn'],
           ['Format', 'Onlayn + əyani'],
-          ['Başlanğıc', 'Qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Yanvar–dekabr 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'Peşə yenidənhazırlanması üzrə Əlavə Təhsil Diplomu, Sankt-Peterburq Əlavə Təhsil İnstitutu']
         ],
         includes: [
@@ -146,7 +146,7 @@ export const PROGRAMS = {
           ['Duration', '1 year (6+6 months)'],
           ['Volume', '1,556 academic hours, 22 disciplines'],
           ['Format', 'Online + offline'],
-          ['Start', 'Enrolment is open'],
+          ['Start', 'January–December 2027; enrolment is open'],
           ['Document', 'Diploma of professional retraining (CPD), St Petersburg Institute of Additional Professional Education']
         ],
         includes: [
@@ -194,7 +194,7 @@ export const PROGRAMS = {
           ['Длительность', '1 год (6+6 мес.)'],
           ['Объём', '1 528 академических часов, 23 дисциплины'],
           ['Формат', 'Онлайн + офлайн'],
-          ['Начало', 'Запись открыта'],
+          ['Начало', 'Январь–декабрь 2027; запись открыта'],
           ['Документ', 'Диплом о профессиональной переподготовке (ДПО), Санкт-Петербургский институт ДПО, + международный сертификат IPAS']
         ],
         includes: [
@@ -236,7 +236,7 @@ export const PROGRAMS = {
           ['Müddət', '1 il (6+6 ay)'],
           ['Həcm', '1 528 akademik saat, 23 fənn'],
           ['Format', 'Onlayn + əyani'],
-          ['Başlanğıc', 'Qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Yanvar–dekabr 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'Peşə yenidənhazırlanması üzrə Əlavə Təhsil Diplomu, Sankt-Peterburq Əlavə Təhsil İnstitutu, + beynəlxalq IPAS sertifikatı']
         ],
         includes: [
@@ -278,7 +278,7 @@ export const PROGRAMS = {
           ['Duration', '1 year (6+6 months)'],
           ['Volume', '1,528 academic hours, 23 disciplines'],
           ['Format', 'Online + offline'],
-          ['Start', 'Enrolment is open'],
+          ['Start', 'January–December 2027; enrolment is open'],
           ['Document', 'Diploma of professional retraining (CPD), St Petersburg Institute of Additional Professional Education, + international IPAS certificate']
         ],
         includes: [
@@ -327,7 +327,7 @@ export const PROGRAMS = {
           ['Длительность', '12 месяцев'],
           ['Объём', '864 часа: 72 ч. в месяц (36 живых + 36 видео); супервизия — 2 индивидуальные сессии в месяц'],
           ['Формат', 'Онлайн + офлайн; группы до 8 человек'],
-          ['Начало', 'Январь 2027 (январь–декабрь); запись открыта'],
+          ['Начало', 'Январь–декабрь 2027; запись открыта'],
           ['Документ', 'Международный сертификат IPAS/BPA (проверка по QR-коду)']
         ],
         includes: [
@@ -369,7 +369,7 @@ export const PROGRAMS = {
           ['Müddət', '12 ay'],
           ['Həcm', '864 saat: ayda 72 saat (36 canlı + 36 video); superviziya — ayda 2 fərdi sessiya'],
           ['Format', 'Onlayn + əyani; maksimum 8 nəfərlik qruplar'],
-          ['Başlanğıc', 'Yanvar 2027 (yanvar–dekabr); qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Yanvar–dekabr 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'Beynəlxalq IPAS/BPA sertifikatı (QR kodla yoxlanılır)']
         ],
         includes: [
@@ -411,7 +411,7 @@ export const PROGRAMS = {
           ['Duration', '12 months'],
           ['Volume', '864 hours: 72 hrs per month (36 live + 36 video); supervision — 2 individual sessions per month'],
           ['Format', 'Online + offline; groups of up to 8 participants'],
-          ['Start', 'January 2027 (January–December); enrolment is open'],
+          ['Start', 'January–December 2027; enrolment is open'],
           ['Document', 'International IPAS/BPA certificate (verified by QR code)']
         ],
         includes: [
@@ -773,7 +773,7 @@ export const PROGRAMS = {
           ['Длительность', '3 месяца обучения + 6 месяцев групповой супервизии'],
           ['Объём', 'Каждый модуль: 48 часов обучения (2 раза в неделю по 2 часа) и 48 часов супервизии (раз в неделю)'],
           ['Формат', 'Очно или онлайн (цена одинакова); вторник и четверг, 14:00–16:00'],
-          ['Начало', 'Модуль 2 «Отношения ребёнка и родителей» — февраль–апрель 2027; модуль 1 «Терапия пары» — июль–сентябрь 2027; запись открыта'],
+          ['Начало', 'Модуль 2 — февраль–апрель 2027; модуль 1 — июль–сентябрь 2027; запись открыта'],
           ['Документ', 'Сертификат IPAS (в конце курса — экзамен)']
         ],
         includes: [
@@ -812,7 +812,7 @@ export const PROGRAMS = {
           ['Müddət', '3 ay təlim + 6 ay qrupda superviziya'],
           ['Həcm', 'Hər modul: 48 saat tədris (həftədə 2 dəfə, hər dərs 2 saat) və 48 saat superviziya (həftədə 1 dəfə)'],
           ['Format', 'Əyani və ya onlayn (qiymət eynidir); çərşənbə axşamı və cümə axşamı, saat 14:00–16:00'],
-          ['Başlanğıc', 'Modul 2 «Övlad-valideyn münasibətləri» — fevral–aprel 2027; Modul 1 «Cütlük terapiyası» — iyul–sentyabr 2027; qeydiyyat açıqdır'],
+          ['Başlanğıc', 'Modul 2 — fevral–aprel 2027; Modul 1 — iyul–sentyabr 2027; qeydiyyat açıqdır'],
           ['Sənəd', 'IPAS sertifikatı (kursun sonunda imtahan)']
         ],
         includes: [
@@ -851,7 +851,7 @@ export const PROGRAMS = {
           ['Duration', '3 months of training + 6 months of group supervision'],
           ['Volume', 'Each module: 48 hours of classes (twice a week, 2 hours each) and 48 hours of supervision (once a week)'],
           ['Format', 'In person or online (same price); Tuesday and Thursday, 14:00–16:00'],
-          ['Start', 'Module 2 “Child-Parent Relationships” — February–April 2027; Module 1 “Couple Therapy” — July–September 2027; enrolment is open'],
+          ['Start', 'Module 2 — February–April 2027; Module 1 — July–September 2027; enrolment is open'],
           ['Document', 'IPAS certificate (the course ends with an exam)']
         ],
         includes: [
