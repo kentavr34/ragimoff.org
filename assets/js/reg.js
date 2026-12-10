@@ -56,11 +56,14 @@ function html() {
     <p class="reg__note">${esc(k === 'b2b' ? r.noteB2b : (pr.note || T.cons.note))}</p><button type="submit" class="btn reg__go">${esc(r.send[k])}</button><div class="reg__pay" hidden></div><p class="reg__msg" role="status" hidden></p></aside>`;
   return `${head}<form class="reg__f" novalidate><div class="reg__main">${body}${who3}</div>${side}</form>`;
 }
-function files() { const r = T.reg; return `<div class="reg__files"><label class="fld fld--file"><span>${esc(r.f.id)}</span><input class="inp" name="idcard" type="file" accept="image/*,.pdf"></label><label class="fld fld--file"><span>${esc(r.f.dip)}</span><input class="inp" name="diploma" type="file" accept="image/*,.pdf"></label></div>`; }
+const FPICK = { az: ['Fayl seçin', 'Fayl seçilməyib'], ru: ['Выбрать файл', 'Файл не выбран'], en: ['Choose file', 'No file chosen'] };   /* своя кнопка: подпись браузера была на его языке (критик 10.12.2026) */
+function fileFld(lab, name) { const P = FPICK[lang] || FPICK.az; return `<label class="fld fld--file"><span>${esc(lab)}</span><span class="fpk"><input class="inp fpk__in" name="${name}" type="file" accept="image/*,.pdf"><b class="fpk__b">${esc(P[0])}</b><i class="fpk__n">${esc(P[1])}</i></span></label>`; }
+function files() { const r = T.reg; return `<div class="reg__files">${fileFld(r.f.id, 'idcard')}${fileFld(r.f.dip, 'diploma')}</div>`; }
 
 function keep() { const o = {}; box.querySelectorAll('input:not([type=file])').forEach(i => { o[i.name] = i.value; }); return o; }
 function draw(vals) { box.innerHTML = html(); if (vals) Object.keys(vals).forEach(n => { const i = box.querySelector(`input[name="${n}"]`); if (i && vals[n]) i.value = vals[n]; }); }
 
+document.addEventListener('change', e => { const i = e.target; if (!i.classList || !i.classList.contains('fpk__in')) return; const n = i.closest('.fpk').querySelector('.fpk__n'); n.textContent = i.files[0] ? i.files[0].name : (FPICK[lang] || FPICK.az)[1]; i.classList.remove('is-bad'); });
 export function regRender(t, l) { T = t; lang = l; box = document.getElementById('regBox'); if (!box || !t.reg) return; draw(box.querySelector('form') ? keep() : null); }
 export function regOpen(kind, topic, prog, who, fmod) { if (!box) return; const v = keep(); if (kind) st.kind = kind; if (topic != null) st.topic = topic; if (prog != null) st.prog = prog; if (who) st.who = who; if (fmod) st.fmod = fmod; draw(v); }
 

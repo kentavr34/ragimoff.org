@@ -1,14 +1,14 @@
 /* test/11 — прототип книжного магазина (shop.html) и страницы книги (book.html?b=<id>).
    Каталог — data/shop/index.<lang>.json (собирает _tools/build_shop.py из действующего магазина /books/, который не меняется).
    Чтение и заказ ведут в действующий магазин: корзина и оплата остаются там. Рама — chrome.js, стили — site.css (раздел SHP). */
-import { initChrome, esc, ARR } from './chrome.js?v=12100953';
+import { initChrome, esc, ARR } from './chrome.js?v=12101006';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11131215', kind = document.body.dataset.kind, cache = {};
 const bid = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('b') || '';
-import { ORD } from './shop-order.js?v=12100953';
-import { fixImg } from './blocks.js?v=12100953';
-import { cartRead, cartAdd } from './cart.js?v=12100953';
+import { ORD } from './shop-order.js?v=12101006';
+import { fixImg } from './blocks.js?v=12101006';
+import { cartRead, cartAdd } from './cart.js?v=12101006';
 let turn = 0, filter = (location.hash || '').replace('#', '') || 'all';          /* shop.html#freud — каталог сразу на нужном авторе */
 
 async function load(lang) {
@@ -104,7 +104,10 @@ async function passToc(it, d, lang) {
   const l = P.langs.indexOf(lang) >= 0 ? lang : P.langs[0], list = (P.toc[l] || []).filter(x => !x.lvl), max = 24;
   if (!list.length) return;
   const idx = x => P.toc[l].indexOf(x) + 1;
-  box.innerHTML = `<section class="sec"><div class="wrap pp__two"><div><h2 class="pp__h rv">${esc(d.u.toc)}</h2></div><div>${l !== lang ? `<p class="shp__note rv">${esc(d.u.azNote)}</p>` : ''}<ol class="shp__toc rv" lang="${l}">${list.slice(0, max).map(x => (P.closed || []).indexOf(l) >= 0 ? `<li><span>${esc(x.t)}</span></li>` : `<li><a href="read.html?b=${it.id}&${x.id ? 'p=' + x.id : 'c=' + idx(x)}">${esc(x.t)}</a></li>`).join('')}</ol>${list.length > max ? `<p class="shp__note">${esc(d.u.more)} ${list.length - max}…</p>` : ''}</div></div></section>`;
+  const FEW = 8, ALL = { az: 'Bütün mündəricat', ru: 'Всё содержание', en: 'Full contents' }, shown = list.slice(0, max);   /* длинное оглавление свёрнуто до 8 пунктов (критик 10.12.2026) */
+  const cv = it.cov ? `<img class="shp__tocv rv" src="assets/img/books/covers/${it.cov}-${lang}.jpg" alt="" width="240" height="360" loading="lazy">` : '';
+  box.innerHTML = `<section class="sec"><div class="wrap pp__two"><div class="shp__tocl"><h2 class="pp__h rv">${esc(d.u.toc)}</h2>${cv}</div><div>${l !== lang ? `<p class="shp__note rv">${esc(d.u.azNote)}</p>` : ''}<ol class="shp__toc rv${shown.length > FEW + 2 ? ' is-cut' : ''}" lang="${l}">${shown.map((x, i) => { const c = i >= FEW ? ' class="shp__tx"' : ''; return (P.closed || []).indexOf(l) >= 0 ? `<li${c}><span>${esc(x.t)}</span></li>` : `<li${c}><a href="read.html?b=${it.id}&${x.id ? 'p=' + x.id : 'c=' + idx(x)}">${esc(x.t)}</a></li>`; }).join('')}</ol>${shown.length > FEW + 2 ? `<button type="button" class="btn btn--line shp__tocb">${esc(ALL[lang] || ALL.az)} · ${shown.length}</button>` : ''}${list.length > max ? `<p class="shp__note">${esc(d.u.more)} ${list.length - max}…</p>` : ''}</div></div></section>`;
+  const tb = box.querySelector('.shp__tocb'); if (tb) tb.onclick = () => { box.querySelector('.shp__toc').classList.remove('is-cut'); tb.remove(); };
   setTimeout(() => page && page.watch(), 0);
 }
 

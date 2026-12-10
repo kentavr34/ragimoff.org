@@ -1550,3 +1550,74 @@ body[data-kind="read"] .rdr__lg--toc .rdr__lib { font-size: calc(15px * min(var(
   .grps > .grp { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: var(--p12); align-content: start; padding: var(--r1); }
   .grps > .grp > :not(.grp__m):first-child { grid-row: 2; }
 }
+
+/* ===== Отчёт критика, круг 2 (10.12.2026) ===== */
+/* плашка приложения — внизу экрана, не закрывает заголовки */
+.app-bar { top: auto; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); }
+.app-bar.is-in { transform: translate(-50%, 0); }
+/* своё поле выбора файла */
+.fpk { position: relative; display: flex; align-items: center; gap: var(--p12); min-height: var(--tap); padding: var(--p6); border: 1px dashed color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--rad, 12px); cursor: pointer; }
+.fpk__in { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.fpk__b { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: var(--btn-h-sm); padding: 0 var(--p14); border-radius: 99px; background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--milk); font: 500 15px/1.2 var(--f-sub); }
+.fpk__n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 15px/1.3 var(--f-read); font-style: normal; color: var(--smoke); }
+.fpk:hover .fpk__b, .fpk:focus-within .fpk__b { background: var(--gold); color: var(--on-gold); }
+.fpk:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fpk:has(.is-bad) { border-color: var(--red, #e06060); border-style: solid; }
+/* «Другие программы» — ровная сетка вместо переносящихся ссылок */
+.inner .pp__other { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--p8) var(--r1); align-items: end; }
+.pp__other span { grid-column: 1 / -1; }
+.pp__other a { justify-self: start; }
+@media (max-width: 900px) { .inner .pp__other { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .inner .pp__other { grid-template-columns: 1fr; } }
+/* фильтры блога на телефоне — переносом, без ухода за край */
+@media (max-width: 760px) { .pg__cats { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; } .pg__cats .chip { flex: 0 1 auto; } }
+
+/* пустая корзина — подсказка из книг */
+.inner .crt__empty { align-items: stretch; }
+.crt__empty > .btn { align-self: flex-start; }
+.crt__sgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--r1); }
+.crt__sg { display: grid; grid-template-rows: auto 1fr; gap: var(--p10); color: var(--milk); }
+.crt__sg img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; box-shadow: var(--shadow); transition: transform var(--t1); }
+.crt__sg:hover img { transform: translateY(-4px); }
+.crt__sg b { font: 400 17px/1.3 var(--f-display); }
+@media (max-width: 760px) { .crt__sgs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* страница теста — описание и картина рядом с формой */
+.tstw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: var(--r3); align-items: start; }
+.tstw .tst { max-width: 760px; }
+.tst__lead { max-width: 60ch; }
+.tst__art { position: sticky; top: calc(var(--hd76) + var(--r1)); margin: var(--r3) 0 0; border-radius: var(--rad); overflow: hidden; box-shadow: var(--shadow); }
+.tst__art img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+@media (max-width: 900px) { .tstw { grid-template-columns: 1fr; } .tst__art { position: static; order: -1; margin: 0; } .tst__art img { aspect-ratio: 16 / 9; object-position: 50% 45%; } }
+
+/* карта на «Контактах» */
+.ct__map { margin-top: var(--r2); border-radius: var(--rad); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 7; }
+.ct__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 760px) { .ct__map { aspect-ratio: 4 / 3; } }
+/* «Обучение»: семь карточек — одинокая последняя встаёт по центру ряда (критик 10.12.2026) */
+@media (min-width: 1000px) { .edl { grid-template-columns: repeat(3, minmax(0, 1fr)); } .edl > .edc:last-child:nth-child(3n+1) { grid-column: 2; } }
+@media (min-width: 640px) and (max-width: 999.98px) { .edl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .edl > .edc:last-child:nth-child(2n+1) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--p20) / 2); } }
+@media (max-width: 639.98px) { .edl { grid-template-columns: 1fr; } }
+/* магазин: ряд из 1–3 книг — крупнее и по центру, без пустой половины экрана (критик 10.12.2026) */
+@media (min-width: 900px) {
+  .shp__grid:has(> :last-child:nth-child(-n+3)) { grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; }
+  .shp__grid:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .shp__grid:has(> :only-child:last-child:first-child) { grid-template-columns: minmax(0, 300px); }
+}
+
+/* оглавление книги: свёрнуто до 8 пунктов, слева обложка */
+.shp__toc.is-cut .shp__tx { display: none; }
+.shp__tocb { margin-top: var(--r1); }
+.shp__tocl { align-self: start; position: sticky; top: calc(var(--hd76) + var(--r1)); }
+.shp__tocv { display: block; width: min(220px, 100%); height: auto; aspect-ratio: 2 / 3; object-fit: cover; margin-top: var(--r1); border-radius: 6px; box-shadow: var(--shadow); }
+@media (max-width: 900px) { .shp__tocl { position: static; } .shp__tocv { display: none; } }
+
+/* левая колонка блока — картина (поле side), закреплена при прокрутке длинного «пути» */
+.pg__hd:has(.pg__side) { align-self: start; position: sticky; top: calc(var(--hd76) + var(--r1)); }
+.pg__side { display: block; width: min(300px, 100%); height: auto; margin-top: var(--r1); border-radius: var(--rad); box-shadow: var(--shadow); }
+@media (max-width: 900px) { .pg__hd:has(.pg__side) { position: static; } .pg__side { display: none; } }
+/* мелкие подписи прописными — не меньше 12.5px (критик 10.12.2026: 11–11.5px на телефоне мелко) */
+.inner .eyebrow, .inner .person__r, .inner .bk__k, .inner .post__k, .inner .myth__k, .inner .mth__k, .inner .edc__f dt, .inner .duo__n span, .inner .csc__k { font-size: 12.5px; }
+/* картина консультации на телефоне — целиком, 16:9, без пустой полосы сбоку (критик 10.12.2026) */
+@media (max-width: 760px) { .pg__hero--art:not(.pg__hero--face) .pg__art:not([class*="pg__art--"]) { aspect-ratio: 16 / 9; height: auto; max-height: none; } .pg__hero--art:not(.pg__hero--face) .pg__art:not([class*="pg__art--"]) img { object-position: 50% 50%; } }
+.reg__files > .fld { grid-template-columns: minmax(0, 1fr); }   /* своё поле файла — на всю ширину колонки */

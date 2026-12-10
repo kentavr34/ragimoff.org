@@ -3,7 +3,7 @@
    собирает _tools/build_library.py. Новая книга или язык не требуют новых страниц.
    Как в прежней читалке: одна глава на экране, листание кнопками, клавишами ←/→ и свайпом, оглавление, размер шрифта,
    сноски во всплывающем окне, место чтения запоминается. Рама (шапка, темы, язык) — chrome.js, стили — site.css (раздел RDR). */
-import { initChrome, esc } from './chrome.js?v=12100953';
+import { initChrome, esc } from './chrome.js?v=12101006';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11121146', q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))), bid = (q.get('b') || '').replace(/[^\w-]/g, '');
@@ -137,6 +137,8 @@ async function show(i, push, hash) {
     try { const r = await fetch('books/' + bid + '/' + lang + '/' + String(cur).padStart(3, '0') + '.html?v=' + V); html = r.ok ? await r.text() : ''; } catch (e) { html = ''; }
     if (my !== turn) return;
     $('#rdChap .rdr__body').innerHTML = html || `<p class="rdr__note">${esc(t.none)}</p>`;
+    { const h = $('#rdChap .rdr__body').querySelector('h1, h2, h3'), nz = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();   /* заголовок главы не дважды (критик 10.12.2026) */
+      if (h && nz(h.textContent) === nz(x.t) && !h.previousElementSibling) h.remove(); }
     $$('#rdChap .rdr__body table').forEach(tb => { if (!tb.parentElement.classList.contains('rdr__tw') && !(trees() && (tb.parentElement.classList.contains('tbl-wrap') || tb.classList.contains('bk-codes')))) { const w = document.createElement('div'); w.className = 'rdr__tw'; tb.replaceWith(w); w.appendChild(tb); } });
     const pv = $('#rdPrev'), nx = $('#rdNext');
     pv.querySelector('span').textContent = cur > 1 ? toc()[cur - 2].t : t.title; pv.querySelector('i').textContent = '← ' + t.prev;

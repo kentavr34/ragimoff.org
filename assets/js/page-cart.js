@@ -4,9 +4,9 @@
    → оплата на странице ePoint: сразу картой или в рассрочку (оформляет банк, 04.11.2026).
    Сервер оплаты не менялся: тот же запрос /api/billing/epoint/create, что у прежней корзины; сумму считает сервер.
    Книги Фрейда продаются только на азербайджанском; книги Кенана и Самиры — на AZ, RU, EN (08.11.2026). */
-import { initChrome, esc, ARR } from './chrome.js?v=12100953';
-import { ORD } from './shop-order.js?v=12100953';
-import { cartRead, cartWrite } from './cart.js?v=12100953';
+import { initChrome, esc, ARR } from './chrome.js?v=12101006';
+import { ORD } from './shop-order.js?v=12101006';
+import { cartRead, cartWrite } from './cart.js?v=12101006';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PAY_API = 'https://api.ragimoff.org/api/billing/epoint/create';
@@ -17,7 +17,7 @@ const V = '12091435', cache = {};
 let step = 'cart', buyLang = '', turn = 0;
 
 const TX = {
-  az: { h: 'Səbət', lead: 'Seçdiyiniz kitablar. Sifarişi rəsmiləşdirib Epoint ilə kartla və ya hissə-hissə ödəyirsiniz.', empty: 'Səbət boşdur.', toShop: 'Kitablara keçin',
+  az: { h: 'Səbət', lead: 'Seçdiyiniz kitablar. Sifarişi rəsmiləşdirib Epoint ilə kartla və ya hissə-hissə ödəyirsiniz.', empty: 'Səbət boşdur.', toShop: 'Kitablara keçin', toBooks: 'Kitablar',
         qty: 'Say', remove: 'Sil', total: 'Cəm', items: 'kitab', checkout: 'Sifarişi rəsmiləşdir', more: 'Kitab seçməyə davam edin', clear: 'Səbəti təmizlə',
         h2: 'Sifarişin rəsmiləşdirilməsi', lead2: 'Çatdırılma üçün məlumatları yazın, sonra ödəniş üsulunu seçin.', back: 'Səbətə qayıt',
         lang: 'Kitabın dili', freud: 'Freydin kitabları yalnız Azərbaycan dilində satılır.', name: 'Ad Soyad', phone: 'Mobil nömrə',
@@ -26,7 +26,7 @@ const TX = {
         pay: 'Kartla ödə', inst: 'Hissə-hissə — bank taksiti', instNote: 'Taksiti bank rəsmiləşdirir.', payable: 'Ödəniləcək', send: 'Göndərilir…',
         payErr: 'Ödənişə keçmək alınmadı. Yenidən cəhd edin.', instOk: 'Taksit müraciətiniz qəbul edildi. Bank sizinlə əlaqə saxlayacaq — ödəniş hələ tutulmayıb.',
         orderOnly: 'Sifariş ver — qiyməti telefonla dəqiqləşdirəcəyik', done: 'Təşəkkür edirik! Sifarişiniz qeydə alındı — tezliklə əlaqə saxlayacağıq.', ask: 'qiymət sorğu ilə', set: 'dəst', setT: 'Freydin bütün kitabları bir dəstdə' },
-  ru: { h: 'Корзина', lead: 'Выбранные книги. Оформите заказ и оплатите через Epoint картой или в рассрочку.', empty: 'Корзина пуста.', toShop: 'Перейти к книгам',
+  ru: { h: 'Корзина', lead: 'Выбранные книги. Оформите заказ и оплатите через Epoint картой или в рассрочку.', empty: 'Корзина пуста.', toShop: 'Перейти к книгам', toBooks: 'Книги',
         qty: 'Кол-во', remove: 'Удалить', total: 'Итого', items: 'книг', checkout: 'Оформить заказ', more: 'Продолжить выбор книг', clear: 'Очистить корзину',
         h2: 'Оформление заказа', lead2: 'Укажите данные для доставки, затем выберите способ оплаты.', back: 'Вернуться в корзину',
         lang: 'Язык издания', freud: 'Книги Фрейда продаются только на азербайджанском.', name: 'Имя и фамилия', phone: 'Мобильный телефон',
@@ -35,7 +35,7 @@ const TX = {
         pay: 'Оплатить картой', inst: 'В рассрочку — через банк', instNote: 'Рассрочку оформляет банк.', payable: 'К оплате', send: 'Отправляем…',
         payErr: 'Не удалось перейти к оплате. Попробуйте снова.', instOk: 'Заявка на рассрочку принята. Банк свяжется с вами — оплата ещё не списана.',
         orderOnly: 'Оформить заказ — цену уточним по телефону', done: 'Спасибо! Заказ принят — мы скоро свяжемся с вами.', ask: 'цена по запросу', set: 'набор', setT: 'Все книги Фрейда одним набором' },
-  en: { h: 'Cart', lead: 'Your selected books. Place the order and pay through Epoint by card or in instalments.', empty: 'Your cart is empty.', toShop: 'Go to the books',
+  en: { h: 'Cart', lead: 'Your selected books. Place the order and pay through Epoint by card or in instalments.', empty: 'Your cart is empty.', toShop: 'Go to the books', toBooks: 'Books',
         qty: 'Qty', remove: 'Remove', total: 'Total', items: 'books', checkout: 'Place the order', more: 'Continue choosing books', clear: 'Clear the cart',
         h2: 'Checkout', lead2: 'Enter the delivery details, then choose how to pay.', back: 'Back to the cart',
         lang: 'Edition language', freud: 'Books by Freud are sold in Azerbaijani only.', name: 'Full name', phone: 'Mobile phone',
@@ -81,7 +81,7 @@ function head(lang) {
   const T = tx(lang);
   $('#crtHead').innerHTML = step === 'form'
     ? `<p class="pp__kind"><a href="cart.html" data-back>← ${esc(T.back)}</a></p><h1 class="pp__t">${esc(T.h2)}</h1><p class="pp__lead">${esc(T.lead2)}</p>`
-    : `<p class="pp__kind"><a href="shop.html">← ${esc(T.toShop)}</a></p><h1 class="pp__t">${esc(T.h)}</h1><p class="pp__lead">${esc(T.lead)}</p>`;
+    : `<a class="pp__back" href="shop.html">← ${esc(T.toBooks)}</a><h1 class="pp__t">${esc(T.h)}</h1><p class="pp__lead">${esc(T.lead)}</p>`;
 }
 
 function side(lang, list, btn) {
@@ -93,7 +93,10 @@ function side(lang, list, btn) {
 function renderCart(lang, d) {
   const T = tx(lang), list = cartRead();
   head(lang);
-  if (!list.length) { $('#crtBody').innerHTML = `<div class="crt__empty"><p>${esc(T.empty)}</p><a class="btn" href="shop.html">${esc(T.toShop)} ${ARR}</a></div>`; return; }
+  if (!list.length) {   /* пустая корзина — не голая строка: четыре книги-подсказки (критик 10.12.2026) */
+    const sug = d ? d.groups.flatMap(g => g.items).filter(x => x.cov && !x.bundle).slice(0, 4) : [];
+    const cards = sug.map(x => `<a class="crt__sg" href="book.html?b=${encodeURIComponent(x.id)}"><img src="assets/img/books/covers/${x.cov}-${lang}.jpg" alt="" width="160" height="240" loading="lazy"><b>${esc(x.t)}</b></a>`).join('');
+    $('#crtBody').innerHTML = `<div class="crt__empty"><p>${esc(T.empty)}</p>${cards ? `<div class="crt__sgs">${cards}</div>` : ''}<a class="btn" href="shop.html">${esc(T.toShop)} ${ARR}</a></div>`; return; }
   const rows = list.map((it, i) => {
     const b = bookOf(it, d), n = num(it), t = b && b.bundle ? T.setT : (b ? b.t : clean(it.title));
     const sub = b && b.bundle ? `${ORD.bundle.n || ''} ${esc(T.items)}` : (b ? esc(b.a || '') : '');

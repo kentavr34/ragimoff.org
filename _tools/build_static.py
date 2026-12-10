@@ -430,7 +430,11 @@ def build_chapters():
                 if not os.path.exists(f):
                     continue
                 body = io.open(f, encoding="utf-8").read()
-                plain = re.sub(r"<[^>]+>", " ", body)
+                # заголовок главы не дважды: если глава сама начинается с того же заголовка — убрать его (критик 10.12.2026)
+                mh = re.match(r"\s*(?:<(?:section|div)[^>]*>\s*)?(<h[123][^>]*>(.*?)</h[123]>)", body, re.S)
+                if mh and re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", mh.group(2))).strip().lower() == re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", ch["t"])).strip().lower():
+                    body = body[:mh.start(1)] + body[mh.end(1):]
+                plain =re.sub(r"<[^>]+>", " ", body)
                 title = "%s — %s | Doctor Ragimoff" % (re.sub(r"<[^>]+>", "", ch["t"]), bt)
                 o = {"title": title, "desc": clip(plain), "img": img, "h1": re.sub(r"<[^>]+>", "", ch["t"]), "book": bt, "bid": bid}
                 slug = "read/%s/%s" % (bid, key)

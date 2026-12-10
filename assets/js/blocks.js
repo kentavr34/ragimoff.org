@@ -1,6 +1,6 @@
 /* test/11 — блоки внутренних страниц: один набор на специалистов, консультации, контакты, тренинги, право, блог.
    Данные — data/<kind>/<slug>.<lang>.json (формат: _agent/docs/DATA_SCHEMA.md), подписи — content.js (T[l].pg), стили — site.css (раздел PG). */
-import { esc } from './chrome.js?v=12100953';
+import { esc } from './chrome.js?v=12101006';
 
 /* старые адреса сайта → адреса новой версии (одно место на весь сайт) */
 const PROG = { 'umumi-psixologiya': 'general', 'klinik-psixologiya': 'clinical', 'psixoterapiya-praktikumu': 'practicum', psixodiaqnostika: 'psychodiagnostics', qisamuddetli: 'cbt', psixoanaliz: 'psychoanalysis', 'aile-terapiyasi': 'family' };
@@ -44,6 +44,12 @@ const ext = u => (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '');
 const btns = (list, cls) => (list && list.length ? `<p class="pg__btns${cls || ''}">${list.map((b, i) => { const u = fixUrl(b[1]); return `<a class="btn${i ? ' btn--line' : ''}" href="${esc(u)}"${ext(u)}>${esc(String(b[0]).replace(/\s*[→›↗]+\s*$/, ''))}</a>`; }).join('')}</p>` : '');
 const sub = b => (b.sub ? `<p class="pg__sub">${rich(b.sub)}</p>` : '');
 
+/* карта на «Контактах» (критик 10.12.2026): координаты берутся из кнопки «Маршрут» (destination=широта,долгота) */
+function ctMap(b) {
+  const m = JSON.stringify(b.items || []).match(/destination=(-?[\d.]+),(-?[\d.]+)/); if (!m) return '';
+  const la = +m[1], lo = +m[2], d = .004, bb = [lo - d * 1.6, la - d, lo + d * 1.6, la + d].map(v => v.toFixed(5)).join('%2C');
+  return `<div class="ct__map rv"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=${bb}&amp;layer=mapnik&amp;marker=${la}%2C${lo}" title="Map" loading="lazy" referrerpolicy="no-referrer"></iframe></div>`;
+}
 const R = {
   cards: (b) => `<ol class="pcs${b.num ? ' pcs--num' : ''}">${b.items.map((x, i) => `<li class="pc2 rv">${x.n ? `<span class="pc2__n pc2__n--big">${esc(x.n)}</span>` : b.num ? `<span class="pc2__n">${String(i + 1).padStart(2, '0')}</span>` : ''}${x.t ? `<h3 class="pc2__t">${rich(x.t)}</h3>` : ''}${x.d ? `<p class="pc2__d">${rich(x.d)}</p>` : ''}</li>`).join('')}</ol>`,
   groups: (b) => `<div class="grps">${b.items.map(x => `<article class="grp rv">${x.meta ? `<p class="grp__m">${rich(x.meta)}</p>` : ''}<h3 class="grp__t${String(x.t || '').length > 70 ? ' grp__t--long' : ''}">${rich(x.t)}</h3>${x.d ? `<p class="grp__d">${rich(x.d)}</p>` : ''}${x.list && x.list.length ? `<ul class="grp__l">${x.list.map(i => `<li>${rich(i)}</li>`).join('')}</ul>` : ''}</article>`).join('')}</div>`,
@@ -62,7 +68,7 @@ const R = {
   stats: (b) => `<dl class="pp__facts pg__stats rv">${b.items.map(x => `<div class="fact"><dd>${rich(x[0])}</dd><dt>${rich(x[1])}</dt></div>`).join('')}</dl>`,
   table: (b) => `<div class="tblw rv"><table class="tbl">${b.caption ? `<caption>${rich(b.caption)}</caption>` : ''}${b.head && b.head.length ? `<thead><tr>${b.head.map(x => `<th>${rich(x)}</th>`).join('')}</tr></thead>` : ''}<tbody>${(b.rows || []).map(r => `<tr>${r.map(x => `<td>${rich(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
   quotes: (b) => `<div class="qts">${b.items.map(x => `<figure class="qt rv"><blockquote>${rich(x.text)}</blockquote><figcaption><b>${rich(x.name || '')}</b>${x.meta ? `<span>${rich(x.meta)}</span>` : ''}</figcaption></figure>`).join('')}</div>`,
-  contact: (b) => `<div class="cts">${b.items.map(x => `<div class="ct rv"><h3 class="ct__t">${rich(x.t || '')}</h3>${(x.p || []).map(p => `<p class="ct__p">${rich(p)}</p>`).join('')}${btns(x.btns)}${x.note ? `<p class="pnote">${rich(x.note)}</p>` : ''}</div>`).join('')}</div>`,
+  contact: (b) => `<div class="cts">${b.items.map(x => `<div class="ct rv"><h3 class="ct__t">${rich(x.t || '')}</h3>${(x.p || []).map(p => `<p class="ct__p">${rich(p)}</p>`).join('')}${btns(x.btns)}${x.note ? `<p class="pnote">${rich(x.note)}</p>` : ''}</div>`).join('')}</div>${ctMap(b)}`,
   links: (b) => `<ul class="lks rv">${b.items.map(x => { const u = fixUrl(x[1]); return `<li><a href="${esc(u)}"${ext(u)}>${rich(x[0])}</a>${x[2] ? `<span>${rich(x[2])}</span>` : ''}</li>`; }).join('')}</ul>`,
   note: (b) => `<div class="nt rv">${b.t ? `<h3 class="nt__t">${rich(b.t)}</h3>` : ''}${b.d ? `<p>${rich(b.d)}</p>` : ''}</div>`,
   figure: (b) => `<figure class="fig rv"><img src="${esc(fixImg(b.src))}" alt="${esc(b.cap || '')}" loading="lazy">${b.cap ? `<figcaption>${rich(b.cap)}</figcaption>` : ''}</figure>`,
@@ -87,7 +93,7 @@ export function renderBlocks(blocks, u, ctx) {
     if (h.length > 64) { b = Object.assign({}, b, { sub: h + (b.sub ? ' ' + b.sub : '') }); h = ''; }   /* длинная фраза — не заголовок раздела, а подзаголовок */
     const body = fn(b, u, ctx); if (!body) return '';
     if (b.type === 'stats') return `<section class="sec sec--stats"><div class="wrap">${body}</div></section>`;
-    return `<section class="sec${h ? '' : ' sec--tail'}" data-b="${b.type}"><div class="wrap pp__two"><div class="pg__hd">${h ? `<h2 class="pp__h rv">${rich(h)}</h2>` : ''}</div><div class="pg__bd">${sub(b)}${body}</div></div></section>`;
+    return `<section class="sec${h ? '' : ' sec--tail'}" data-b="${b.type}"><div class="wrap pp__two"><div class="pg__hd">${h ? `<h2 class="pp__h rv">${rich(h)}</h2>` : ''}${b.side ? `<img class="pg__side rv" src="${esc(fixImg(b.side))}" alt="" loading="lazy">` : ''}</div><div class="pg__bd">${sub(b)}${body}</div></div></section>`;
   }).join('');
 }
 
