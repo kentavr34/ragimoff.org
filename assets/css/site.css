@@ -1621,3 +1621,11 @@ body[data-kind="read"] .rdr__lg--toc .rdr__lib { font-size: calc(15px * min(var(
 /* картина консультации на телефоне — целиком, 16:9, без пустой полосы сбоку (критик 10.12.2026) */
 @media (max-width: 760px) { .pg__hero--art:not(.pg__hero--face) .pg__art:not([class*="pg__art--"]) { aspect-ratio: 16 / 9; height: auto; max-height: none; } .pg__hero--art:not(.pg__hero--face) .pg__art:not([class*="pg__art--"]) img { object-position: 50% 50%; } }
 .reg__files > .fld { grid-template-columns: minmax(0, 1fr); }   /* своё поле файла — на всю ширину колонки */
+/* форма записи 10.12.2026: части платежа, строки корпоративного тренинга (у каждой программы свои часы) */
+.reg__parts { font: 400 14.5px/1.45 var(--f-sub); color: var(--text); padding: var(--s2) var(--s3); border-left: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 7%, transparent); }
+.brow { padding-bottom: var(--r1); border-bottom: 1px solid var(--line); }
+.brow__x { margin-left: var(--s2); font: 500 13px/1 var(--f-sub); color: var(--gold-hi); text-decoration: underline; text-transform: none; letter-spacing: 0; }
+.chip--in { display: inline-flex; align-items: center; padding: 0 var(--s2); }
+.chip--in .inp { font: 500 15px/1.2 var(--f-sub); color: var(--milk); width: 5.5em; min-height: 0; height: calc(var(--tap) - 10px); padding: 0 var(--s2); border: 0; background: transparent; text-align: center; }
+.brow__hint { font: 400 14px/1.45 var(--f-sub); color: var(--text); opacity: .85; }
+.brow__add { align-self: flex-start; }

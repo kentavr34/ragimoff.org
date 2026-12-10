@@ -202,7 +202,7 @@ async def main():
                         if o.get("bad"): v.append("мусор в тексте: " + ",".join(o["bad"]))
                         if o.get("raw"): v.append("сырая разметка: " + ",".join(o["raw"]))
                         if o.get("empty"): v.append("пустых блоков: %d" % o["empty"])
-                        if o.get("h1", 0) > (4 if W < 700 else 3): v.append("заголовок в %d строк: %s" % (o["h1"], o.get("h1t")))
+                        if (o.get("h1") or 0) > (4 if W < 700 else 3): v.append("заголовок в %d строк: %s" % (o["h1"], o.get("h1t")))
                         if o.get("h1", 0) == 0: v.append("нет заголовка")
                         if o.get("h2long"): v.append("длинный заголовок раздела: " + " | ".join(o["h2long"]))
                         if o.get("tap"): v.append("мелкая область нажатия: " + ", ".join(o["tap"]))

@@ -1,14 +1,14 @@
 /* test/11 — прототип книжного магазина (shop.html) и страницы книги (book.html?b=<id>).
    Каталог — data/shop/index.<lang>.json (собирает _tools/build_shop.py из действующего магазина /books/, который не меняется).
    Чтение и заказ ведут в действующий магазин: корзина и оплата остаются там. Рама — chrome.js, стили — site.css (раздел SHP). */
-import { initChrome, esc, ARR } from './chrome.js?v=12101006';
+import { initChrome, esc, ARR } from './chrome.js?v=12101918';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11131215', kind = document.body.dataset.kind, cache = {};
 const bid = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('b') || '';
-import { ORD } from './shop-order.js?v=12101006';
-import { fixImg } from './blocks.js?v=12101006';
-import { cartRead, cartAdd } from './cart.js?v=12101006';
+import { ORD } from './shop-order.js?v=12101918';
+import { fixImg } from './blocks.js?v=12101918';
+import { cartRead, cartAdd } from './cart.js?v=12101918';
 let turn = 0, filter = (location.hash || '').replace('#', '') || 'all';          /* shop.html#freud — каталог сразу на нужном авторе */
 
 async function load(lang) {

@@ -31,7 +31,8 @@ CASES = [
     ("program.html?p=psychodiagnostics", r"^short-psixodiaqnostika$", u"Психодиагностика"),
     ("program.html?p=cbt", r"^short-kdt$", u"КПТ"),
     ("program.html?p=psychoanalysis", r"^short-psixoanaliz$", u"Психоанализ"),
-    ("program.html?p=family", r"^short-aile$", u"Семейная"),
+    ("program.html?p=family", r"^short-aile-m[12]$", u"Семейная"),   # два модуля — отдельные коды (слово Кенана 10.12.2026)
+    ("corporate.html", r"^b2b\|(online|offline)$", u"Проверка"),   # корпоративная заявка: часы и стоимость по каждой программе
 ]
 JS = r"""
 (async () => {
@@ -83,7 +84,13 @@ async def main():
             await cmd("Runtime.evaluate", expression="localStorage.setItem('r11_lang','ru')")
             for pg, svc, word in CASES:
                 await cmd("Page.navigate", url=BASE + pg)
-                await asyncio.sleep(2.0)
+                await asyncio.sleep(1.0)
+                for _ in range(40):   # ждать формы новой страницы (не больше 10 с): при загруженной машине 2 с не хватало
+                    w = await cmd("Runtime.evaluate", expression="document.readyState==='complete' && !!document.querySelector('#regBox form') && location.href.endsWith(%s)" % json.dumps(pg), returnByValue=True)
+                    if w.get("result", {}).get("value"):
+                        break
+                    await asyncio.sleep(.25)
+                await asyncio.sleep(.5)
                 r = await cmd("Runtime.evaluate", expression=JS, returnByValue=True, awaitPromise=True)
                 o = r.get("result", {}).get("value") or {"fail": "нет ответа страницы"}
                 v = []
