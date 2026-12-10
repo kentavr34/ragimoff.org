@@ -40,7 +40,7 @@ let chap = null;
 function chapNow() {
   if (document.body.dataset.kind !== 'read') return null;
   const b = (document.querySelector('.rdr') || {}).dataset ? document.querySelector('.rdr').dataset.book : '';
-  const q = new URLSearchParams(location.search || window.__Q || ''), m = location.pathname.match(/\/read\/([\w-]+)\/([^/]+)\.html$/);
+  const q = new URLSearchParams((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1)), m = location.pathname.match(/\/read\/([\w-]+)\/([^/]+)\.html$/);
   const c = q.get('p') || q.get('c') || (m && m[2] !== 'index' ? m[2] : '');
   return b && c && c !== '0' ? { b, c } : null;
 }

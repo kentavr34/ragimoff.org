@@ -1,11 +1,11 @@
 /* test/11 — страница программы обучения: один шаблон на все программы. Данные — programs.js, подписи — content.js (T[l].pp), форма — reg.js. */
-import { PROGRAMS } from './programs.js?v=12100644';
-import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12100644';
-import { rich, fixImg, artMosaic, artPhoto } from './blocks.js?v=12100644';
-import { regRender, regOpen } from './reg.js?v=12100644';
+import { PROGRAMS } from './programs.js?v=12100953';
+import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12100953';
+import { rich, fixImg, artMosaic, artPhoto } from './blocks.js?v=12100953';
+import { regRender, regOpen } from './reg.js?v=12100953';
 
 const $ = s => document.querySelector(s);
-const slug = (() => { const p = new URLSearchParams((location.search || window.__Q || '')).get('p'); return PROGRAMS.items[p] ? p : PROGRAMS.order[0]; })();
+const slug = (() => { const p = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('p'); return PROGRAMS.items[p] ? p : PROGRAMS.order[0]; })();
 const P = PROGRAMS.items[slug];
 const LAW_ON = slug === 'general' || slug === 'clinical';          /* блок «Юридические основы деятельности» — только у программ с дипломом института */
 const V = '12101100', lawCache = {};
