@@ -1,11 +1,11 @@
 /* test/11 — внутренняя страница из блоков: один сценарий на специалистов, консультации, контакты, тренинги, право, блог и статью.
    Вид страницы — <body data-kind="spec|cons|page|blog|post" data-slug="…">; данные — data/<папка>/<slug>.<lang>.json; рама — chrome.js; форма — reg.js. */
-import { initChrome, esc } from './chrome.js?v=12100339';
-import { renderBlocks, fixImg, fixUrl, rich } from './blocks.js?v=12100339';
-import { regRender, regOpen } from './reg.js?v=12100339';
-import { CONS, CONS_TOPIC } from './content.js?v=12100339';
+import { initChrome, esc } from './chrome.js?v=12100644';
+import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12100644';
+import { regRender, regOpen } from './reg.js?v=12100644';
+import { CONS, CONS_TOPIC } from './content.js?v=12100644';
 
-const V = '12100339';
+const V = '12100644';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const kind = document.body.dataset.kind || 'page';
 const q = new URLSearchParams((location.search || window.__Q || ''));
@@ -22,6 +22,11 @@ async function load(dir, name, lang) {                       /* нет стра�
   return null;
 }
 let cat = 'all', turn = 0;
+const HUB = {   /* шапка общей страницы консультаций */
+  az: { eye: 'Psixiatr və klinik psixoloq qəbulu', lead: 'Kənan Rəhimov və Samirə Rəhimova qəbul edir — əyani və onlayn. Mövzunu seçin: hər birinin öz səhifəsi və müalicə üsulları var.' },
+  ru: { eye: 'Приём психиатра и клинического психолога', lead: 'Принимают Кенан Рагимов и Самира Рагимова — очно и онлайн. Выберите тему: у каждой своя страница и свои методы лечения.' },
+  en: { eye: 'Psychiatrist and clinical psychologist', lead: 'Kenan Ragimov and Samira Ragimova see clients in person and online. Choose a topic: each has its own page and treatment methods.' },
+};
 
 function hero(d, u, back, backHref, cta) {
   const im = d.img ? fixImg(d.img) : '';
@@ -43,20 +48,28 @@ const page = initChrome({
     const h = t.reg; $('#regH').textContent = h.h; $('#regS').textContent = h.sub; regRender(t, lang);
     let d = await load(DIR[kind], slug, lang); if (my !== turn) return;
     /* общая страница раздела «Консультации» (consult.html?c=index): список всех консультаций из data/cons/index.<язык>.json */
-    if (d && !d.title && Array.isArray(d.items)) d = { title: t.nav.cons, blocks: [{ type: 'links', items: d.items.map(x => [x.title, 'consult.html?c=' + x.slug]) }] };
+    let hub = null;
+    if (d && !d.title && Array.isArray(d.items)) {   /* карточки тем: картина, раздел, название, описание — из страницы каждой консультации */
+      const pages = await Promise.all(d.items.map(x => load('cons', x.slug, lang))); if (my !== turn) return;
+      hub = d.items.map((x, i) => Object.assign({}, x, { p: pages[i] || {} }));
+      d = Object.assign({ title: t.nav.cons, blocks: [] }, HUB[lang] || HUB.az);
+    }
     if (!d) { document.title = u.none + ' — Doctor Ragimoff'; $('#pgHero').innerHTML = `<div class="pg__ht"><h1 class="pp__t">${esc(u.none)}</h1><p class="pp__cta"><a class="btn" href="index.html">${esc(u.home)}</a></p></div>`; $('#pgBlocks').innerHTML = ''; return; }
     document.title = d.title.replace(/<[^>]+>/g, '') + ' — Doctor Ragimoff';
     const needBlog = kind === 'post' || (d.blocks || []).some(b => b.type === 'articles');
     const ix = needBlog ? await load('blog', 'index', lang) : null; if (my !== turn) return;
     const blog = {}; if (ix) ix.items.forEach(a => { blog[a.slug] = a; });
-    const backHref = { spec: 'index.html#spec', cons: 'index.html#cons', page: 'index.html', blog: 'index.html#blog', post: 'blog.html' }[kind];
+    const backHref = { spec: 'index.html#spec', cons: 'consult.html?c=index', page: 'index.html', blog: 'index.html', post: 'blog.html' }[kind];
     const cta = kind === 'spec' || kind === 'cons' || slug === 'corporate' ? t.nav.cta : '';
-    hero(d, u, u.back[kind], backHref, cta);
+    hero(d, u, hub || kind === 'blog' ? u.home : u.back[kind], hub ? 'index.html' : backHref, cta);
+    if (hub) { $('#pgHero').classList.add('pg__hero--art'); $('#pgHero').insertAdjacentHTML('beforeend', artDuo(lang)); }
     let blocks = (d.blocks || []).slice();
     while (blocks.length && blocks[blocks.length - 1].type === 'cta') blocks.pop();                    /* призыв прямо перед формой записи лишний: форма ниже */
     let seenArt = false; blocks = blocks.filter(b => { if (b.type !== 'articles') return true; if (seenArt) return false; seenArt = true; return true; });   /* второй список статей подряд не нужен */
     if (kind === 'post') { blocks = blocks.map(b => (b.type === 'sources' ? Object.assign({}, b, { h: u.sources, sub: b.t }) : b)); if (d.author) { const i = blocks.findIndex(b => b.type === 'articles'); blocks.splice(i < 0 ? blocks.length : i, 0, { type: 'note', h: u.author, t: d.author[0], d: d.author[1] }); } }
-    $('#pgBlocks').innerHTML = kind === 'blog' ? blogPage(d, u) : renderBlocks(blocks, u, { t, blog });
+    $('#pgBlocks').innerHTML = hub
+      ? `<section class="sec"><div class="wrap"><div class="csl">${hub.map(x => `<a class="csc rv" href="consult.html?c=${esc(x.slug)}"><span class="csc__ph">${x.p.img ? `<img src="${esc(fixImg(x.p.img))}" alt="" loading="lazy" width="1664" height="928">` : ''}</span><span class="csc__k">${esc(x.p.eye || '')}</span><b class="csc__t">${esc(x.title)}</b><span class="csc__d">${esc(x.p.lead || '')}</span><span class="csc__m">${esc(t.edu.more)} →</span></a>`).join('')}</div></div></section>`
+      : kind === 'blog' ? blogPage(d, u) : renderBlocks(blocks, u, { t, blog });
     /* нижняя навигация: соседние страницы раздела */
     let other = '';
     if (kind === 'spec') other = `<span>${esc(u.other.spec)}</span>` + t.spec.p.map((p, i) => [i ? 'samira' : 'kenan', p.n]).filter(x => x[0] !== slug).map(x => `<a href="specialist.html?s=${x[0]}">${esc(x[1])}</a>`).join('');

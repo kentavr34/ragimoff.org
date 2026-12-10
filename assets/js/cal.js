@@ -8,7 +8,7 @@ const IDX = { general: 0, clinical: 1, practicum: 2, psychodiagnostics: 3, cbt: 
 const TX = {
   az: {
     h: '2027-ci ilin təqvimi', sub: 'Hansı ayda hansı təlim keçirilir: başlanğıc, son və alınan sənəd.',
-    head: ['Proqram', 'Başlanğıc', 'Son', 'Sənəd'], long: 'Əlavə təhsil (DPO) və praktikum — 1 il', short: 'Qısamüddətli təlimlər — 3 ay, hər biri ayrıca',
+    head: ['Proqram', 'Başlanğıc', 'Son', 'Sənəd'], long: 'Əlavə təhsil (DPO) və praktikum — 1\u00A0il', short: 'Qısamüddətli təlimlər — 3 ay, hər biri ayrıca',
     m: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'İyn', 'İyl', 'Avq', 'Sen', 'Okt', 'Noy', 'Dek'],
     mf: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'],
     t: { general: 'Ümumi psixologiya (DPO)', clinical: 'Klinik psixologiya (DPO)', practicum: 'Psixoterapiya praktikumu', psychodiagnostics: 'Psixodiaqnostika', family2: 'Ailə terapiyası · Modul 2: övlad-valideyn münasibətləri', cbt: 'Koqnitiv-davranış terapiyası', family1: 'Ailə terapiyası · Modul 1: cütlük terapiyası', psychoanalysis: 'Psixoanaliz' },
@@ -17,7 +17,7 @@ const TX = {
   },
   ru: {
     h: 'Расписание на 2027 год', sub: 'В какие месяцы идёт каждое обучение: начало, конец и документ.',
-    head: ['Программа', 'Начало', 'Конец', 'Документ'], long: 'ДПО и практикум — 1 год', short: 'Краткосрочные тренинги — по 3 месяца, каждый отдельно',
+    head: ['Программа', 'Начало', 'Конец', 'Документ'], long: 'ДПО и практикум — 1\u00A0год', short: 'Краткосрочные тренинги — по 3 месяца, каждый отдельно',
     m: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
     mf: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
     t: { general: 'Общая психология (ДПО)', clinical: 'Клиническая психология (ДПО)', practicum: 'Практикум по психотерапии', psychodiagnostics: 'Психодиагностика', family2: 'Семейная терапия · модуль 2: отношения ребёнка и родителей', cbt: 'Когнитивно-поведенческая терапия', family1: 'Семейная терапия · модуль 1: терапия пары', psychoanalysis: 'Психоанализ' },
@@ -26,7 +26,7 @@ const TX = {
   },
   en: {
     h: '2027 schedule', sub: 'Which months each programme runs: start, end and the document you receive.',
-    head: ['Programme', 'Start', 'End', 'Document'], long: 'CPD and practicum — 1 year', short: 'Short trainings — 3 months each, taken separately',
+    head: ['Programme', 'Start', 'End', 'Document'], long: 'CPD and practicum — 1\u00A0year', short: 'Short trainings — 3 months each, taken separately',
     m: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     mf: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     t: { general: 'General Psychology (CPD)', clinical: 'Clinical Psychology (CPD)', practicum: 'Psychotherapy Practicum', psychodiagnostics: 'Psychodiagnostics', family2: 'Family therapy · Module 2: child-parent relationships', cbt: 'Cognitive Behavioural Therapy', family1: 'Family therapy · Module 1: couple therapy', psychoanalysis: 'Psychoanalysis' },

@@ -15,7 +15,13 @@ const LONG_T = {
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
 const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k]);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const st = { kind: 'consult', who: 'kenan', fmt: 'online', topic: 0, prog: 0, hours: 20, enu: 'first', btopic: [0], goal: 0, count: 1, blang: 0, place: 0 };
+const st = { kind: 'consult', who: 'kenan', fmt: 'online', topic: 0, prog: 0, hours: 20, enu: 'first', btopic: [0], goal: 0, count: 1, blang: 0, place: 0, fmod: 2 };
+/* семейная терапия — два модуля, запись на каждый (слово Кенана 10.12.2026); код оплаты прежний short-aile, модуль — в заметке заявки */
+const FAM_I = 6, FAM = {
+  az: { l: 'Modul', o: [[2, 'Modul 2 · Övlad-valideyn münasibətləri · fevral–aprel 2027'], [1, 'Modul 1 · Cütlük terapiyası · iyul–sentyabr 2027']] },
+  ru: { l: 'Модуль', o: [[2, 'Модуль 2 · Отношения ребёнка и родителей · февраль–апрель 2027'], [1, 'Модуль 1 · Терапия пары · июль–сентябрь 2027']] },
+  en: { l: 'Module', o: [[2, 'Module 2 · Child-Parent Relationships · February–April 2027'], [1, 'Module 1 · Couple Therapy · July–September 2027']] },
+};
 let T = null, lang = 'ru', box = null;
 
 const chips = (name, opts, cur, multi) => `<div class="chips" role="group">${opts.map((o, i) => { const v = Array.isArray(o) ? o[0] : i, l = Array.isArray(o) ? o[1] : o; const on = multi ? cur.includes(v) : cur === v;
@@ -41,7 +47,7 @@ function html() {
   const who = row(r.who.l, chips('who', r.who.o, st.who)), fmt = row(r.fmt.l, chips('fmt', r.fmt.o, st.fmt));
   let body = '';
   if (k === 'consult') body = row(r.topic, chips('topic', topics, st.topic)) + (st.topic === ENU ? row(r.enu.l, chips('enu', r.enu.o, st.enu)) : who + fmt) + (st.topic === topics.length - 1 ? field('other', r.f.other, 'text', 'maxlength="160"') : '');
-  if (k === 'edu') body = row(r.prog, chips('prog', T.edu.p.map(p => p.t), st.prog)) + files();
+  if (k === 'edu') body = row(r.prog, chips('prog', T.edu.p.map(p => p.t), st.prog)) + (st.prog === FAM_I ? row((FAM[lang] || FAM.ru).l, chips('fmod', (FAM[lang] || FAM.ru).o, st.fmod)) : '') + files();
   if (k === 'ind') body = who + fmt + row(r.hours.l, `<div class="step"><button type="button" class="step__b" data-step="-5" aria-label="−5">−</button><output class="step__v">${st.hours}</output><button type="button" class="step__b" data-step="5" aria-label="+5">+</button><span class="step__h">${esc(r.hours.min)}</span></div>`) + files();
   if (k === 'b2b') body = field('company', r.f.company, 'text', 'autocomplete="organization" maxlength="120"') + row(r.b2b.topic, chips('btopic', T.corp.t.concat([r.b2b.other]), st.btopic, true))
     + row(r.b2b.goal.l, chips('goal', r.b2b.goal.o, st.goal)) + row(r.b2b.count.l, chips('count', r.b2b.count.o, st.count)) + row(r.b2b.lang.l, chips('blang', r.b2b.lang.o, st.blang)) + row(r.b2b.place.l, chips('place', r.b2b.place.o, st.place));
@@ -56,7 +62,7 @@ function keep() { const o = {}; box.querySelectorAll('input:not([type=file])').f
 function draw(vals) { box.innerHTML = html(); if (vals) Object.keys(vals).forEach(n => { const i = box.querySelector(`input[name="${n}"]`); if (i && vals[n]) i.value = vals[n]; }); }
 
 export function regRender(t, l) { T = t; lang = l; box = document.getElementById('regBox'); if (!box || !t.reg) return; draw(box.querySelector('form') ? keep() : null); }
-export function regOpen(kind, topic, prog, who) { if (!box) return; const v = keep(); if (kind) st.kind = kind; if (topic != null) st.topic = topic; if (prog != null) st.prog = prog; if (who) st.who = who; draw(v); }
+export function regOpen(kind, topic, prog, who, fmod) { if (!box) return; const v = keep(); if (kind) st.kind = kind; if (topic != null) st.topic = topic; if (prog != null) st.prog = prog; if (who) st.who = who; if (fmod) st.fmod = fmod; draw(v); }
 
 const b64 = f => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => res(''); r.readAsDataURL(f); });
 function say(text, bad, wa) { const m = box.querySelector('.reg__msg'); m.hidden = false; m.className = 'reg__msg' + (bad ? ' is-err' : ''); m.innerHTML = esc(text) + (wa ? ` <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a>` : ''); }
@@ -71,7 +77,7 @@ async function submit(form) {
   const lab = (o, v) => { const x = o.find(a => a[0] === v); return x ? x[1] : ''; };
   let service = '', note = '';
   if (k === 'consult') { const en = st.topic === ENU; service = en ? 'consult|kenan|enurez-' + st.enu : `consult|${st.who}|${st.fmt}`; const tp = st.topic < T.cons.t.length ? T.cons.t[st.topic][0] : r.topicOther + ': ' + g('other'); note = (en ? [lab(r.who.o, 'kenan'), tp, lab(r.enu.o, st.enu)] : [lab(r.who.o, st.who), lab(r.fmt.o, st.fmt), tp]).join(' · '); }
-  if (k === 'edu') { service = PROG[st.prog]; note = T.edu.p[st.prog].t; }
+  if (k === 'edu') { service = PROG[st.prog]; note = T.edu.p[st.prog].t; if (st.prog === FAM_I) note += ' · ' + lab((FAM[lang] || FAM.ru).o, st.fmod); }
   if (k === 'ind') { const rate = RATE[st.who === 'both' ? 'both' : 'one'][st.fmt]; service = `individual|${st.who}|${st.fmt}|${st.hours}`; note = [lab(r.who.o, st.who), lab(r.fmt.o, st.fmt), `${st.hours} × ${rate} = ${st.hours * rate} AZN`].join(' · '); }
   if (k === 'b2b') { service = 'b2b-request'; const all = T.corp.t.concat([r.b2b.other]); note = [g('company'), r.b2b.topic + ': ' + st.btopic.map(i => all[i]).join(', '), r.b2b.goal.l + ': ' + r.b2b.goal.o[st.goal], r.b2b.count.l + ': ' + r.b2b.count.o[st.count], r.b2b.lang.l + ': ' + r.b2b.lang.o[st.blang], r.b2b.place.l + ': ' + r.b2b.place.o[st.place]].join(' · '); }
   const btn = form.querySelector('.reg__go'), lbl = btn.textContent; btn.disabled = true; btn.textContent = r.sending;

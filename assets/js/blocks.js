@@ -1,6 +1,6 @@
 /* test/11 — блоки внутренних страниц: один набор на специалистов, консультации, контакты, тренинги, право, блог.
    Данные — data/<kind>/<slug>.<lang>.json (формат: _agent/docs/DATA_SCHEMA.md), подписи — content.js (T[l].pg), стили — site.css (раздел PG). */
-import { esc } from './chrome.js?v=12100339';
+import { esc } from './chrome.js?v=12100644';
 
 /* старые адреса сайта → адреса новой версии (одно место на весь сайт) */
 const PROG = { 'umumi-psixologiya': 'general', 'klinik-psixologiya': 'clinical', 'psixoterapiya-praktikumu': 'practicum', psixodiaqnostika: 'psychodiagnostics', qisamuddetli: 'cbt', psixoanaliz: 'psychoanalysis', 'aile-terapiyasi': 'family' };
@@ -90,3 +90,26 @@ export function renderBlocks(blocks, u, ctx) {
     return `<section class="sec${h ? '' : ' sec--tail'}" data-b="${b.type}"><div class="wrap pp__two"><div class="pg__hd">${h ? `<h2 class="pp__h rv">${rich(h)}</h2>` : ''}</div><div class="pg__bd">${sub(b)}${body}</div></div></section>`;
   }).join('');
 }
+
+/* Картины шапок (слово Кенана 10.12.2026: «в блоке героя страниц обучения и общей по консультациям — скукота и примитивщина»).
+   Обучение и программы — мозаика живых фото занятий; общая страница консультаций — оба специалиста. */
+const PH_ALT = {
+  az: ['Kənan Rəhimov dinləyicilərlə görüşdə', 'Məzunlar qrupu', 'Dinləyicilər qrupu'],
+  ru: ['Кенан Рагимов на встрече со слушателями', 'Группа выпускников', 'Группа слушателей'],
+  en: ['Kenan Ragimov at a meeting with students', 'A group of graduates', 'A group of students'],
+};
+const ea = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export function artMosaic(lang) {
+  const a = PH_ALT[lang] || PH_ALT.az, P = 'assets/img/programs/proof/';
+  return `<figure class="pg__art pg__art--mos"><span class="mos__i mos__a"><img src="${P}meeting.jpg" alt="${ea(a[0])}" width="960" height="1280" fetchpriority="high"></span><span class="mos__i mos__b"><img src="${P}group.jpg" alt="${ea(a[1])}" width="800" height="450"></span><span class="mos__i mos__c"><img src="${P}outdoor.jpg" alt="${ea(a[2])}" width="799" height="600"></span></figure>`;
+}
+const DUO = {
+  az: [['Kənan Rəhimov', 'Psixiatr-psixoterapevt'], ['Samirə Rəhimova', 'Klinik psixoloq']],
+  ru: [['Кенан Рагимов', 'Психиатр-психотерапевт'], ['Самира Рагимова', 'Клинический психолог']],
+  en: [['Kenan Ragimov', 'Psychiatrist-psychotherapist'], ['Samira Ragimova', 'Clinical psychologist']],
+};
+export function artDuo(lang) {
+  const d = DUO[lang] || DUO.az;
+  return `<figure class="pg__art pg__art--duo">${['kenan', 'samira'].map((s, i) => `<a class="duo__i" href="specialist.html?s=${s}"><span class="duo__ph"><img src="assets/img/specialists/${s}.jpg" alt="${ea(d[i][0])}" width="${i ? 576 : 670}" height="${i ? 1024 : 1200}" fetchpriority="high"></span><span class="duo__n"><b>${ea(d[i][0])}</b><span>${ea(d[i][1])}</span></span></a>`).join('')}</figure>`;
+}
+export function artPhoto(src, alt) { return `<figure class="pg__art pg__art--ph"><img src="${ea(src)}" alt="${ea(alt || '')}" width="900" height="1600" fetchpriority="high"></figure>`; }
