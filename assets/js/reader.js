@@ -3,7 +3,7 @@
    собирает _tools/build_library.py. Новая книга или язык не требуют новых страниц.
    Как в прежней читалке: одна глава на экране, листание кнопками, клавишами ←/→ и свайпом, оглавление, размер шрифта,
    сноски во всплывающем окне, место чтения запоминается. Рама (шапка, темы, язык) — chrome.js, стили — site.css (раздел RDR). */
-import { initChrome, esc } from './chrome.js?v=12101918';
+import { initChrome, esc } from './chrome.js?v=12111048';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11121146', q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))), bid = (q.get('b') || '').replace(/[^\w-]/g, '');
@@ -18,6 +18,40 @@ const U = {
         only: 'Bu kitabın yayımlandığı dil:', other: 'Başka dilde okuyun:', none: 'Kitap bulunamadı', ch: 'Bölüm', of: '/', close: 'Kapat', search: 'Kitapta arama', searchPh: 'Ad veya kod, örneğin 6B00', nores: 'Hiçbir şey bulunamadı', toggle: 'Grubu aç veya kapat', names: { az: 'Azerbaycan dili', ru: 'Rusça', en: 'İngilizce', tr: 'Türkçe' }, short: { az: 'Azərbaycanca', ru: 'По-русски', en: 'English', tr: 'Türkçe' } },
 };
 for (const k of Object.keys(U)) Object.assign(U[k], { home: { ru: 'На главную', az: 'Ana səhifə', en: 'Home', tr: 'Ana sayfa' }[k], theme: { ru: 'Тема', az: 'Mövzu', en: 'Theme', tr: 'Tema' }[k], lng: { ru: 'Язык книги', az: 'Kitabın dili', en: 'Book language', tr: 'Kitabın dili' }[k] });
+/* авторское право и запрет печати (слово Кенана 11.12.2026): книги — только для чтения онлайн; печать и «Сохранить как PDF» закрыты;
+   копирование сайта и распространение книг в электронном или печатном виде запрещено; цитировать — со ссылкой на источник */
+const LAW = {
+  ru: { by: 'Кенан Рагимов', src: 'Источник', law: '© Кенан Рагимов. Все права защищены. Книги на этом сайте открыты только для чтения онлайн. Копирование сайта, сохранение книг в PDF, а также распространение книг полностью или частями в виде электронных или печатных изданий без письменного разрешения автора запрещены: это нарушение авторских прав, такие копии являются контрафактом и влекут ответственность по закону. Цитировать материалы сайта можно только с указанием автора и ссылкой на источник — ragimoff.org.',
+        print: 'Печать и сохранение книг в PDF недоступны. Книги сайта ragimoff.org открыты только для чтения онлайн. © Кенан Рагимов.' },
+  az: { by: 'Kenan Ragimov', src: 'Mənbə', law: '© Kenan Ragimov. Bütün hüquqlar qorunur. Bu saytdakı kitablar yalnız onlayn oxumaq üçündür. Saytın surətinin çıxarılması, kitabların PDF formatında saxlanılması, habelə kitabların tam və ya hissə-hissə elektron və ya çap nəşri şəklində müəllifin yazılı icazəsi olmadan yayılması qadağandır: bu, müəllif hüquqlarının pozulmasıdır, belə nüsxələr kontrafakt sayılır və qanunla məsuliyyətə səbəb olur. Sayt materiallarından yalnız müəllifi və mənbəni — ragimoff.org — göstərməklə sitat gətirmək olar.',
+        print: 'Kitabları çap etmək və PDF formatında saxlamaq mümkün deyil. ragimoff.org saytındakı kitablar yalnız onlayn oxumaq üçündür. © Kenan Ragimov.' },
+  en: { by: 'Kenan Ragimoff', src: 'Source', law: '© Kenan Ragimoff. All rights reserved. The books on this site are for online reading only. Copying the site, saving the books as PDF, or distributing the books in whole or in part as e-books or printed editions without the author’s written permission is prohibited: it infringes copyright, such copies are counterfeit, and liability arises under the law. You may quote materials from the site only with attribution to the author and a link to the source, ragimoff.org.',
+        print: 'Printing and saving the books as PDF are not available. The books on ragimoff.org are for online reading only. © Kenan Ragimoff.' },
+  tr: { by: 'Kenan Ragimov', src: 'Kaynak', law: '© Kenan Ragimov. Tüm hakları saklıdır. Bu sitedeki kitaplar yalnızca çevrimiçi okuma içindir. Sitenin kopyalanması, kitapların PDF olarak kaydedilmesi ve yazarın yazılı izni olmadan kitapların tamamen veya kısmen elektronik ya da basılı kitap olarak dağıtılması yasaktır: bu, telif hakkı ihlalidir; bu tür kopyalar korsan sayılır ve yasal sorumluluk doğurur. Site içeriğinden yalnızca yazar ve kaynak (ragimoff.org) belirtilerek alıntı yapılabilir.',
+        print: 'Kitapları yazdırmak ve PDF olarak kaydetmek mümkün değildir. ragimoff.org sitesindeki kitaplar yalnızca çevrimiçi okuma içindir. © Kenan Ragimov.' },
+};
+const law = () => LAW[lang] || LAW[site] || LAW.ru;
+function lawNote() {
+  const L = law(); let p = $('#rdLaw');
+  if (!p) { p = document.createElement('p'); p.id = 'rdLaw'; p.className = 'rdr__law'; $('#rdPager').after(p); }
+  p.textContent = L.law; p.lang = lang;
+  document.body.dataset.noprint = L.print;
+}
+document.documentElement.classList.add('rd-noprint');
+/* Ctrl+P / Cmd+P — не печатать, а показать запрет; печать из меню браузера даёт пустой лист с тем же текстом (site.css, раздел RDR-PRINT) */
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'p' || e.key === 'P' || e.code === 'KeyP')) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    const pop = $('#rdPop'); if (pop) { pop.innerHTML = `<p>${esc(law().print)}</p>`; pop.hidden = false; }
+  }
+}, true);
+/* скопированный из книги текст уходит с подписью автора и ссылкой на источник */
+document.addEventListener('copy', e => {
+  const s = getSelection(), txt = s ? String(s) : '';
+  if (!txt.trim() || !e.clipboardData || !s.anchorNode || !$('#rdChap') || !$('#rdChap').contains(s.anchorNode)) return;
+  const L = law(), tail = `\n\n— ${L.by}${B && B.t && B.t[lang] ? ', «' + B.t[lang] + '»' : ''}. ${L.src}: ${location.origin}${location.pathname}`;
+  e.clipboardData.setData('text/plain', txt + tail); e.preventDefault();
+});
 const SITE = ['az', 'ru', 'en'];
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 let B = null, site = 'ru', lang = 'az', cur = 0, curId = '', turn = 0, clsSel = store.get('r11_rd_cls_' + bid) || 'icd', forced = window.__LANG || (new URLSearchParams(location.search).get('l') || '').toLowerCase();   /* снимок главы: язык книги = язык адреса; ?l=tr — прямая ссылка на язык книги */
@@ -116,7 +150,7 @@ function frame() {
     <p class="rdr__more"><a class="sh__link" href="book.html?b=${bid}">${esc(t.about)}</a></p>
     <p class="pp__cta"><button type="button" class="btn" data-go="${saved > 0 && saved <= N() ? saved : 1}">${esc(saved > 0 && saved <= N() ? t.cont : t.start)}</button></p></div></div>
     <nav class="rdr__contents" aria-label="${esc(t.toc)}"><h2 class="pp__h">${esc(t.toc)}</h2><ol>${toc().map(li).join('')}</ol></nav>`;
-  renderTocs();
+  renderTocs(); lawNote();
   document.title = B.t[lang] + ' — Doctor Ragimoff'; document.documentElement.lang = lang;
 }
 

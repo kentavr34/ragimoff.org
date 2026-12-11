@@ -1629,3 +1629,12 @@ body[data-kind="read"] .rdr__lg--toc .rdr__lib { font-size: calc(15px * min(var(
 .chip--in .inp { font: 500 15px/1.2 var(--f-sub); color: var(--milk); width: 5.5em; min-height: 0; height: calc(var(--tap) - 10px); padding: 0 var(--s2); border: 0; background: transparent; text-align: center; }
 .brow__hint { font: 400 14px/1.45 var(--f-sub); color: var(--text); opacity: .85; }
 .brow__add { align-self: flex-start; }
+
+/* RDR-PRINT (слово Кенана 11.12.2026): книги — только для чтения онлайн. Уведомление об авторском праве под главой;
+   при печати и «Сохранить как PDF» вместо книги — один лист с запретом (текст — body[data-noprint], ставит reader.js) */
+.rdr__law { max-width: var(--rd-w); margin: var(--r2) auto 0; padding-top: var(--p14); border-top: 1px solid var(--line); font: 400 13px/1.5 var(--f-sub); color: var(--text); opacity: .75; }
+@media print {
+  html.rd-noprint body > * { display: none !important; }
+  html.rd-noprint body { background: #fff !important; }
+  html.rd-noprint body::before { content: attr(data-noprint); display: block; margin: 30mm 20mm; font: 400 16pt/1.5 Georgia, serif; color: #000; }
+}
