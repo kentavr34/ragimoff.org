@@ -233,7 +233,10 @@ async def main():
                     ok = os.path.isfile(os.path.join(D, path))
                 if ok and qs:
                     k, _, val = qs.split("#")[0].partition("=")
-                    dirn = {"s": "spec", "c": "cons", "a": "blog"}.get(k)
+                    # ?s= / ?c= / ?a= — адрес данных только у страниц специалиста, консультации и статьи;
+                    # у остальных ?s= — метка источника перехода (/cp/?s=book, /go/…?s=fb), не данные (12.12.2026)
+                    page = os.path.basename(path) or "index.html"
+                    dirn = {"s": "spec", "c": "cons", "a": "blog"}.get(k) if page in ("specialist.html", "consult.html", "article.html") else None
                     if dirn:
                         ok = bool(glob.glob(os.path.join(D, "data", dirn, val + ".*.json")))
                 if not ok:

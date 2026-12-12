@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какой демон в тебе? — тест по мотивам романа «Иллюминант»</title>
+<meta name="description" content="Развлекательный тест по мотивам трилогии Кенана Рагимова «Иллюминант»: семь грехов, семь архидемонов и твой свет против них.">
+<meta property="og:title" content="Какой демон в тебе?">
+<meta property="og:description" content="8 вопросов. Семь грехов, семь архидемонов — и твой свет против них. Игра по мотивам романа «Иллюминант».">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--ink:#e9e6df;--mute:#9a978f;--line:#2a2f3a;--acc:#c9a54a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#0d0f14 60%);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font:14px system-ui,sans-serif;color:var(--mute)}
+.top a{color:var(--mute);text-decoration:none}
+.lang button{background:none;border:1px solid var(--line);color:var(--mute);padding:4px 10px;border-radius:14px;cursor:pointer;font:13px system-ui}
+.lang button.on{color:var(--ink);border-color:var(--acc)}
+h1{font-size:34px;line-height:1.15;margin:34px 0 10px;font-weight:normal;letter-spacing:.5px}
+.lead{color:var(--mute);margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.btn{display:inline-block;background:var(--acc);color:#14110a;border:0;border-radius:24px;padding:12px 26px;font:600 16px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.bar{height:4px;background:var(--line);border-radius:2px;margin:0 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.q{font-size:21px;margin:0 0 18px}
+.opt{display:block;width:100%;text-align:left;background:#1c212b;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:13px 16px;margin:0 0 10px;font:16px/1.4 system-ui,sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.res-sigil{width:150px;height:150px;border-radius:50%;margin:6px auto 18px;display:flex;align-items:center;justify-content:center;font:700 54px Georgia;color:#0d0f14;box-shadow:0 0 60px var(--glow)}
+.res-name{text-align:center;font-size:32px;margin:0}
+.res-sin{text-align:center;color:var(--mute);font:15px system-ui;margin:4px 0 18px;text-transform:uppercase;letter-spacing:2px}
+.light{border-left:3px solid var(--glow);padding:6px 0 6px 14px;margin:18px 0;color:#d8d4ca}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.share a,.share button{font:14px system-ui;padding:8px 14px;border-radius:18px;border:1px solid var(--line);background:#1c212b;color:var(--ink);text-decoration:none;cursor:pointer}
+.small{font:13px/1.5 system-ui,sans-serif;color:var(--mute);margin-top:26px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="https://ragimoff.org/" id="home">ragimoff.org</a>
+    <div class="lang"><button data-l="ru">RU</button> <button data-l="en">EN</button></div></div>
+
+  <section id="start">
+    <h1 id="t_title"></h1>
+    <p class="lead" id="t_lead"></p>
+    <button class="btn" id="go"></button>
+    <p class="small" id="t_note"></p>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card"><p class="q" id="qtext"></p><div id="opts"></div></div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card" id="rcard">
+      <div class="res-sigil" id="sigil"></div>
+      <p class="res-name" id="rname"></p>
+      <p class="res-sin" id="rsin"></p>
+      <p id="rdesc"></p>
+      <p class="light" id="rlight"></p>
+    </div>
+    <div class="share" id="share"></div>
+    <p><a class="btn" id="read" href="#"></a> <button class="btn ghost" id="again"></button></p>
+    <p class="small" id="t_note2"></p>
+  </section>
+</div>
+
+<script>
+// Тест по мотивам трилогии «Иллюминант» (канон: Illumunant/RULES/02_КАНОН.md, Часть 0).
+// Иллюстрации демонов — позже, только по «да» Кенана; сейчас знак-сигил в цвете воина света.
+const D={
+ L:{n:{ru:"Люцифер",en:"Lucifer"},s:{ru:"гордыня",en:"pride"},c:"#e8d9a0",g:"Л",
+    d:{ru:"Ты привык быть тем, на кого равняются. Ошибка для тебя хуже боли, а помощь — почти поражение. Люцифер в этой истории не злодей, а испытатель: он проверяет, умеешь ли ты остаться человеком на вершине.",
+       en:"You are used to being the one others look up to. A mistake hurts you more than pain, and asking for help feels like defeat. In this story Lucifer is not a villain but an examiner: he tests whether you can stay human at the top."},
+    l:{ru:"Твой свет — смирение без унижения: сказать «я не знаю» и «помоги» и не потерять себя.",en:"Your light is humility without humiliation: to say “I don’t know” and “help me” and not lose yourself."}},
+ A:{n:{ru:"Асмодей",en:"Asmodeus"},s:{ru:"соблазн",en:"lust"},c:"#9b6bd6",g:"А",
+    d:{ru:"Ты живёшь ощущениями и умеешь очаровывать. Скука для тебя страшнее риска, а «нельзя» звучит как приглашение. Асмодей шепчет, что желание — это и есть ты.",
+       en:"You live by sensation and know how to charm. Boredom scares you more than risk, and “forbidden” sounds like an invitation. Asmodeus whispers that your desire is all you are."},
+    l:{ru:"Твой свет — фиолетовый, свет Афины: верность тому, что выбрал, а не тому, что манит сейчас.",en:"Your light is violet, Athena’s light: loyalty to what you chose, not to what tempts you now."}},
+ S:{n:{ru:"Сатана",en:"Satan"},s:{ru:"гнев",en:"wrath"},c:"#d9473f",g:"С",
+    d:{ru:"Ты чувствуешь несправедливость кожей и вспыхиваешь быстрее, чем успеваешь подумать. Твой огонь защищает слабых, но может сжечь и близких. Сатана ждёт одного слова: «будь он проклят».",
+       en:"You feel injustice on your skin and flare up before you can think. Your fire protects the weak, but it can burn those close to you. Satan waits for a single phrase: “curse him.”"},
+    l:{ru:"Твой свет — красный, огонь Гунжида: сила, которая греет, а не испепеляет.",en:"Your light is red, Gunjid’s fire: strength that warms instead of burning down."}},
+ M:{n:{ru:"Маммон",en:"Mammon"},s:{ru:"алчность",en:"greed"},c:"#e08a3a",g:"М",
+    d:{ru:"Ты умеешь считать, копить и не упускать выгоду. Надёжность для тебя — это запас. Маммон говорит, что всего никогда не бывает достаточно, — и в этом его ложь.",
+       en:"You know how to count, save and never miss a gain. For you, safety means reserves. Mammon says there is never enough — and that is his lie."},
+    l:{ru:"Твой свет — оранжевый, земля Ахмета: щедрость, которая делает богаче того, кто даёт.",en:"Your light is orange, Ahmet’s earth: generosity that makes the giver richer."}},
+ V:{n:{ru:"Левиафан",en:"Leviathan"},s:{ru:"зависть",en:"envy"},c:"#3f7fd9",g:"Л",
+    d:{ru:"Ты остро видишь, чего у тебя нет, а у других есть. Сравнение — твой тайный счёт. Левиафан тянет в глубину: туда, где чужое счастье кажется украденным у тебя.",
+       en:"You see sharply what others have and you lack. Comparison is your secret ledger. Leviathan pulls you into the deep, where someone else’s happiness feels stolen from you."},
+    l:{ru:"Твой свет — синий, вода Иогана: радоваться чужому так же, как своему.",en:"Your light is blue, Johann’s water: to rejoice in another’s good as in your own."}},
+ B:{n:{ru:"Вельзевул",en:"Beelzebub"},s:{ru:"чревоугодие",en:"gluttony"},c:"#4fae5c",g:"В",
+    d:{ru:"Ты любишь жизнь на вкус: еду, удовольствия, «ещё немного». Мера для тебя скучна. Вельзевул обещает, что следующий кусок наконец насытит.",
+       en:"You love life by taste: food, pleasures, “just a little more.” Moderation bores you. Beelzebub promises that the next bite will finally satisfy."},
+    l:{ru:"Твой свет — зелёный, птицы Элендиэль: лёгкость того, кому достаточно.",en:"Your light is green, Elendiel’s birds: the lightness of one who has enough."}},
+ F:{n:{ru:"Бельфегор",en:"Belphegor"},s:{ru:"уныние",en:"sloth"},c:"#e3c53c",g:"Б",
+    d:{ru:"Ты устал раньше, чем начал. Мир кажется серым, а усилие — бессмысленным. Бельфегор не кричит — он тихо уговаривает остаться лежать.",
+       en:"You are tired before you begin. The world looks grey and effort pointless. Belphegor doesn’t shout — he quietly talks you into staying down."},
+    l:{ru:"Твой свет — жёлтый, свет Ангелины-целительницы: один маленький шаг навстречу дню.",en:"Your light is yellow, Angelina the healer’s light: one small step toward the day."}}
+};
+const Q=[
+ {ru:"Тебя публично поправили на работе. Что внутри?",en:"Someone corrects you in public at work. What happens inside?",
+  o:[["L","Обида: я лучше знаю, просто не стал спорить","Resentment: I know better, I just didn’t argue"],["S","Вспышка — хочется ответить жёстко","A flash — I want to hit back hard"],["V","Думаю, почему его слушают больше, чем меня","I wonder why people listen to him more than to me"],["F","Ну и ладно. Всё равно ничего не изменится","Whatever. Nothing will change anyway"]]},
+ {ru:"Свободный вечер, никаких обязательств. Ты…",en:"A free evening, no obligations. You…",
+  o:[["B","Заказываю что-то очень вкусное и много","Order something very tasty, and plenty of it"],["A","Иду туда, где новые люди и немного риска","Go where there are new people and a little risk"],["F","Лежу. Даже сериал выбрать лень","Lie down. Too tired even to pick a series"],["M","Разбираю финансы или подрабатываю","Sort out finances or take a side job"]]},
+ {ru:"Друг купил то, о чём ты давно мечтал.",en:"A friend bought the thing you’ve long dreamed of.",
+  o:[["V","Поздравляю — и неделю об этом думаю","I congratulate him — and think about it for a week"],["M","Считаю, сколько мне ещё копить","I calculate how much longer I need to save"],["L","Говорю, что мне это не так уж и нужно","I say I don’t really need it anyway"],["S","Раздражает, как он этим хвастается","It annoys me how he shows it off"]]},
+ {ru:"Что тебе труднее всего сказать вслух?",en:"What is hardest for you to say out loud?",
+  o:[["L","«Я был неправ»","“I was wrong”"],["M","«Возьми, это бесплатно»","“Take it, it’s free”"],["A","«Нет, мне это не нужно»","“No, I don’t need this”"],["F","«Я справлюсь»","“I can handle it”"]]},
+ {ru:"В очереди кто-то влез перед тобой.",en:"Someone cuts in front of you in line.",
+  o:[["S","Скажу всё, что думаю, громко","I say exactly what I think, loudly"],["L","Смотрю так, чтобы он понял, кто здесь кто","I give a look that shows who’s who here"],["F","Молчу. Нет сил связываться","I stay silent. No energy to get involved"],["V","Злюсь, что наглым всегда везёт","I’m angry that the pushy ones always win"]]},
+ {ru:"Чего ты боишься больше всего?",en:"What do you fear most?",
+  o:[["M","Остаться без денег и запаса","Being left without money or reserves"],["A","Прожить скучную, правильную жизнь","Living a boring, proper life"],["L","Оказаться обычным, как все","Turning out ordinary, like everyone else"],["B","Отказывать себе в радостях","Denying myself pleasures"]]},
+ {ru:"Тебе дали неожиданную премию.",en:"You receive an unexpected bonus.",
+  o:[["B","Праздник: рестораны, сладкое, подарки себе","Celebration: restaurants, sweets, gifts to myself"],["M","Сразу на счёт — пусть растёт","Straight into savings — let it grow"],["A","Трачу на то, что давно запрещал себе","Spend it on something I’ve long forbidden myself"],["V","Узнаю, сколько дали другим","Find out how much the others got"]]},
+ {ru:"Какая фраза о тебе звучит правдивее?",en:"Which phrase sounds most true about you?",
+  o:[["S","«С ним лучше не спорить»","“Better not argue with him”"],["B","«Он умеет жить со вкусом»","“He knows how to enjoy life”"],["F","«Он давно ничего не хочет»","“He hasn’t wanted anything for a long time”"],["A","«От него трудно оторваться»","“It’s hard to look away from him”"]]}
+];
+const T={
+ ru:{title:"Какой демон в тебе?",lead:"8 вопросов по мотивам трилогии Кенана Рагимова «Иллюминант». Семь грехов, семь архидемонов — и свет, который побеждает каждого из них.",go:"Начать",
+     note:"Это развлекательная игра по мотивам романа. Не психологическая диагностика и не религиозное толкование.",q:"Вопрос",of:"из",
+     yours:"твой демон —",read:"Читать «Вирус вины» Кенана Рагимова",again:"Пройти ещё раз",copy:"Скопировать ссылку",copied:"Ссылка скопирована",stories:"Картинка для Stories",
+     sharetxt:"Мой демон — {n} ({s}). А какой в тебе?",note2:"Трилогия «Иллюминант» готовится к изданию. А пока — его книга о вине и о том, как перестать себя наказывать: «Вирус вины».",
+     book:"https://ragimoff.org/ru/book-virus-viny.html?s=demon"},
+ en:{title:"Which demon lives in you?",lead:"8 questions inspired by Kenan Ragimoff’s trilogy “The Illuminant.” Seven sins, seven archdemons — and the light that defeats each of them.",go:"Start",
+     note:"This is an entertainment game inspired by the novel. It is not a psychological diagnosis or a religious interpretation.",q:"Question",of:"of",
+     yours:"your demon is",read:"Read “The Guilt Virus” by Kenan Ragimoff",again:"Take it again",copy:"Copy link",copied:"Link copied",stories:"Image for Stories",
+     sharetxt:"My demon is {n} ({s}). Which one lives in you?",note2:"“The Illuminant” trilogy is being prepared for publication. Meanwhile, read his book on guilt and how to stop punishing yourself: “The Guilt Virus.”",
+     book:"https://ragimoff.org/go/guilt-virus?s=demon"}
+};
+let lang=(new URLSearchParams(location.search).get("lang")||(navigator.language||"ru")).slice(0,2)==="en"?"en":"ru";
+let i=0,score={},last=null;
+const $=id=>document.getElementById(id);
+// Счётчик событий теста (слово Кенана 12.12.2026): та же статистика сайта, что и stats.js — api.ragimoff.org/api/s,
+// админка «Статистика», страница test:demon. Посетитель анонимный (случайный номер в браузере), только на ragimoff.org.
+const S_API="https://api.ragimoff.org/api/s",S_ON=/(^|\.)ragimoff\.org$/.test(location.hostname)&&!navigator.webdriver;
+function sid(store,k){try{let v=store.getItem(k);if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36);store.setItem(k,v)}return v}catch(e){return ""}}
+function ping(ev,t){if(!S_ON)return;const q=new URLSearchParams(location.search);
+ const body=JSON.stringify([{t:t||"click",v:sid(localStorage,"rgm_vid"),s:sid(sessionStorage,"rgm_sid"),p:location.pathname+location.search,
+  l:lang,r:document.referrer,us:q.get("utm_source")||q.get("s")||"",um:q.get("utm_medium")||"",uc:q.get("utm_campaign")||"",
+  d:innerWidth<700?"mob":innerWidth<1100?"tab":"desk",x:"demon:"+ev}]);
+ try{if(navigator.sendBeacon&&navigator.sendBeacon(S_API,new Blob([body],{type:"text/plain"})))return}catch(e){}
+ try{fetch(S_API,{method:"POST",body,headers:{"Content-Type":"text/plain"},keepalive:true,mode:"cors",credentials:"omit"}).catch(()=>{})}catch(e){}}
+function paint(){
+ const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
+ $("t_title").textContent=t.title;$("t_lead").textContent=t.lead;$("go").textContent=t.go;$("t_note").textContent=t.note;$("t_note2").textContent=t.note2;
+ $("read").textContent=t.read;$("read").href=t.book;$("again").textContent=t.again;
+ document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+ if(!$("quiz").classList.contains("hide"))showQ();
+ if(!$("result").classList.contains("hide"))showR(winner());
+}
+function showQ(){
+ const t=T[lang],q=Q[i];$("prog").style.width=(i/Q.length*100)+"%";
+ $("qtext").textContent=t.q+" "+(i+1)+" "+t.of+" "+Q.length+". "+q[lang];
+ $("opts").innerHTML="";
+ q.o.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=lang==="ru"?o[1]:o[2];
+  b.onclick=()=>{score[o[0]]=(score[o[0]]||0)+1;last=o[0];i++;if(i<Q.length)showQ();else{$("quiz").classList.add("hide");$("result").classList.remove("hide");const w=winner();showR(w);ping("done_"+w)}};
+  $("opts").appendChild(b)});
+}
+function winner(){let best=null,bv=-1;for(const k in score){if(score[k]>bv||(score[k]===bv&&k===last)){best=k;bv=score[k]}}return best||"F"}
+function showR(k){
+ const d=D[k],t=T[lang];document.documentElement.style.setProperty("--glow",d.c);
+ $("sigil").style.background=d.c;$("sigil").textContent=lang==="ru"?d.g:d.n.en[0];
+ $("rname").textContent=d.n[lang];$("rsin").textContent=d.s[lang];$("rdesc").textContent=d.d[lang];$("rlight").textContent=d.l[lang];
+ const url=location.origin+location.pathname+"?lang="+lang+"&s=share";
+ const txt=t.sharetxt.replace("{n}",d.n[lang]).replace("{s}",d.s[lang]);
+ const e=encodeURIComponent;
+ $("share").innerHTML=
+  '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+e(url)+'&quote='+e(txt)+'">Facebook</a>'+
+  '<a target="_blank" rel="noopener" href="https://t.me/share/url?url='+e(url)+'&text='+e(txt)+'">Telegram</a>'+
+  (lang==="ru"?'<a target="_blank" rel="noopener" href="https://vk.com/share.php?url='+e(url)+'&title='+e(txt)+'">ВКонтакте</a>':'<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url='+e(url)+'&text='+e(txt)+'">X</a>')+
+  '<a target="_blank" rel="noopener" href="https://wa.me/?text='+e(txt+" "+url)+'">WhatsApp</a>'+
+  '<button id="cp">'+t.copy+'</button><button id="st">'+t.stories+'</button>';
+ $("share").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>ping("share_"+a.textContent)));
+ $("cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(url);$("cp").textContent=t.copied;ping("share_copy")};
+ $("st").onclick=()=>{stories(d,t);ping("share_stories")};
+}
+function stories(d,t){
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ const g=x.createRadialGradient(540,700,50,540,900,1100);g.addColorStop(0,"#1f2533");g.addColorStop(1,"#0b0d12");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.shadowColor=d.c;x.shadowBlur=120;x.fillStyle=d.c;x.beginPath();x.arc(540,760,220,0,7);x.fill();x.shadowBlur=0;
+ x.fillStyle="#0d0f14";x.font="bold 200px Georgia";x.textAlign="center";x.textBaseline="middle";x.fillText(lang==="ru"?d.g:d.n.en[0],540,770);
+ x.fillStyle="#9a978f";x.font="46px Georgia";x.fillText(t.title,540,300);
+ x.fillStyle="#e9e6df";x.font="110px Georgia";x.fillText(d.n[lang],540,1140);
+ x.fillStyle=d.c;x.font="52px system-ui,sans-serif";x.fillText(d.s[lang].toUpperCase(),540,1250);
+ x.fillStyle="#9a978f";x.font="40px system-ui,sans-serif";x.fillText(lang==="ru"?"Иллюминант · Кенан Рагимов":"The Illuminant · Kenan Ragimoff",540,1700);x.fillText("ragimoff.org/test/demon",540,1770);
+ const a=document.createElement("a");a.download="demon-"+d.n.en.toLowerCase()+".png";a.href=c.toDataURL("image/png");a.click();
+}
+$("go").onclick=()=>{i=0;score={};last=null;$("start").classList.add("hide");$("quiz").classList.remove("hide");showQ();ping("start")};
+$("again").onclick=()=>{$("result").classList.add("hide");$("start").classList.remove("hide")};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;paint()});
+$("read").addEventListener("click",()=>ping("read_book"));
+paint();
+ping("open","pv");
+</script>
+</body>
+</html>
