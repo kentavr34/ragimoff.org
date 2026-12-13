@@ -30,3 +30,19 @@ body{margin:0;background:radial-gradient(ellipse at top,#1b2131 0,#0e1118 60%);c
 .sc-share a,.sc-share button{font:14px system-ui,sans-serif;padding:8px 14px;border-radius:18px;border:1px solid var(--line);background:#1c222d;color:var(--ink);text-decoration:none;cursor:pointer}
 .sc-cta{margin-top:22px}
 @media(max-width:520px){.sc-bar{grid-template-columns:1fr 70px 36px}.sc-title{font-size:26px}}
+/* 13.12.2026 вечер: 12 типов, запрет копирования, широкая панель «Поделиться» */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sc-type{text-align:center;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.sc-type .sc-h{color:var(--tc,var(--acc));font-size:38px;margin:4px 0}
+.sc-tag{font-style:italic;color:#d9d4c9;margin:0 0 6px;font-size:19px}
+.sc-lvl{font:15px system-ui,sans-serif;color:var(--ink);margin:0 0 6px}
+.sc-vs{background:#1c222d;border:1px solid var(--acc);border-radius:12px;padding:12px 16px;margin:20px 0 6px;font:16px system-ui,sans-serif}
+.sc-panel{background:#141a24;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.sc-ph{font:600 15px system-ui,sans-serif;margin:0 0 12px;color:var(--ink);text-align:center}
+.sc-panel .sc-share{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sc-panel .sc-share a,.sc-panel .sc-share button{display:block;text-align:center;padding:14px 10px;border-radius:12px;border:0;font:600 15px system-ui,sans-serif;color:#fff;cursor:pointer;text-decoration:none}
+.sc-share .fb{background:#1877f2}.sc-share .ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.sc-share .wa{background:#25d366}
+.sc-share .x{background:#000;border:1px solid #444!important}.sc-share .li{background:#0a66c2}.sc-share .tg{background:#229ed9}
+.sc-share .more,.sc-share .cp{background:#2a303c}
+.sc-hint{font:13px system-ui,sans-serif;color:var(--acc);margin:10px 0 0;text-align:center}
+@media print{body *{visibility:hidden!important}body:after{content:"Share your result at ragimoff.org/test";visibility:visible}}

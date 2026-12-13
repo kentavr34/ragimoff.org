@@ -1,17 +1,21 @@
-/* Тесты-самопроверки по книгам Кенана Рагимова (слово Кенана 13.12.2026).
+/* Тесты-самопроверки по книгам Кенана Рагимова (слово Кенана 13.12.2026, вечер).
    Одна страница — один тест: <body data-slug="guilt-virus">; данные — /test/data/<slug>.json.
-   Страница результата, которой поделились: /test/r/<slug>/<code>.html?p=<проценты шкал через точку>.
-   Там друзья видят результат того, кто поделился, и кнопку «пройти самому».
-   Счётчик — статистика сайта api.ragimoff.org/api/s (как у теста demon), метки <slug>:open/start/done/share_…/read_book. */
+   12 типов результата у каждого теста (как знаки гороскопа). Результат = главный тип.
+   Страница результата, которой поделились: /test/r/<slug>/<тип>.html?p=<проценты шкал через точку> —
+   в превью соцсети видно только название типа; друзья видят результат и кнопку «пройти и сравнить».
+   Текст результата скопировать нельзя (запрет выделения и копирования) — делиться только кнопками.
+   Делиться — без условий и наград (правила Meta запрещают «поделись, чтобы открыть»): весь результат виден сразу.
+   Счётчик — статистика сайта api.ragimoff.org/api/s, метки <slug>:open/start/done_<тип>/share_<сеть>/shared_view/read_book/compare.
+   Доля типов «у N % такой же тип» — api.ragimoff.org/api/promo/types?test=<slug> (показывается при 30+ прохождениях). */
 (function () {
   'use strict';
   var body = document.body, SLUG = body.getAttribute('data-slug'), SHARED = body.getAttribute('data-shared') === '1';
-  var ROOT = 'https://ragimoff.org';
+  var ROOT = 'https://ragimoff.org', API = 'https://api.ragimoff.org';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var Q = new URLSearchParams(location.search);
 
-  var S_API = 'https://api.ragimoff.org/api/s', S_ON = /(^|\.)ragimoff\.org$/.test(location.hostname) && !navigator.webdriver;
+  var S_API = API + '/api/s', S_ON = /(^|\.)ragimoff\.org$/.test(location.hostname) && !navigator.webdriver;
   function sid(st, k) { try { var v = st.getItem(k); if (!v) { v = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); st.setItem(k, v); } return v; } catch (e) { return ''; } }
   function ping(ev, t) {
     if (!S_ON) return;
@@ -22,79 +26,108 @@
     try { fetch(S_API, { method: 'POST', body: b, headers: { 'Content-Type': 'text/plain' }, keepalive: true, mode: 'cors', credentials: 'omit' }).catch(function () {}); } catch (e) {}
   }
 
-  var D = null, i = 0, ans = [], order = [];
-
-  function levelOf(p) { var T = D.thresholds; if (T) return p >= T.high ? 'high' : p >= T.mid ? 'mid' : 'low';
-    var L = D.levels; if (!L) return p <= 33 ? 'low' : p <= 66 ? 'mid' : 'high'; return p <= L.low.max_pct ? 'low' : p <= L.mid.max_pct ? 'mid' : 'high'; }
-
-  function compute(a) {
-    var sum = {}, n = {};
-    D.questions.forEach(function (q, k) {
-      if (a[k] == null) return;
-      var v = q.reverse ? 4 - a[k] : a[k];
-      sum[q.scale] = (sum[q.scale] || 0) + v; n[q.scale] = (n[q.scale] || 0) + 1;
+  /* запрет копирования текста результата */
+  function lockCopy() {
+    var stop = function (e) { if (e.target.closest && e.target.closest('input,textarea')) return; e.preventDefault(); };
+    ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (t) { document.addEventListener(t, stop); });
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && 'acxspu'.indexOf(k) >= 0) { e.preventDefault(); }
     });
-    return D.scales.map(function (s) { return n[s.id] ? Math.round(sum[s.id] / (4 * n[s.id]) * 100) : 0; });
   }
 
+  var D = null, i = 0, ans = [];
+  function tname(s) { return s.type_name || s.name; }
+  function levelOf(p) { var T = D.thresholds; if (T) return p >= T.high ? 'high' : p >= T.mid ? 'mid' : 'low';
+    var L = D.levels; if (!L) return p <= 33 ? 'low' : p <= 66 ? 'mid' : 'high'; return p <= L.low.max_pct ? 'low' : p <= L.mid.max_pct ? 'mid' : 'high'; }
+  function compute(a) {
+    var sum = {}, n = {};
+    D.questions.forEach(function (q, k) { if (a[k] == null) return; var v = q.reverse ? 4 - a[k] : a[k];
+      sum[q.scale] = (sum[q.scale] || 0) + v; n[q.scale] = (n[q.scale] || 0) + 1; });
+    return D.scales.map(function (s) { return n[s.id] ? Math.round(sum[s.id] / (4 * n[s.id]) * 100) : 0; });
+  }
   function ranked(pct) {
     return D.scales.map(function (s, k) { return { s: s, p: pct[k], k: k }; })
       .sort(function (a, b) { return b.p - a.p || (a.s.ladder || a.k) - (b.s.ladder || b.k); });
   }
+  function byId(id) { for (var k = 0; k < D.scales.length; k++) if (D.scales[k].id === id) return D.scales[k]; return null; }
 
-  function codeOf(pct) {
-    var r = ranked(pct), top = r[0].s.id;
-    if (!D.levels) return top;
-    var ov = Math.round(pct.reduce(function (a, b) { return a + b; }, 0) / pct.length);
-    return top + '-' + levelOf(ov);
-  }
+  var PAL = ['#c9a54a', '#d77a61', '#6fa8dc', '#8fbf7f', '#b48ead', '#e0b05a', '#5fb3a8', '#d98fb0', '#9aa5ce', '#c7885c', '#7fb2d9', '#bfa36b'];
+  function color(k) { return PAL[k % PAL.length]; }
 
   function renderResult(pct, shared) {
-    var r = ranked(pct), ov = Math.round(pct.reduce(function (a, b) { return a + b; }, 0) / pct.length);
-    var h = '';
-    if (shared) h += '<p class="sc-kicker">A friend shared their result</p>';
+    var r = ranked(pct), t = r[0].s, ov = Math.round(pct.reduce(function (a, b) { return a + b; }, 0) / pct.length);
+    var h = '<div class="sc-type" style="--tc:' + color(r[0].k) + '"><p class="sc-kicker">' + (shared ? 'A friend’s result' : 'Your type') + '</p>' +
+      '<h2 class="sc-h">' + esc(tname(t)) + '</h2>' + (t.tagline ? '<p class="sc-tag">“' + esc(t.tagline.replace(/^“|”$/g, '')) + '”</p>' : '') +
+      '<p class="sc-ov" id="sc-rare">' + (t.ladder ? 'Step ' + t.ladder + ' of ' + D.scales.length + ' · ' : '') + 'Type ' + (r[0].k + 1) + ' of ' + D.scales.length + '</p></div>';
     if (D.levels) {
       var L = D.levels[levelOf(ov)];
-      h += '<h2 class="sc-h">' + esc(L.title) + '</h2><p class="sc-ov">Overall: ' + ov + '%</p><p>' + esc(L.text) + '</p>';
+      h += '<p class="sc-lvl"><b>' + esc(L.title) + '</b> · overall ' + ov + '%</p><p>' + esc(L.text) + '</p>';
     } else {
-      var t = r[0].s, zone = '';
+      var zone = '';
       (D.result_zones || []).forEach(function (z) { var a = String(z.ladder).split('-').map(Number); var b = a[1] || a[0]; if (t.ladder >= a[0] && t.ladder <= b) zone = z.text; });
-      h += '<h2 class="sc-h">' + (shared ? '' : 'Your relationship model: ') + esc(t.name) + (t.tagline ? ', ' + esc(t.tagline.charAt(0).toLowerCase() + t.tagline.slice(1)) : '') + '</h2>' +
-        '<p class="sc-ov">' + (t.ladder ? 'Step ' + t.ladder + ' of ' + D.scales.length + ' · ' : '') + r[0].p + '%</p>' + (zone ? '<p>' + esc(zone) + '</p>' : '') +
-        '<p>' + esc(t.what) + '</p>';
+      h += (zone ? '<p>' + esc(zone) + '</p>' : '') + '<p>' + esc(t.what) + '</p>';
     }
     h += '<ul class="sc-top">';
-    r.slice(0, 3).forEach(function (x) {
-      var lv = levelOf(x.p);
-      h += '<li><b>' + esc(x.s.name) + ' — ' + x.p + '%.</b> ' + esc(x.s[lv]) + ' ' + esc(x.s.effect) + '</li>';
-    });
+    r.slice(0, 3).forEach(function (x) { h += '<li><b>' + esc(tname(x.s)) + ' — ' + x.p + '%.</b> ' + esc(x.s[levelOf(x.p)]) + ' ' + esc(x.s.effect) + '</li>'; });
     h += '</ul>';
     if (D.thresholds) {
-      var also = r.slice(3).filter(function (x) { return x.p >= D.thresholds.high; }).map(function (x) { return esc(x.s.name) + ' (' + x.p + '%)'; });
+      var also = r.slice(3).filter(function (x) { return x.p >= D.thresholds.high; }).map(function (x) { return esc(tname(x.s)) + ' (' + x.p + '%)'; });
       if (also.length) h += '<p>Also active in your life: ' + also.join(', ') + '.</p>';
     }
-    if (r[0].s.growth) h += '<p class="sc-growth">' + esc(r[0].s.growth) + '</p>';
+    if (t.growth) h += '<p class="sc-growth">' + esc(t.growth) + '</p>';
     h += '<div class="sc-bars">';
-    r.forEach(function (x) { h += '<div class="sc-bar"><span>' + esc(x.s.name) + '</span><i><b style="width:' + x.p + '%"></b></i><em>' + x.p + '%</em></div>'; });
+    r.forEach(function (x) { h += '<div class="sc-bar"><span>' + esc(tname(x.s)) + '</span><i><b style="width:' + x.p + '%"></b></i><em>' + x.p + '%</em></div>'; });
     h += '</div>';
-    return { html: h, top: r, ov: ov, level: D.levels ? D.levels[levelOf(ov)].title : r[0].s.name };
+    return { html: h, top: r, ov: ov, type: tname(t), tag: t.tagline || '', code: t.id, k: r[0].k };
   }
 
-  function fill(t, R) {
-    return t.replace('{test_url}', '').replace('{book_url}', '').replace('{ladder}', R.top[0].s.ladder || '').replace('{level}', R.level).replace('{overall}', R.ov).replace('{top1}', R.top[0].s.name)
-      .replace('{top2}', R.top[1].s.name).replace('{top3}', R.top[2].s.name);
+  function fill(tpl, R) {
+    return String(tpl || '').replace('{type}', R.type).replace('{tagline}', R.tag).replace('{top1}', R.type).replace('{test_url}', '').replace('{book_url}', '')
+      .replace('{level}', R.type).replace('{overall}', R.ov).replace('{ladder}', R.top[0].s.ladder || '').replace(/\s+$/, '');
+  }
+
+  /* карточка результата: 1080×1920 для Stories */
+  function wrap(x, text, max) { var words = String(text).split(' '), out = [], cur = ''; words.forEach(function (wd) { var t = (cur + ' ' + wd).trim(); if (x.measureText(t).width <= max) cur = t; else { if (cur) out.push(cur); cur = wd; } }); if (cur) out.push(cur); return out; }
+  function card(R) {
+    var w = 1080, h = 1920, c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'), col = color(R.k);
+    var g = x.createRadialGradient(w / 2, h * 0.35, 40, w / 2, h / 2, h); g.addColorStop(0, '#222a3a'); g.addColorStop(1, '#0b0e14'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = col; x.fillRect(0, 0, w, 14);
+    x.textAlign = 'center'; x.fillStyle = '#9b978e'; x.font = '46px Georgia'; x.fillText(D.book.toUpperCase(), w / 2, 260);
+    x.fillStyle = '#ece8df'; x.font = '54px Georgia'; x.fillText('My type is', w / 2, 620);
+    x.fillStyle = col; x.font = 'bold 120px Georgia';
+    var y = 780; wrap(x, R.type, w - 140).forEach(function (l) { x.fillText(l, w / 2, y); y += 132; });
+    if (R.tag) { x.fillStyle = '#d9d4c9'; x.font = 'italic 52px Georgia'; y += 20; wrap(x, '“' + R.tag.replace(/^“|”$/g, '') + '”', w - 180).forEach(function (l) { x.fillText(l, w / 2, y); y += 66; }); }
+    x.fillStyle = col; x.font = 'bold 50px system-ui, sans-serif'; x.fillText('What’s yours? Take the free test', w / 2, h - 300);
+    x.fillStyle = '#ece8df'; x.font = '48px system-ui, sans-serif'; x.fillText('ragimoff.org/test/' + SLUG, w / 2, h - 220);
+    return c;
+  }
+
+  function storyShare(R) {
+    card(R).toBlob(function (b) {
+      var f = new File([b], SLUG + '-' + R.code + '.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f], title: fill(D.share.og_title_template, R), text: fill(D.share.text_template, R) + ' ' + ROOT + '/test/' + SLUG + '.html' }).catch(function () {});
+        return;
+      }
+      var a = document.createElement('a'); a.download = f.name; a.href = URL.createObjectURL(b); a.click();
+      Array.prototype.forEach.call(document.querySelectorAll('.sc-hint'), function (m) { m.textContent = 'Image saved. Open Instagram → Your story → choose this image and add a link sticker: ragimoff.org/test/' + SLUG; });
+    }, 'image/png');
   }
 
   function shareBlock(pct, R) {
-    var url = ROOT + '/test/r/' + SLUG + '/' + codeOf(pct) + '.html?p=' + pct.join('.') + '&s=share';
+    var url = ROOT + '/test/r/' + SLUG + '/' + R.code + '.html?p=' + pct.join('.') + '&s=share';
     var txt = fill(D.share.text_template, R), e = encodeURIComponent;
-    var h = '<p class="sc-sh">Share your result — your friends will see it and can take the test too:</p><div class="sc-share">' +
-      '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a>' +
-      '<a target="_blank" rel="noopener" href="https://t.me/share/url?url=' + e(url) + '&text=' + e(txt) + '">Telegram</a>' +
-      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + e(txt + ' ' + url) + '">WhatsApp</a>' +
-      '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + e(url) + '&text=' + e(txt) + '">X</a>' +
-      '<button type="button" id="sc-copy">Copy link</button></div>';
-    return { html: h, url: url };
+    var h = '<div class="sc-panel"><p class="sc-ph">Share your type: friends will see it and can take the test to compare</p><div class="sc-share">' +
+      '<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a>' +
+      '<button type="button" class="ig">Instagram Stories</button>' +
+      '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + e(txt + ' ' + url) + '">WhatsApp</a>' +
+      '<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + e(url) + '&text=' + e(txt) + '">X</a>' +
+      '<a class="li" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + e(url) + '">LinkedIn</a>' +
+      '<a class="tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + e(url) + '&text=' + e(txt) + '">Telegram</a>' +
+      (navigator.share ? '<button type="button" class="more">More…</button>' : '') +
+      '<button type="button" class="cp">Copy link</button></div><p class="sc-hint"></p></div>';
+    return { html: h, url: url, txt: txt };
   }
 
   function bookBtn() {
@@ -102,7 +135,9 @@
   }
 
   function showStart() {
-    var h = '<h1 class="sc-title">' + esc(D.title) + '</h1><p class="sc-sub">' + esc(D.subtitle) + '</p><p>' + esc(D.intro) + '</p>' +
+    var vs = Q.get('vs'), f = vs && byId(vs);
+    var h = (f ? '<p class="sc-vs">Your friend got <b>' + esc(tname(f)) + '</b>. Take the test and compare.</p>' : '') +
+      '<h1 class="sc-title">' + esc(D.title) + '</h1><p class="sc-sub">' + esc(D.subtitle) + '</p><p>' + esc(D.intro) + '</p>' +
       '<p><button class="sc-btn" id="sc-go">Start the test · ' + D.questions.length + ' questions</button></p><p class="sc-note">' + esc(D.disclaimer) + '</p>';
     $('sc-app').innerHTML = h;
     $('sc-go').onclick = function () { i = 0; ans = []; ping('start'); showQ(); };
@@ -122,38 +157,52 @@
     window.scrollTo(0, 0);
   }
 
+  function rarity(R) {
+    fetch(API + '/api/promo/types?test=' + encodeURIComponent(SLUG)).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || d.total < 30) return;
+      var n = d.types[R.code] || 0, p = Math.max(1, Math.round(100 * n / d.total));
+      var el = $('sc-rare'); if (el) el.textContent += ' · ' + p + '% of people get this type';
+    }).catch(function () {});
+  }
+
   function finish() {
     var pct = compute(ans), R = renderResult(pct, false), S = shareBlock(pct, R);
-    ping('done_' + codeOf(pct));
-    $('sc-app').innerHTML = '<div class="sc-card">' + R.html + '</div>' + S.html + bookBtn() +
+    ping('done_' + R.code);
+    var vs = Q.get('vs'), f = vs && byId(vs), cmp = '';
+    if (f) { cmp = '<p class="sc-vs">You: <b>' + esc(R.type) + '</b> · your friend: <b>' + esc(tname(f)) + '</b>' + (f.id === R.code ? ' — the same type!' : '') + '</p>'; ping('compare'); }
+    $('sc-app').innerHTML = cmp + S.html + '<div class="sc-card sc-lock">' + R.html + '</div>' + S.html + bookBtn() +
       '<p><button type="button" class="sc-back" id="sc-again">Take the test again</button></p><p class="sc-note">' + esc(D.disclaimer) + '</p>';
-    wire(S.url);
+    wire(S, R);
+    rarity(R);
     $('sc-again').onclick = function () { i = 0; ans = []; showStart(); };
     window.scrollTo(0, 0);
   }
 
-  function wire(url) {
-    Array.prototype.forEach.call(document.querySelectorAll('.sc-share a'), function (a) { a.addEventListener('click', function () { ping('share_' + a.textContent); }); });
-    if ($('sc-copy')) $('sc-copy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(url); $('sc-copy').textContent = 'Link copied'; ping('share_copy'); };
+  function wire(S, R) {
+    var all = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+    all('.sc-share a', function (a) { a.addEventListener('click', function () { ping('share_' + a.className); }); });
+    all('.sc-share .cp', function (b) { b.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(S.url); b.textContent = 'Link copied'; ping('share_copy'); }; });
+    all('.sc-share .ig', function (b) { b.onclick = function () { ping('share_instagram'); storyShare(R); }; });
+    all('.sc-share .more', function (b) { b.onclick = function () { ping('share_native'); navigator.share({ title: fill(D.share.og_title_template, R), text: S.txt, url: S.url }).catch(function () {}); }; });
     if ($('sc-book')) $('sc-book').addEventListener('click', function () { ping('read_book'); });
   }
 
   function showShared() {
     var p = (Q.get('p') || '').split('.').map(Number);
+    var code = body.getAttribute('data-code') || '';
     var pct = (p.length === D.scales.length && p.every(function (x) { return x >= 0 && x <= 100; })) ? p : null;
-    if (!pct) { // ссылка без процентов — показываем результат по коду страницы
-      var code = body.getAttribute('data-code') || '', top = code.split('-')[0], lv = code.split('-')[1] || 'high';
-      var base = { low: 20, mid: 50, high: 80 }[lv];
-      pct = D.scales.map(function (s) { return s.id === top ? Math.min(100, base + 10) : base - 10; });
-    }
-    var R = renderResult(pct, true);
-    $('sc-app').innerHTML = '<div class="sc-card">' + R.html + '</div>' +
-      '<p><a class="sc-btn" href="/test/' + SLUG + '.html?s=friend">Take the test yourself · ' + D.questions.length + ' questions</a></p>' + bookBtn() +
+    if (!pct) pct = D.scales.map(function (s) { return s.id === code ? 80 : 45; });
+    var R = renderResult(pct, true), go = '/test/' + SLUG + '.html?s=friend&vs=' + encodeURIComponent(R.code);
+    $('sc-app').innerHTML = '<p class="sc-vs">A friend took the test and got <b>' + esc(R.type) + '</b>. Which type are you?</p>' +
+      '<p><a class="sc-btn" href="' + go + '">Take the test and compare · ' + D.questions.length + ' questions</a></p>' +
+      '<div class="sc-card sc-lock">' + R.html + '</div>' +
+      '<p><a class="sc-btn" href="' + go + '">Find your type</a></p>' + bookBtn() +
       '<p class="sc-note">' + esc(D.disclaimer) + '</p>';
-    wire('');
+    if ($('sc-book')) $('sc-book').addEventListener('click', function () { ping('read_book'); });
     ping('shared_view', 'pv');
   }
 
+  lockCopy();
   fetch('/test/data/' + SLUG + '.json').then(function (r) { return r.json(); }).then(function (d) {
     D = d;
     if (SHARED) showShared(); else { showStart(); ping('open', 'pv'); }

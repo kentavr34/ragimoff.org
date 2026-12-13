@@ -65,7 +65,7 @@ def og(path, kicker, head, sub, footer):
     for l in wrap(dr, head, fh, 1080)[:3]: dr.text((60, y), l, font=fh, fill='#c9a54a'); y += 78
     y += 16
     for l in wrap(dr, sub, fs, 1080)[:4]: dr.text((60, y), l, font=fs, fill='#ece8df'); y += 44
-    dr.text((60, 505), 'What’s yours? Take the free test →', font=fs, fill='#c9a54a')
+    dr.text((60, 505), 'What’s yours? Take the free test »', font=fs, fill='#c9a54a')
     dr.text((60, 565), footer, font=ff, fill='#9b978e')
     im.save(path, optimize=True)
 
@@ -82,28 +82,17 @@ def build(slug):
     og(f'{rdir}/_test.png', 'Free self-check · ' + str(len(d['questions'])) + ' questions', d['title'], d['subtitle'], footer)
     open(f'{SITE}/test/{slug}.html', 'w', encoding='utf-8').write(
         page(slug, d, d['title'], d['subtitle'], f'{ROOT}/test/r/{slug}/_test.png', f'{ROOT}/test/{slug}.html', False))
-    # страницы результатов
+    # страницы результатов: одна на тип (12 типов); в превью соцсети — только название типа
     n = 0
-    names = {s['id']: s for s in d['scales']}
-    levels = d.get('levels')
     for s in d['scales']:
-        for lv in (['low', 'mid', 'high'] if levels else [None]):
-            code = s['id'] + ('-' + lv if lv else '')
-            if levels:
-                L = levels[lv]
-                title = f'My result: {L["title"]}'
-                head = L['title']
-                sub = f'Strongest: {s["name"]}. ' + s['effect']
-                desc = f'Strongest direction: {s["name"]}. {d["subtitle"]}'
-            else:
-                title = f'I got “{s["name"]}” (step {s.get("ladder", "")} of {len(d["scales"])}). Which relationship model are you?'
-                head = s['name'] + (', ' + s['tagline'].lower() if s.get('tagline') else '')
-                sub = s['what']
-                desc = d['share'].get('og_desc_template', d['subtitle'])
-            og(f'{rdir}/{code}.png', 'A friend shared their result · ' + d['book'], head, sub, footer)
-            open(f'{rdir}/{code}.html', 'w', encoding='utf-8').write(
-                page(slug, d, title, desc, f'{ROOT}/test/r/{slug}/{code}.png', f'{ROOT}/test/r/{slug}/{code}.html', True, code))
-            n += 1
+        code = s['id']; tn = s.get('type_name') or s['name']; tag = s.get('tagline', '')
+        title = (d['share'].get('og_title_template') or 'My type: {type}').replace('{type}', tn).replace('{top1}', tn) \
+            .replace('{ladder}', str(s.get('ladder', ''))).replace('{tagline}', tag)
+        desc = (('“' + tag.strip('“”') + '” ') if tag else '') + d['subtitle']
+        og(f'{rdir}/{code}.png', 'My type · ' + d['book'], tn, ('“' + tag.strip('“”') + '”') if tag else s.get('what', ''), footer)
+        open(f'{rdir}/{code}.html', 'w', encoding='utf-8').write(
+            page(slug, d, title, desc, f'{ROOT}/test/r/{slug}/{code}.png', f'{ROOT}/test/r/{slug}/{code}.html', True, code))
+        n += 1
     print(slug, 'вопросов', len(d['questions']), 'шкал', len(d['scales']), 'страниц результата', n)
 
 if __name__ == '__main__':
