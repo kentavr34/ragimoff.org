@@ -1,0 +1,276 @@
+/* Личный кабинет тестов ragimoff.org/kabinet/ (слово Кенана 18.12.2026).
+   Регистрация — только логин и пароль (+ имя, фамилия); вторым шагом — группа из тех, на которые
+   администратор открыл регистрацию (нет открытых — шаг без выбора). В кабинете — тесты, назначенные
+   лично и группе. Вопросы приходят с сервера без ключа ответов; проверка и хранение — на сервере
+   (api.ragimoff.org, exam_routes.py). Черновик ответов — в localStorage до отправки. */
+(function () {
+  'use strict';
+
+  var API = 'https://api.ragimoff.org';
+  try {   // локальная проверка: ?api=http://127.0.0.1:9631 (только на localhost)
+    var o = new URLSearchParams(location.search).get('api');
+    if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o;
+  } catch (e) {}
+
+  var TK = 'ragimoff_exam_token', LK = 'ragimoff_exam_lang';
+  var L = {
+    az: {
+      cab: 'Şəxsi kabinet', tests: 'Testlər', login: 'Daxil ol', reg: 'Qeydiyyat', lg: 'Login', pw: 'Şifrə',
+      pw2: 'Şifrəni təkrarlayın', fn: 'Ad', ln: 'Soyad', next: 'Davam et', back: 'Geri', finish: 'Qeydiyyatı tamamla',
+      lgHint: '3–40 simvol: latın hərfləri, rəqəmlər, . _ - @', pwHint: 'Ən azı 6 simvol',
+      step1: 'Addım 1 / 2 — giriş məlumatları', step2: 'Addım 2 / 2 — qrup',
+      grp: 'Qrupunuz', grpNone: '— qrupsuz —', grpClosed: 'Hazırda qeydiyyat üçün açıq qrup yoxdur. Qeydiyyatı qrupsuz tamamlayın — qrupu sonra administrator təyin edəcək.',
+      grpHint: 'Qrup seçsəniz, həmin qrupa təyin olunmuş testlər dərhal kabinetinizdə görünəcək.',
+      logout: 'Çıxış', group: 'Qrup: ', noTests: 'Hələ sizə test təyin olunmayıb. Administrator test təyin etdikdə burada görünəcək.',
+      start: 'Başla', again: 'Yenidən keç', done: 'Tamamlanıb', fresh: 'Yeni', q: 'Sual', of: '/', answered: 'Cavablandırılıb',
+      send: 'Göndər', sending: 'Göndərilir…', toList: '← Testlərə qayıt', thanks: 'Təşəkkür edirik!',
+      sent: 'Cavablarınız göndərildi və qeydə alındı.', score: 'Düzgün cavablar: ', unanswered: 'Cavablandırılmayan suallar: ',
+      optional: 'istəyə bağlı', questions: 'sual', survey: 'anket',
+      e: { login: 'Login yanlışdır (3–40 simvol: latın hərfləri, rəqəmlər, . _ - @).', password: 'Şifrə ən azı 6 simvol olmalıdır.',
+        name: 'Ad və soyadı yazın.', login_taken: 'Bu login artıq tutulub — başqasını seçin.', bad_login: 'Login və ya şifrə yanlışdır.',
+        too_many: 'Çox cəhd edildi. 15 dəqiqədən sonra yenidən yoxlayın.', group_closed: 'Bu qrupa qeydiyyat bağlıdır.',
+        pw2: 'Şifrələr eyni deyil.', net: 'Bağlantı xətası. İnterneti yoxlayıb yenidən cəhd edin.', required: 'Məcburi suallara cavab verin.' }
+    },
+    ru: {
+      cab: 'Личный кабинет', tests: 'Тесты', login: 'Войти', reg: 'Регистрация', lg: 'Логин', pw: 'Пароль',
+      pw2: 'Повторите пароль', fn: 'Имя', ln: 'Фамилия', next: 'Далее', back: 'Назад', finish: 'Завершить регистрацию',
+      lgHint: '3–40 знаков: латиница, цифры, . _ - @', pwHint: 'Не меньше 6 знаков',
+      step1: 'Шаг 1 из 2 — данные для входа', step2: 'Шаг 2 из 2 — группа',
+      grp: 'Ваша группа', grpNone: '— без группы —', grpClosed: 'Сейчас нет групп, открытых для регистрации. Завершите регистрацию без группы — группу позже назначит администратор.',
+      grpHint: 'Если выберете группу, назначенные ей тесты сразу появятся в вашем кабинете.',
+      logout: 'Выйти', group: 'Группа: ', noTests: 'Вам пока не назначено тестов. Когда администратор назначит тест, он появится здесь.',
+      start: 'Начать', again: 'Пройти снова', done: 'Пройден', fresh: 'Новый', q: 'Вопрос', of: '/', answered: 'Отвечено',
+      send: 'Отправить', sending: 'Отправка…', toList: '← К списку тестов', thanks: 'Спасибо!',
+      sent: 'Ваши ответы отправлены и сохранены.', score: 'Верных ответов: ', unanswered: 'Без ответа вопросы: ',
+      optional: 'необязательно', questions: 'вопр.', survey: 'анкета',
+      e: { login: 'Неверный логин (3–40 знаков: латиница, цифры, . _ - @).', password: 'Пароль — не меньше 6 знаков.',
+        name: 'Укажите имя и фамилию.', login_taken: 'Такой логин уже занят — выберите другой.', bad_login: 'Неверный логин или пароль.',
+        too_many: 'Слишком много попыток. Повторите через 15 минут.', group_closed: 'Регистрация в эту группу закрыта.',
+        pw2: 'Пароли не совпадают.', net: 'Ошибка связи. Проверьте интернет и повторите.', required: 'Ответьте на обязательные вопросы.' }
+    }
+  };
+  // По умолчанию — азербайджанский (студенты школы в Баку); выбор переключателем запоминается.
+  var lang = localStorage.getItem(LK) === 'ru' ? 'ru' : 'az';
+  var T = L[lang];
+  var app = document.getElementById('k-app');
+  var state = { view: 'auth', tab: 'login', reg: {}, test: null, me: null };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function token() { return localStorage.getItem(TK) || ''; }
+
+  function api(path, opt) {
+    opt = opt || {};
+    var h = { 'Content-Type': 'application/json' };
+    if (token()) h.Authorization = 'Bearer ' + token();
+    return fetch(API + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'net' }; }).then(function (j) { j._status = r.status; return j; }); })
+      .catch(function () { return { ok: false, error: 'net' }; });
+  }
+  function errText(e) { return T.e[e] || T.e.net; }
+
+  function setLang(l) {
+    lang = l; T = L[l]; localStorage.setItem(LK, l); document.documentElement.lang = l;
+    [].forEach.call(document.querySelectorAll('.k-lang button'), function (b) { b.classList.toggle('on', b.dataset.lang === l); });
+    render();
+  }
+  [].forEach.call(document.querySelectorAll('.k-lang button'), function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
+
+  function field(id, label, type, val, hint) {
+    return '<label class="k-field" id="f-' + id + '"><span>' + esc(label) + '</span><input id="' + id + '" type="' + type + '" value="' + esc(val || '') +
+      '" autocomplete="' + (type === 'password' ? 'current-password' : 'off') + '">' + (hint ? '<div class="k-hint">' + esc(hint) + '</div>' : '') + '</label>';
+  }
+  function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function msg(t) { var m = document.getElementById('k-msg'); if (m) m.textContent = t || ''; }
+
+  // ── Вход и регистрация ──────────────────────────────────────────────
+  function renderAuth() {
+    var t = state.tab, html = '<p class="k-kicker">' + esc(T.tests) + '</p><h1 class="k-title">' + esc(T.cab) + '</h1>' +
+      '<div class="k-tabs"><button type="button" data-t="login" class="' + (t === 'login' ? 'on' : '') + '">' + esc(T.login) + '</button>' +
+      '<button type="button" data-t="reg" class="' + (t !== 'login' ? 'on' : '') + '">' + esc(T.reg) + '</button></div><div class="k-card">';
+    if (t === 'login') {
+      html += field('lg', T.lg, 'text') + field('pw', T.pw, 'password') + '<button class="k-btn" id="go">' + esc(T.login) + '</button>';
+    } else if (t === 'reg') {
+      var r = state.reg;
+      html += '<div class="k-steps">' + esc(T.step1) + '</div>' + field('fn', T.fn, 'text', r.fname) + field('ln', T.ln, 'text', r.lname) +
+        field('lg', T.lg, 'text', r.login, T.lgHint) + field('pw', T.pw, 'password', '', T.pwHint) + field('pw2', T.pw2, 'password') +
+        '<button class="k-btn" id="go">' + esc(T.next) + '</button>';
+    } else {
+      html += '<div class="k-steps">' + esc(T.step2) + '</div><div id="grp-box"><p class="k-muted">…</p></div>' +
+        '<button class="k-btn ghost" id="bk" type="button">' + esc(T.back) + '</button> <button class="k-btn" id="go">' + esc(T.finish) + '</button>';
+    }
+    html += '<p class="k-msg" id="k-msg"></p></div>';
+    app.innerHTML = html;
+    [].forEach.call(app.querySelectorAll('.k-tabs button'), function (b) { b.onclick = function () { state.tab = b.dataset.t; render(); }; });
+    var go = document.getElementById('go');
+    if (t === 'login') go.onclick = doLogin;
+    else if (t === 'reg') go.onclick = regStep1;
+    else { go.onclick = doRegister; document.getElementById('bk').onclick = function () { state.tab = 'reg'; render(); }; loadGroups(); }
+    app.onkeydown = function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') go.click(); };
+  }
+
+  function doLogin() {
+    msg('');
+    api('/api/exam/login', { method: 'POST', body: { login: v('lg'), password: document.getElementById('pw').value } }).then(function (j) {
+      if (!j.ok) return msg(errText(j.error));
+      localStorage.setItem(TK, j.token); state.view = 'list'; render();
+    });
+  }
+
+  function regStep1() {
+    var r = { fname: v('fn'), lname: v('ln'), login: v('lg'), password: document.getElementById('pw').value };
+    if (!r.fname || !r.lname) return msg(T.e.name);
+    if (!/^[A-Za-z0-9._@\-]{3,40}$/.test(r.login)) return msg(T.e.login);
+    if (r.password.length < 6) return msg(T.e.password);
+    if (r.password !== document.getElementById('pw2').value) return msg(T.e.pw2);
+    state.reg = r; state.tab = 'reg2'; render();
+  }
+
+  function loadGroups() {
+    api('/api/exam/groups').then(function (j) {
+      var box = document.getElementById('grp-box');
+      if (!box) return;
+      var gs = (j && j.groups) || [];
+      if (!gs.length) { box.innerHTML = '<p class="k-muted">' + esc(T.grpClosed) + '</p>'; state.reg.group_id = null; return; }
+      box.innerHTML = '<label class="k-field"><span>' + esc(T.grp) + '</span><select id="grp"><option value="">' + esc(T.grpNone) + '</option>' +
+        gs.map(function (g) { return '<option value="' + g.id + '"' + (String(state.reg.group_id) === String(g.id) ? ' selected' : '') + '>' + esc(g.name) +
+          (g.descr ? ' — ' + esc(g.descr) : '') + '</option>'; }).join('') + '</select><div class="k-hint">' + esc(T.grpHint) + '</div></label>';
+    });
+  }
+
+  function doRegister() {
+    var r = state.reg, sel = document.getElementById('grp');
+    r.group_id = sel && sel.value ? Number(sel.value) : null;
+    var go = document.getElementById('go'); go.disabled = true; msg('');
+    api('/api/exam/register', { method: 'POST', body: r }).then(function (j) {
+      go.disabled = false;
+      if (!j.ok) {
+        if (j.error === 'login_taken' || j.error === 'login' || j.error === 'password' || j.error === 'name') state.tab = 'reg';
+        render(); return msg(errText(j.error));
+      }
+      localStorage.setItem(TK, j.token); state.reg = {}; state.view = 'list'; render();
+    });
+  }
+
+  // ── Список тестов ───────────────────────────────────────────────────
+  function fmtDate(iso) {
+    try {
+      var d = new Date(iso), p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+  function renderList() {
+    app.innerHTML = '<p class="k-muted">…</p>';
+    api('/api/exam/me').then(function (j) {
+      if (!j.ok) { if (j._status === 401) { localStorage.removeItem(TK); state.view = 'auth'; state.tab = 'login'; } render(); return; }
+      state.me = j;
+      var u = j.user, html = '<p class="k-kicker">' + esc(T.cab) + '</p><h1 class="k-title">' + esc(T.tests) + '</h1>' +
+        '<div class="k-user"><div><b>' + esc(u.fname + ' ' + u.lname) + '</b><div class="k-muted">' + esc(u.login) +
+        (u.group ? ' · ' + esc(T.group) + esc(u.group) : '') + '</div></div><button class="k-btn ghost" id="out">' + esc(T.logout) + '</button></div>';
+      if (!j.tests.length) html += '<div class="k-card"><p class="k-muted" style="margin:0">' + esc(T.noTests) + '</p></div>';
+      j.tests.forEach(function (t) {
+        var done = t.attempts > 0;
+        html += '<div class="k-card k-test"><div><h3>' + esc(t.title) + '</h3><div class="k-muted">' + esc(t.subtitle || '') +
+          (t.subtitle ? ' · ' : '') + t.n + ' ' + esc(t.kind === 'survey' ? T.questions + ' · ' + T.survey : T.questions) + '</div>' +
+          '<div style="margin-top:8px"><span class="k-badge ' + (done ? 'done' : 'new') + '">' + esc(done ? T.done + ' · ' + fmtDate(t.last.ts) : T.fresh) + '</span>' +
+          (done && t.last.total ? ' <span class="k-badge">' + esc(T.score) + t.last.score + ' / ' + t.last.total + '</span>' : '') + '</div></div>' +
+          '<button class="k-btn' + (done ? ' ghost' : '') + '" data-s="' + esc(t.slug) + '">' + esc(done ? T.again : T.start) + '</button></div>';
+      });
+      app.innerHTML = html;
+      document.getElementById('out').onclick = function () { api('/api/exam/logout', { method: 'POST' }); localStorage.removeItem(TK); state.view = 'auth'; state.tab = 'login'; render(); };
+      [].forEach.call(app.querySelectorAll('[data-s]'), function (b) { b.onclick = function () { openTest(b.dataset.s); }; });
+    });
+  }
+
+  // ── Прохождение теста ───────────────────────────────────────────────
+  function draftKey(slug) { return 'ragimoff_exam_draft_' + slug; }
+  function openTest(slug) {
+    app.innerHTML = '<p class="k-muted">…</p>';
+    api('/api/exam/test/' + encodeURIComponent(slug)).then(function (j) {
+      if (!j.ok) { state.view = 'list'; return render(); }
+      var d = {}; try { d = JSON.parse(localStorage.getItem(draftKey(slug)) || '{}'); } catch (e) {}
+      state.test = j; state.answers = d.answers || {}; state.started = d.started || Date.now(); state.view = 'test';
+      window.scrollTo(0, 0); render();
+    });
+  }
+  function saveDraft() {
+    localStorage.setItem(draftKey(state.test.slug), JSON.stringify({ answers: state.answers, started: state.started }));
+  }
+  function isAnswered(q) { var a = state.answers[q.n]; return a != null && String(a).trim() !== ''; }
+  function updateProgress() {
+    var qs = state.test.questions, n = qs.filter(isAnswered).length;
+    var p = document.getElementById('k-prog');
+    if (p) p.innerHTML = esc(T.answered) + ': <b>' + n + '</b>' + T.of + qs.length + '<div class="k-bar"><i style="width:' + (100 * n / qs.length) + '%"></i></div>';
+  }
+  function renderTest() {
+    var t = state.test, html = '<a href="#" id="bk" class="k-muted">' + esc(T.toList) + '</a><p class="k-kicker" style="margin-top:18px">' + esc(t.subtitle || T.tests) +
+      '</p><h1 class="k-title">' + esc(t.title) + '</h1>' + (t.intro ? '<p class="k-intro">' + esc(t.intro) + '</p>' : '') +
+      '<div class="k-progress" id="k-prog"></div><form id="k-form" novalidate>';
+    t.questions.forEach(function (q) {
+      var a = state.answers[q.n] || '';
+      html += '<fieldset class="k-q" data-n="' + q.n + '"><legend><small>' + esc(T.q) + ' ' + q.n + T.of + t.questions.length +
+        (q.required === false ? ' · ' + esc(T.optional) : '') + '</small><span>' + esc(q.q) + '</span></legend>';
+      if (q.options) {
+        q.options.forEach(function (o, i) {
+          var on = a === o.k;
+          html += '<label class="k-opt' + (on ? ' on' : '') + '"><input type="radio" name="q' + q.n + '" value="' + esc(o.k) + '"' + (on ? ' checked' : '') +
+            '><span class="l">' + 'ABCDEFGHIJ'.charAt(i) + '</span><span>' + esc(o.t) + '</span></label>';
+        });
+      } else if (q.type === 'longtext') {
+        html += '<label class="k-field"><textarea name="q' + q.n + '" maxlength="6000">' + esc(a) + '</textarea></label>';
+      } else {
+        html += '<label class="k-field"><input type="text" name="q' + q.n + '" maxlength="500" value="' + esc(a) + '"></label>';
+      }
+      html += '</fieldset>';
+    });
+    html += '<button class="k-btn" id="send" type="submit">' + esc(T.send) + '</button><p class="k-msg" id="k-msg"></p></form>';
+    app.innerHTML = html;
+    updateProgress();
+    document.getElementById('bk').onclick = function (e) { e.preventDefault(); state.view = 'list'; render(); };
+    var form = document.getElementById('k-form');
+    form.addEventListener('input', function (e) {
+      var n = Number((e.target.name || '').slice(1));
+      if (!n) return;
+      state.answers[n] = e.target.value;
+      if (e.target.type === 'radio') {
+        [].forEach.call(form.querySelectorAll('input[name="' + e.target.name + '"]'), function (x) { x.closest('.k-opt').classList.toggle('on', x.checked); });
+      }
+      var fs = e.target.closest('.k-q'); if (fs) fs.classList.remove('bad');
+      saveDraft(); updateProgress();
+    });
+    form.onsubmit = function (e) { e.preventDefault(); submitTest(); };
+  }
+  function submitTest() {
+    var t = state.test, miss = t.questions.filter(function (q) { return q.required !== false && !isAnswered(q); });
+    [].forEach.call(app.querySelectorAll('.k-q'), function (fs) { fs.classList.toggle('bad', miss.some(function (q) { return String(q.n) === fs.dataset.n; })); });
+    if (miss.length) {
+      msg(T.unanswered + miss.map(function (q) { return q.n; }).join(', '));
+      var first = app.querySelector('.k-q.bad'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var btn = document.getElementById('send'); btn.disabled = true; btn.textContent = T.sending; msg('');
+    api('/api/exam/test/' + encodeURIComponent(t.slug) + '/submit', { method: 'POST',
+      body: { answers: state.answers, elapsed: Math.round((Date.now() - state.started) / 1000) } }).then(function (j) {
+      if (!j.ok) {
+        btn.disabled = false; btn.textContent = T.send;
+        return msg(j.error === 'required' ? T.unanswered + (j.missing || []).join(', ') : errText(j.error));
+      }
+      localStorage.removeItem(draftKey(t.slug));
+      app.innerHTML = '<div class="k-card k-done"><h2>' + esc(T.thanks) + '</h2><p class="k-muted">' + esc(T.sent) + '</p>' +
+        (j.total ? '<p style="font-size:20px"><b>' + esc(T.score) + j.score + ' / ' + j.total + ' (' + j.percent + '%)</b></p>' : '') +
+        '<p><button class="k-btn" id="bk2">' + esc(T.toList) + '</button></p></div>';
+      document.getElementById('bk2').onclick = function () { state.view = 'list'; render(); };
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function render() {
+    [].forEach.call(document.querySelectorAll('.k-lang button'), function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
+    if (!token()) state.view = 'auth';
+    else if (state.view === 'auth') state.view = 'list';
+    if (state.view === 'auth') renderAuth();
+    else if (state.view === 'test' && state.test) renderTest();
+    else renderList();
+  }
+  document.documentElement.lang = lang;
+  render();
+})();
