@@ -19,34 +19,42 @@
       pw2: 'Şifrəni təkrarlayın', fn: 'Ad', ln: 'Soyad', next: 'Davam et', back: 'Geri', finish: 'Qeydiyyatı tamamla',
       lgHint: '3–40 simvol: latın hərfləri, rəqəmlər, . _ - @', pwHint: 'Ən azı 6 simvol',
       step1: 'Addım 1 / 2 — giriş məlumatları', step2: 'Addım 2 / 2 — qrup',
-      grp: 'Qrupunuz', grpNone: '— qrupsuz —', grpClosed: 'Hazırda qeydiyyat üçün açıq qrup yoxdur. Qeydiyyatı qrupsuz tamamlayın — qrupu sonra administrator təyin edəcək.',
+      grp: 'Qrupunuz', grpNone: '— qrupu seçin —',
       grpHint: 'Qrup seçsəniz, həmin qrupa təyin olunmuş testlər dərhal kabinetinizdə görünəcək.',
       logout: 'Çıxış', group: 'Qrup: ', noTests: 'Hələ sizə test təyin olunmayıb. Administrator test təyin etdikdə burada görünəcək.',
       start: 'Başla', again: 'Yenidən keç', done: 'Tamamlanıb', fresh: 'Yeni', q: 'Sual', of: '/', answered: 'Cavablandırılıb',
       send: 'Göndər', sending: 'Göndərilir…', toList: '← Testlərə qayıt', thanks: 'Təşəkkür edirik!',
       sent: 'Cavablarınız göndərildi və qeydə alındı.', score: 'Düzgün cavablar: ', unanswered: 'Cavablandırılmayan suallar: ',
-      optional: 'istəyə bağlı', questions: 'sual', survey: 'anket',
+      optional: 'istəyə bağlı', questions: 'sual', survey: 'anket', left: 'qalıb', testN: 'Test',
+      noReg: 'Hazırda heç bir təyin edilmiş test yoxdur. Qeydiyyat müvəqqəti bağlıdır; artıq hesabınız varsa, «Daxil ol» bölməsindən daxil olun.',
+      result: 'Nəticə: ', grade: { excellent: 'əla', good: 'yaxşı', repeat: 'mövzunu təkrarlamaq lazımdır' },
+      review: 'Səhv cavablar', yours: 'Sizin cavabınız: ', right: 'Düzgün cavab: ', allRight: 'Bütün cavablar düzgündür.',
       e: { login: 'Login yanlışdır (3–40 simvol: latın hərfləri, rəqəmlər, . _ - @).', password: 'Şifrə ən azı 6 simvol olmalıdır.',
         name: 'Ad və soyadı yazın.', login_taken: 'Bu login artıq tutulub — başqasını seçin.', bad_login: 'Login və ya şifrə yanlışdır.',
         too_many: 'Çox cəhd edildi. 15 dəqiqədən sonra yenidən yoxlayın.', group_closed: 'Bu qrupa qeydiyyat bağlıdır.',
-        pw2: 'Şifrələr eyni deyil.', net: 'Bağlantı xətası. İnterneti yoxlayıb yenidən cəhd edin.', required: 'Məcburi suallara cavab verin.' }
+        pw2: 'Şifrələr eyni deyil.', group_required: 'Qrupunuzu seçin.',
+        no_groups: 'Hazırda heç bir təyin edilmiş test yoxdur. Qeydiyyat müvəqqəti bağlıdır.', net: 'Bağlantı xətası. İnterneti yoxlayıb yenidən cəhd edin.', required: 'Məcburi suallara cavab verin.' }
     },
     ru: {
       cab: 'Личный кабинет', tests: 'Тесты', login: 'Войти', reg: 'Регистрация', lg: 'Логин', pw: 'Пароль',
       pw2: 'Повторите пароль', fn: 'Имя', ln: 'Фамилия', next: 'Далее', back: 'Назад', finish: 'Завершить регистрацию',
       lgHint: '3–40 знаков: латиница, цифры, . _ - @', pwHint: 'Не меньше 6 знаков',
       step1: 'Шаг 1 из 2 — данные для входа', step2: 'Шаг 2 из 2 — группа',
-      grp: 'Ваша группа', grpNone: '— без группы —', grpClosed: 'Сейчас нет групп, открытых для регистрации. Завершите регистрацию без группы — группу позже назначит администратор.',
+      grp: 'Ваша группа', grpNone: '— выберите группу —',
       grpHint: 'Если выберете группу, назначенные ей тесты сразу появятся в вашем кабинете.',
       logout: 'Выйти', group: 'Группа: ', noTests: 'Вам пока не назначено тестов. Когда администратор назначит тест, он появится здесь.',
       start: 'Начать', again: 'Пройти снова', done: 'Пройден', fresh: 'Новый', q: 'Вопрос', of: '/', answered: 'Отвечено',
       send: 'Отправить', sending: 'Отправка…', toList: '← К списку тестов', thanks: 'Спасибо!',
       sent: 'Ваши ответы отправлены и сохранены.', score: 'Верных ответов: ', unanswered: 'Без ответа вопросы: ',
-      optional: 'необязательно', questions: 'вопр.', survey: 'анкета',
+      optional: 'необязательно', questions: 'вопр.', survey: 'анкета', left: 'осталось', testN: 'Тест',
+      noReg: 'В настоящее время нет ни одного назначенного теста. Регистрация временно закрыта; если у вас уже есть учётная запись, войдите через «Войти».',
+      result: 'Результат: ', grade: { excellent: 'отлично', good: 'хорошо', repeat: 'нужно повторить тему' },
+      review: 'Ошибки', yours: 'Ваш ответ: ', right: 'Верный ответ: ', allRight: 'Все ответы верные.',
       e: { login: 'Неверный логин (3–40 знаков: латиница, цифры, . _ - @).', password: 'Пароль — не меньше 6 знаков.',
         name: 'Укажите имя и фамилию.', login_taken: 'Такой логин уже занят — выберите другой.', bad_login: 'Неверный логин или пароль.',
         too_many: 'Слишком много попыток. Повторите через 15 минут.', group_closed: 'Регистрация в эту группу закрыта.',
-        pw2: 'Пароли не совпадают.', net: 'Ошибка связи. Проверьте интернет и повторите.', required: 'Ответьте на обязательные вопросы.' }
+        pw2: 'Пароли не совпадают.', group_required: 'Выберите группу.',
+        no_groups: 'В настоящее время нет ни одного назначенного теста. Регистрация временно закрыта.', net: 'Ошибка связи. Проверьте интернет и повторите.', required: 'Ответьте на обязательные вопросы.' }
     }
   };
   // По умолчанию — азербайджанский (студенты школы в Баку); выбор переключателем запоминается.
@@ -89,6 +97,10 @@
       '<button type="button" data-t="reg" class="' + (t !== 'login' ? 'on' : '') + '">' + esc(T.reg) + '</button></div><div class="k-card">';
     if (t === 'login') {
       html += field('lg', T.lg, 'text') + field('pw', T.pw, 'password') + '<button class="k-btn" id="go">' + esc(T.login) + '</button>';
+    } else if (t === 'reg' && state.regOpen === false) {
+      html += '<p class="k-muted" style="margin:0">' + esc(T.noReg) + '</p>';
+    } else if (t === 'reg' && state.regOpen == null) {
+      html += '<p class="k-muted" style="margin:0">…</p>';
     } else if (t === 'reg') {
       var r = state.reg;
       html += '<div class="k-steps">' + esc(T.step1) + '</div>' + field('fn', T.fn, 'text', r.fname) + field('ln', T.ln, 'text', r.lname) +
@@ -100,7 +112,11 @@
     }
     html += '<p class="k-msg" id="k-msg"></p></div>';
     app.innerHTML = html;
-    [].forEach.call(app.querySelectorAll('.k-tabs button'), function (b) { b.onclick = function () { state.tab = b.dataset.t; render(); }; });
+    [].forEach.call(app.querySelectorAll('.k-tabs button'), function (b) { b.onclick = function () { state.tab = b.dataset.t; if (state.tab === 'reg') state.regOpen = null; render(); }; });
+    if (t === 'reg' && state.regOpen !== true) {
+      if (state.regOpen == null) checkReg();
+      return;
+    }
     var go = document.getElementById('go');
     if (t === 'login') go.onclick = doLogin;
     else if (t === 'reg') go.onclick = regStep1;
@@ -125,12 +141,21 @@
     state.reg = r; state.tab = 'reg2'; render();
   }
 
+  // Слово Кенана 18.12.2026: нет открытых групп — регистрации нет.
+  function checkReg() {
+    api('/api/exam/groups').then(function (j) {
+      state.groups = (j && j.groups) || [];
+      state.regOpen = !!(j && j.ok && state.groups.length);
+      if (state.view === 'auth' && state.tab !== 'login') render();
+    });
+  }
+
   function loadGroups() {
     api('/api/exam/groups').then(function (j) {
       var box = document.getElementById('grp-box');
       if (!box) return;
       var gs = (j && j.groups) || [];
-      if (!gs.length) { box.innerHTML = '<p class="k-muted">' + esc(T.grpClosed) + '</p>'; state.reg.group_id = null; return; }
+      if (!gs.length) { state.regOpen = false; state.tab = 'reg'; render(); return; }
       box.innerHTML = '<label class="k-field"><span>' + esc(T.grp) + '</span><select id="grp"><option value="">' + esc(T.grpNone) + '</option>' +
         gs.map(function (g) { return '<option value="' + g.id + '"' + (String(state.reg.group_id) === String(g.id) ? ' selected' : '') + '>' + esc(g.name) +
           (g.descr ? ' — ' + esc(g.descr) : '') + '</option>'; }).join('') + '</select><div class="k-hint">' + esc(T.grpHint) + '</div></label>';
@@ -140,11 +165,13 @@
   function doRegister() {
     var r = state.reg, sel = document.getElementById('grp');
     r.group_id = sel && sel.value ? Number(sel.value) : null;
+    if (!r.group_id) return msg(T.e.group_required);
     var go = document.getElementById('go'); go.disabled = true; msg('');
     api('/api/exam/register', { method: 'POST', body: r }).then(function (j) {
       go.disabled = false;
       if (!j.ok) {
         if (j.error === 'login_taken' || j.error === 'login' || j.error === 'password' || j.error === 'name') state.tab = 'reg';
+        if (j.error === 'no_groups') { state.regOpen = false; state.tab = 'reg'; }
         render(); return msg(errText(j.error));
       }
       localStorage.setItem(TK, j.token); state.reg = {}; state.view = 'list'; render();
@@ -167,9 +194,9 @@
         '<div class="k-user"><div><b>' + esc(u.fname + ' ' + u.lname) + '</b><div class="k-muted">' + esc(u.login) +
         (u.group ? ' · ' + esc(T.group) + esc(u.group) : '') + '</div></div><button class="k-btn ghost" id="out">' + esc(T.logout) + '</button></div>';
       if (!j.tests.length) html += '<div class="k-card"><p class="k-muted" style="margin:0">' + esc(T.noTests) + '</p></div>';
-      j.tests.forEach(function (t) {
+      j.tests.forEach(function (t, i) {
         var done = t.attempts > 0;
-        html += '<div class="k-card k-test"><div><h3>' + esc(t.title) + '</h3><div class="k-muted">' + esc(t.subtitle || '') +
+        html += '<div class="k-card k-test"><div><h3>' + esc(t.title || (T.testN + ' ' + (i + 1))) + '</h3><div class="k-muted">' + esc(t.subtitle || '') +
           (t.subtitle ? ' · ' : '') + t.n + ' ' + esc(t.kind === 'survey' ? T.questions + ' · ' + T.survey : T.questions) + '</div>' +
           '<div style="margin-top:8px"><span class="k-badge ' + (done ? 'done' : 'new') + '">' + esc(done ? T.done + ' · ' + fmtDate(t.last.ts) : T.fresh) + '</span>' +
           (done && t.last.total ? ' <span class="k-badge">' + esc(T.score) + t.last.score + ' / ' + t.last.total + '</span>' : '') + '</div></div>' +
@@ -199,16 +226,18 @@
   function updateProgress() {
     var qs = state.test.questions, n = qs.filter(isAnswered).length;
     var p = document.getElementById('k-prog');
-    if (p) p.innerHTML = esc(T.answered) + ': <b>' + n + '</b>' + T.of + qs.length + '<div class="k-bar"><i style="width:' + (100 * n / qs.length) + '%"></i></div>';
+    if (p) p.innerHTML = esc(T.answered) + ': <b>' + n + '</b>' + T.of + qs.length + ' · ' + esc(T.left) + ': <b>' + (qs.length - n) + '</b><div class="k-bar"><i style="width:' + (100 * n / qs.length) + '%"></i></div>';
   }
   function renderTest() {
-    var t = state.test, html = '<a href="#" id="bk" class="k-muted">' + esc(T.toList) + '</a><p class="k-kicker" style="margin-top:18px">' + esc(t.subtitle || T.tests) +
-      '</p><h1 class="k-title">' + esc(t.title) + '</h1>' + (t.intro ? '<p class="k-intro">' + esc(t.intro) + '</p>' : '') +
-      '<div class="k-progress" id="k-prog"></div><form id="k-form" novalidate>';
+    var t = state.test, vis = t.vis || {};
+    var html = '<a href="#" id="bk" class="k-muted">' + esc(T.toList) + '</a><p class="k-kicker" style="margin-top:18px">' + esc(t.subtitle || T.tests) +
+      '</p><h1 class="k-title">' + esc(t.title || T.testN) + '</h1>' + (t.intro ? '<p class="k-intro">' + esc(t.intro) + '</p>' : '') +
+      (vis.show_progress === false ? '' : '<div class="k-progress" id="k-prog"></div>') + '<form id="k-form" novalidate>';
     t.questions.forEach(function (q) {
       var a = state.answers[q.n] || '';
-      html += '<fieldset class="k-q" data-n="' + q.n + '"><legend><small>' + esc(T.q) + ' ' + q.n + T.of + t.questions.length +
-        (q.required === false ? ' · ' + esc(T.optional) : '') + '</small><span>' + esc(q.q) + '</span></legend>';
+      var head = (vis.show_numbers === false ? '' : esc(T.q) + ' ' + q.n + T.of + t.questions.length) +
+        (q.required === false ? (vis.show_numbers === false ? '' : ' · ') + esc(T.optional) : '');
+      html += '<fieldset class="k-q" data-n="' + q.n + '"><legend>' + (head ? '<small>' + head + '</small>' : '') + '<span>' + esc(q.q) + '</span></legend>';
       if (q.options) {
         q.options.forEach(function (o, i) {
           var on = a === o.k;
@@ -255,8 +284,16 @@
         return msg(j.error === 'required' ? T.unanswered + (j.missing || []).join(', ') : errText(j.error));
       }
       localStorage.removeItem(draftKey(t.slug));
-      app.innerHTML = '<div class="k-card k-done"><h2>' + esc(T.thanks) + '</h2><p class="k-muted">' + esc(T.sent) + '</p>' +
-        (j.total ? '<p style="font-size:20px"><b>' + esc(T.score) + j.score + ' / ' + j.total + ' (' + j.percent + '%)</b></p>' : '') +
+      var res = '';
+      if (j.total) res += '<p style="font-size:20px;margin:14px 0 4px"><b>' + esc(T.score) + j.score + ' / ' + j.total + '</b></p>';
+      if (j.percent != null) res += '<p style="font-size:18px;margin:4px 0"><b>' + esc(T.result) + j.percent + '% — ' + esc(T.grade[j.grade] || '') + '</b></p>';
+      if (j.review) {
+        res += '<div class="k-review"><h3>' + esc(T.review) + '</h3>' + (j.review.length ? j.review.map(function (x) {
+          return '<div class="k-rv"><div class="k-rq"><b>' + x.n + '.</b> ' + esc(x.q) + '</div><div class="k-ry">' + esc(T.yours) + esc(x.answer || '—') +
+            '</div><div class="k-rr">' + esc(T.right) + esc(x.correct) + '</div></div>';
+        }).join('') : '<p class="k-muted">' + esc(T.allRight) + '</p>') + '</div>';
+      }
+      app.innerHTML = '<div class="k-card k-done"><h2>' + esc(T.thanks) + '</h2><p class="k-muted">' + esc(T.sent) + '</p>' + res +
         '<p><button class="k-btn" id="bk2">' + esc(T.toList) + '</button></p></div>';
       document.getElementById('bk2').onclick = function () { state.view = 'list'; render(); };
       window.scrollTo(0, 0);
