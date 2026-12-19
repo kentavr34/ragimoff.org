@@ -52,6 +52,8 @@
     return fetch(API + '/api/test/' + encodeURIComponent(SLUG))
       .then(function (r) { return r.json(); })
       .then(function (d) {
+        // 19.12.2026 (слово Кенана): тест перенесён в личный кабинет — ведём туда
+        if (d && d.error === 'moved' && d.url) { location.replace(d.url); return new Promise(function () {}); }
         if (!d || !d.ok) throw new Error((d && d.error) || 'load');
         test = d;
         return d;
@@ -59,7 +61,7 @@
   }
 
   var loading = null;
-  if (draft.done) { showDone(draft.done); return; }
+  if (draft.done) { fetchTest().catch(function () {}); showDone(draft.done); return; }
   loading = fetchTest();
 
   if (draft.fname && draft.lname && draft.started) {

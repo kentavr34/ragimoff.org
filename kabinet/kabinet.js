@@ -26,6 +26,11 @@
       send: 'Göndər', sending: 'Göndərilir…', toList: '← Testlərə qayıt', thanks: 'Təşəkkür edirik!',
       sent: 'Cavablarınız göndərildi və qeydə alındı.', score: 'Düzgün cavablar: ', unanswered: 'Cavablandırılmayan suallar: ',
       optional: 'istəyə bağlı', questions: 'sual', survey: 'anket', left: 'qalıb', testN: 'Test',
+      grpFree: '— qrupsuz —', comT: 'Hamı üçün açıq', grpT: 'Qrupun testləri',
+      grpHint2: 'Təhsil qrupundansınızsa, qrupunuzu seçin — onun testləri kabinetinizdə görünəcək. Ümumi testlər hamıya açıqdır.',
+      chg: 'Qrupu dəyiş', chgTitle: 'Qrupunuzu seçin', save: 'Yadda saxla', cancel: 'Ləğv et', noGroup: 'qrup seçilməyib',
+      chgHint: 'Yalnız test təyin olunmuş qruplar göstərilir. Qrupu dəyişəndən sonra həmin qrupun testləri siyahıda görünəcək.',
+      noOpen: 'Hazırda keçid üçün açıq qrup yoxdur.',
       noReg: 'Hazırda heç bir təyin edilmiş test yoxdur. Qeydiyyat müvəqqəti bağlıdır; artıq hesabınız varsa, «Daxil ol» bölməsindən daxil olun.',
       result: 'Nəticə: ', grade: { excellent: 'əla', good: 'yaxşı', repeat: 'mövzunu təkrarlamaq lazımdır' },
       review: 'Səhv cavablar', yours: 'Sizin cavabınız: ', right: 'Düzgün cavab: ', allRight: 'Bütün cavablar düzgündür.',
@@ -47,6 +52,11 @@
       send: 'Отправить', sending: 'Отправка…', toList: '← К списку тестов', thanks: 'Спасибо!',
       sent: 'Ваши ответы отправлены и сохранены.', score: 'Верных ответов: ', unanswered: 'Без ответа вопросы: ',
       optional: 'необязательно', questions: 'вопр.', survey: 'анкета', left: 'осталось', testN: 'Тест',
+      grpFree: '— без группы —', comT: 'Открыто всем', grpT: 'Тесты группы',
+      grpHint2: 'Если вы учитесь в группе — выберите её, и её тесты появятся в кабинете. Общие тесты открыты всем.',
+      chg: 'Сменить группу', chgTitle: 'Выберите группу', save: 'Сохранить', cancel: 'Отмена', noGroup: 'группа не выбрана',
+      chgHint: 'Показаны только группы, которым назначены тесты. После смены группы в списке появятся её тесты.',
+      noOpen: 'Сейчас нет групп, открытых для перехода.',
       noReg: 'В настоящее время нет ни одного назначенного теста. Регистрация временно закрыта; если у вас уже есть учётная запись, войдите через «Войти».',
       result: 'Результат: ', grade: { excellent: 'отлично', good: 'хорошо', repeat: 'нужно повторить тему' },
       review: 'Ошибки', yours: 'Ваш ответ: ', right: 'Верный ответ: ', allRight: 'Все ответы верные.',
@@ -145,27 +155,45 @@
   function checkReg() {
     api('/api/exam/groups').then(function (j) {
       state.groups = (j && j.groups) || [];
-      state.regOpen = !!(j && j.ok && state.groups.length);
+      state.common = (j && j.common) || [];
+      state.regOpen = !!(j && j.ok && (state.groups.length || state.common.length));
       if (state.view === 'auth' && state.tab !== 'login') render();
     });
   }
 
+  // Слово Кенана 19.12.2026: видны только группы с назначенными тестами — и сами тесты; общие тесты (анкета) — всем.
+  function testList(ts) { return ts.map(function (x) { return esc(x.title) + ' (' + esc(String(x.lang || '').toUpperCase()) + ')'; }).join(', '); }
   function loadGroups() {
     api('/api/exam/groups').then(function (j) {
       var box = document.getElementById('grp-box');
       if (!box) return;
-      var gs = (j && j.groups) || [];
-      if (!gs.length) { state.regOpen = false; state.tab = 'reg'; render(); return; }
-      box.innerHTML = '<label class="k-field"><span>' + esc(T.grp) + '</span><select id="grp"><option value="">' + esc(T.grpNone) + '</option>' +
-        gs.map(function (g) { return '<option value="' + g.id + '"' + (String(state.reg.group_id) === String(g.id) ? ' selected' : '') + '>' + esc(g.name) +
-          (g.descr ? ' — ' + esc(g.descr) : '') + '</option>'; }).join('') + '</select><div class="k-hint">' + esc(T.grpHint) + '</div></label>';
+      var gs = (j && j.groups) || [], com = (j && j.common) || [];
+      state.common = com;
+      if (!gs.length && !com.length) { state.regOpen = false; state.tab = 'reg'; render(); return; }
+      var html = '';
+      if (gs.length) {
+        html += '<label class="k-field"><span>' + esc(T.grp) + '</span><select id="grp"><option value="">' + esc(com.length ? T.grpFree : T.grpNone) + '</option>' +
+          gs.map(function (g) { return '<option value="' + g.id + '"' + (String(state.reg.group_id) === String(g.id) ? ' selected' : '') + '>' + esc(g.name) +
+            (g.descr ? ' — ' + esc(g.descr) : '') + '</option>'; }).join('') + '</select><div class="k-hint">' + esc(com.length ? T.grpHint2 : T.grpHint) + '</div></label>';
+      }
+      html += '<div class="k-hint" id="grp-tests"></div>';
+      box.innerHTML = html;
+      var sel = document.getElementById('grp');
+      function show() {
+        var g = sel && gs.filter(function (x) { return String(x.id) === sel.value; })[0];
+        document.getElementById('grp-tests').innerHTML =
+          (com.length ? '<p style="margin:6px 0"><b>' + esc(T.comT) + ':</b> ' + testList(com) + '</p>' : '') +
+          (g && g.tests && g.tests.length ? '<p style="margin:6px 0"><b>' + esc(T.grpT) + ':</b> ' + testList(g.tests) + '</p>' : '');
+      }
+      if (sel) sel.onchange = show;
+      show();
     });
   }
 
   function doRegister() {
     var r = state.reg, sel = document.getElementById('grp');
     r.group_id = sel && sel.value ? Number(sel.value) : null;
-    if (!r.group_id) return msg(T.e.group_required);
+    if (!r.group_id && !(state.common && state.common.length)) return msg(T.e.group_required);
     var go = document.getElementById('go'); go.disabled = true; msg('');
     api('/api/exam/register', { method: 'POST', body: r }).then(function (j) {
       go.disabled = false;
@@ -192,7 +220,8 @@
       state.me = j;
       var u = j.user, html = '<p class="k-kicker">' + esc(T.cab) + '</p><h1 class="k-title">' + esc(T.tests) + '</h1>' +
         '<div class="k-user"><div><b>' + esc(u.fname + ' ' + u.lname) + '</b><div class="k-muted">' + esc(u.login) +
-        (u.group ? ' · ' + esc(T.group) + esc(u.group) : '') + '</div></div><button class="k-btn ghost" id="out">' + esc(T.logout) + '</button></div>';
+        ' · ' + esc(T.group) + esc(u.group || T.noGroup) + ' · <a href="#" id="chg">' + esc(T.chg) + '</a></div></div>' +
+        '<button class="k-btn ghost" id="out">' + esc(T.logout) + '</button></div><div id="chg-box"></div>';
       if (!j.tests.length) html += '<div class="k-card"><p class="k-muted" style="margin:0">' + esc(T.noTests) + '</p></div>';
       j.tests.forEach(function (t, i) {
         var done = t.attempts > 0;
@@ -205,6 +234,35 @@
       app.innerHTML = html;
       document.getElementById('out').onclick = function () { api('/api/exam/logout', { method: 'POST' }); localStorage.removeItem(TK); state.view = 'auth'; state.tab = 'login'; render(); };
       [].forEach.call(app.querySelectorAll('[data-s]'), function (b) { b.onclick = function () { openTest(b.dataset.s); }; });
+      document.getElementById('chg').onclick = function (e) { e.preventDefault(); openGroupChange(u); };
+      if (!u.group_id) openGroupChange(u);          // без группы — сразу предложить выбрать
+    });
+  }
+
+  // Слово Кенана 19.12.2026: ошибся группой — сам меняет её в профиле, выбор из групп с назначенными тестами.
+  function openGroupChange(u) {
+    var box = document.getElementById('chg-box');
+    if (!box) return;
+    box.innerHTML = '<div class="k-card"><p class="k-muted">…</p></div>';
+    api('/api/exam/groups').then(function (j) {
+      var gs = (j && j.groups) || [];
+      if (!gs.length) { box.innerHTML = '<div class="k-card"><p class="k-muted" style="margin:0">' + esc(T.noOpen) + '</p></div>'; return; }
+      box.innerHTML = '<div class="k-card"><label class="k-field"><span>' + esc(T.chgTitle) + '</span><select id="chg-sel">' +
+        (u.group_id ? '' : '<option value="">' + esc(T.grpNone) + '</option>') +
+        gs.map(function (g) { return '<option value="' + g.id + '"' + (String(g.id) === String(u.group_id) ? ' selected' : '') + '>' + esc(g.name) +
+          (g.descr ? ' — ' + esc(g.descr) : '') + '</option>'; }).join('') + '</select><div class="k-hint">' + esc(T.chgHint) + '</div></label>' +
+        '<button class="k-btn ghost" id="chg-no" type="button">' + esc(T.cancel) + '</button> <button class="k-btn" id="chg-ok" type="button">' + esc(T.save) + '</button>' +
+        '<p class="k-msg" id="k-msg"></p></div>';
+      document.getElementById('chg-no').onclick = function () { box.innerHTML = ''; };
+      document.getElementById('chg-ok').onclick = function () {
+        var v = document.getElementById('chg-sel').value;
+        if (!v) return msg(T.e.group_required);
+        this.disabled = true;
+        api('/api/exam/me/group', { method: 'POST', body: { group_id: Number(v) } }).then(function (r) {
+          if (!r.ok) { document.getElementById('chg-ok').disabled = false; return msg(errText(r.error)); }
+          renderList();
+        });
+      };
     });
   }
 

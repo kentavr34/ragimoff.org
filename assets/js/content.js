@@ -26,7 +26,7 @@ export const LINKS = l => {
 export const T = {
   /* ───────────────────────────── РУССКИЙ ───────────────────────────── */
   ru: {
-    nav: { about: 'О нас', spec: 'Специалисты', books: 'Книги', edu: 'Обучение', cons: 'Консультации', corp: 'Тренинги', enl: 'Просвещение', blog: 'Блог', tr: 'Перевод', contact: 'Контакты', cta: 'Записаться', law: 'Юридические основы' },
+    nav: { about: 'О нас', spec: 'Специалисты', books: 'Книги', edu: 'Обучение', cons: 'Консультации', corp: 'Тренинги', enl: 'Просвещение', blog: 'Блог', tr: 'Перевод', contact: 'Контакты', cta: 'Записаться', law: 'Юридические основы', tests: 'Тесты', web: 'Веб-услуги', webSites: 'Сайты', webGames: 'Игры', webStyles: 'Стили и цены', webContact: 'Связаться' },
     hero: { school: 'Школа психологии', q: 'Doctor Ragimoff', scroll: 'Листайте вниз', b: ['Консультации', 'Обучение', 'Книги', 'Тренинги'] },
     belt: ['Психотерапия', 'Обучение психологов', 'Книги', 'Супервизия', 'Семейная терапия', 'Тренинги'],
     spec: { eye: '', h: 'Специалисты', sub: 'Подробнее о каждом — на личной странице.', more: 'Подробнее',
@@ -73,14 +73,14 @@ export const T = {
     a11y: { title: 'Doctor Ragimoff — Школа психологии', menu: 'Меню', theme: 'Тема', night: 'Ночь', paper: 'Бумага', sepia: 'Сепия', lang: 'Язык' },
     foot: {
       cols: [{ h: 'Терапия', l: ['Панические атаки', 'Депрессия', 'Социальная фобия', 'Ночной энурез (ночное недержание мочи)', 'Семейная терапия', 'Тревожные расстройства', 'Обсессивно-компульсивное расстройство (ОКР)'] },
-             { h: 'Образование', l: ['Долгосрочные программы', 'Краткосрочные программы', 'Юридические основы'] },
+             { h: 'Образование', l: ['Долгосрочные программы', 'Краткосрочные программы', 'Юридические основы', 'Тесты — личный кабинет'] },
              { h: 'Контакты', l: ['WhatsApp +994 70 220 03 76', 'Telegram', 'Баку, Джафар Джаббарлы 40, Caspian Business Center, 9 этаж'] }],
       copy: ['© 2026 Doctor Ragimoff.', 'Все права защищены.'] },
   },
 
   /* ───────────────────────────── AZƏRBAYCAN ───────────────────────────── */
   az: {
-    nav: { about: 'Haqqımızda', spec: 'Mütəxəssislər', books: 'Kitablar', edu: 'Təhsil', cons: 'Konsultasiyalar', corp: 'Təlimlər', enl: 'Maarifləndirmə', blog: 'Bloq', tr: 'Tərcümə', contact: 'Əlaqə', cta: 'Qəbula yazılın', law: 'Hüquqi əsaslar' },
+    nav: { about: 'Haqqımızda', spec: 'Mütəxəssislər', books: 'Kitablar', edu: 'Təhsil', cons: 'Konsultasiyalar', corp: 'Təlimlər', enl: 'Maarifləndirmə', blog: 'Bloq', tr: 'Tərcümə', contact: 'Əlaqə', cta: 'Qəbula yazılın', law: 'Hüquqi əsaslar', tests: 'Testlər', web: 'Veb xidmətlər', webSites: 'Saytlar', webGames: 'Oyunlar', webStyles: 'Üslublar və qiymətlər', webContact: 'Əlaqə' },
     hero: { school: 'Psixologiya Məktəbi', q: 'Doctor Ragimoff', scroll: 'Sürüşdürün', b: ['Konsultasiyalar', 'Təhsil', 'Kitablar', 'Təlimlər'] },
     belt: ['Psixoterapiya', 'Psixoloqların təhsili', 'Kitablar', 'Superviziya', 'Ailə terapiyası', 'Təlimlər'],
     spec: { eye: '', h: 'Mütəxəssislər', sub: 'Hər biri haqqında ətraflı — öz səhifəsində.', more: 'Ətraflı',
@@ -127,14 +127,14 @@ export const T = {
     a11y: { title: 'Doctor Ragimoff — Psixologiya Məktəbi', menu: 'Menyu', theme: 'Rəng mövzusu', night: 'Gecə', paper: 'Kağız', sepia: 'Sepiya', lang: 'Dil' },
     foot: {
       cols: [{ h: 'Terapiya', l: ['Panik tutmaları', 'Depressiya', 'Sosial fobiya', 'Gecə enurezi (gecə sidik buraxma)', 'Ailə terapiyası', 'Təşviş və qorxu ilə əlaqəli pozuntular', 'Obsessiv-kompulsiv pozuntu (OKP)'] },
-             { h: 'Təhsil', l: ['Uzunmüddətli proqramlar', 'Qısamüddətli proqramlar', 'Hüquqi əsaslar'] },
+             { h: 'Təhsil', l: ['Uzunmüddətli proqramlar', 'Qısamüddətli proqramlar', 'Hüquqi əsaslar', 'Testlər — şəxsi kabinet'] },
              { h: 'Əlaqə', l: ['WhatsApp +994 70 220 03 76', 'Telegram', 'Bakı, Cəfər Cabbarlı küçəsi 40, Caspian Business Center, 9-cu mərtəbə'] }],
       copy: ['© 2026 Doctor Ragimoff.', 'Bütün hüquqlar qorunur.'] },
   },
 
   /* ───────────────────────────── ENGLISH ───────────────────────────── */
   en: {
-    nav: { about: 'About us', spec: 'Specialists', books: 'Books', edu: 'Education', cons: 'Consultations', corp: 'Training', enl: 'Psychoeducation', blog: 'Blog', tr: 'Translation', contact: 'Contact', cta: 'Book a visit', law: 'Legal basis' },
+    nav: { about: 'About us', spec: 'Specialists', books: 'Books', edu: 'Education', cons: 'Consultations', corp: 'Training', enl: 'Psychoeducation', blog: 'Blog', tr: 'Translation', contact: 'Contact', cta: 'Book a visit', law: 'Legal basis', tests: 'Tests', web: 'Web services', webSites: 'Websites', webGames: 'Games', webStyles: 'Styles and prices', webContact: 'Contact' },
     hero: { school: 'School of Psychology', q: 'Doctor Ragimoff', scroll: 'Scroll down', b: ['Consultations', 'Education', 'Books', 'Training'] },
     belt: ['Psychotherapy', 'Training for psychologists', 'Books', 'Supervision', 'Family therapy', 'Training'],
     spec: { eye: '', h: 'Specialists', sub: 'More about each is on their own page.', more: 'Learn more',
@@ -181,7 +181,7 @@ export const T = {
     a11y: { title: 'Doctor Ragimoff — School of Psychology', menu: 'Menu', theme: 'Theme', night: 'Night', paper: 'Paper', sepia: 'Sepia', lang: 'Language' },
     foot: {
       cols: [{ h: 'Therapy', l: ['Panic attacks', 'Depression', 'Social phobia', 'Nocturnal enuresis (bedwetting)', 'Family therapy', 'Anxiety disorders', 'Obsessive-compulsive disorder (OCD)'] },
-             { h: 'Education', l: ['Long-term programmes', 'Short-term programmes', 'Legal basis'] },
+             { h: 'Education', l: ['Long-term programmes', 'Short-term programmes', 'Legal basis', 'Tests — personal account'] },
              { h: 'Contact', l: ['WhatsApp +994 70 220 03 76', 'Telegram', 'Baku, Jafar Jabbarly 40, Caspian Business Center, 9th floor'] }],
       copy: ['© 2026 Doctor Ragimoff.', 'All rights reserved.'] },
   },
@@ -357,6 +357,6 @@ export function LINKS3(l) { const L = _LINKS1(l);
   for (const k of Object.keys(L)) L[k] = toReader(L[k]);
   L.shop = 'shop.html';
   L.books = ['read.html?b=klinik-psixiatriya', 'shop.html#freud', 'read.html?b=phoenix-era', 'read.html?b=virus-viny', 'read.html?b=shizofreniya'];   /* книги открываются в единой читалке */                                             /* прототип книжного магазина в новой системе */
-  L.contact = 'contact.html'; L.law = 'program.html?p=general#law'; L.tests = 'test.html';
-  L.foot = [L.cons, ['index.html#edu', 'index.html#edu', 'program.html?p=general#law', 'test.html'], [L.wa, L.tg, 'contact.html']];
+  L.contact = 'contact.html'; L.law = 'program.html?p=general#law'; L.tests = '/kabinet/';   /* 19.12.2026: тест перенесён в личный кабинет */
+  L.foot = [L.cons, ['index.html#edu', 'index.html#edu', 'program.html?p=general#law', '/kabinet/'], [L.wa, L.tg, 'contact.html']];
   return L; }
