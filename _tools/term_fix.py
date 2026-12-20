@@ -99,7 +99,8 @@ BASE = {
         ("major depressiv pozuntu", "böyük depressiv pozuntu"),                         # ≈ medium
         ("Uzanmış kədər pozuntu", "Uzanmış yas pozuntu"),                               # ≈ medium
         ("Sosial qatılma məhdudlaşması pozuntu", "Dezinhibə olunmuş sosial qatılma pozuntu"),   # ≈ medium
-        ("Aşırı qidalanma pozuntu", "Obur yemə pozuntu"),                               # ≈ medium
+        ("Aşırı qidalanma pozuntu", "Digər yemə pozuntu"),                              # 6B82 — слово Кенана 20.12.2026: «obur» → «digər»
+        ("Obur yemə pozuntu", "Digər yemə pozuntu"), ("obur yemə pozuntu", "digər yemə pozuntu"),
         ("Voyeuristik pozuntu", "Voyerist pozuntu"),                                    # ≈ medium
         ("Epizodik eksplosiv pozuntu", "Epizodik eksploziv pozuntu"),                   # ≈ medium
         ("nevrotik anoreksiyası", "sinir anoreksiyası"), ("Nevrotik anoreksiya", "Sinir anoreksiyası"),   # ✓ high
