@@ -3,7 +3,7 @@
    Страницы, стили и сценарии: сначала сеть (всегда свежая версия), без сети — сохранённая копия. Остальные файлы (шрифты,
    картинки, главы книг, данные): сразу из памяти, в фоне обновляются. Заявки и оплата (api.ragimoff.org, POST, /payment/) — никогда.
    Копии прежнего сайта (rgm-v1…v4) при первом запуске стираются. */
-var V = 'rgm-v5';
+var V = 'rgm-v6';   /* 20.12.2026: v6 — стереть у всех старые копии глав книг (Кенан видел старый текст «Klinik Psixiatriya») */
 var PAGES = V + '-pages', FILES = V + '-files';
 var MAX_PAGES = 400, MAX_FILES = 2500;
 var OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAGIMOFF</title>' +
@@ -44,7 +44,8 @@ self.addEventListener('fetch', function (e) {
   }
   /* 23.11.2026: стили и сценарии — сначала сеть. Снимки страниц подключают site.css без номера версии,
      и «сразу из памяти» показывало исправление вёрстки только со второго открытия (оглавление читалки). */
-  if (same && /\.(css|js|mjs)$/.test(url.pathname)) {
+  /* 20.12.2026: главы книг (/books/), данные (.json) и стили/сценарии — сначала сеть: исправления книг видны сразу, без сети — копия. */
+  if (same && (/\.(css|js|mjs|json)$/.test(url.pathname) || url.pathname.indexOf('/books/') === 0 || url.pathname.indexOf('/read/') !== -1)) {
     e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {   /* перепроверка у сервера: при неизменном файле — короткий ответ 304 */
       if (res && res.ok) { var copy = res.clone(); caches.open(FILES).then(function (c) { c.put(req, copy); trim(FILES, MAX_FILES); }); }
       return res;
