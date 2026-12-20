@@ -102,6 +102,13 @@ BASE = {
         ("Aşırı qidalanma pozuntu", "Kompulsiv qidalanma pozuntu"),                     # 6B82 — слово Кенана 20.12.2026: obur — турцизм; = Kompulsiv qidalanma pozuntusu
         ("Obur yemə pozuntu", "Kompulsiv qidalanma pozuntu"), ("obur yemə pozuntu", "kompulsiv qidalanma pozuntu"),
         ("Digər yemə pozuntu", "Kompulsiv qidalanma pozuntu"), ("digər yemə pozuntu", "kompulsiv qidalanma pozuntu"),
+        # 20.12.2026 аудит терминов AZ (слово Кенана: кальки и не академические термины — убрать), AZ_v131:
+        ("Başqa yerdə təsnif edilən", "Digər rubrikalarda təsnif olunmuş"), ("başqa yerdə təsnif edilən", "digər rubrikalarda təsnif olunmuş"),   # XBT-10 AZ
+        ("Cinsi ağrı-penetrasiya pozuntu", "Penetrasiya zamanı cinsi ağrı pozuntu"), ("cinsi ağrı-penetrasiya pozuntu", "penetrasiya zamanı cinsi ağrı pozuntu"),
+        ("Dezinhibə olunmuş sosial qatılma pozuntu", "Tormozlanmamış sosial ünsiyyət pozuntu"), ("dezinhibə olunmuş sosial qatılma pozuntu", "tormozlanmamış sosial ünsiyyət pozuntu"),
+        ("Stereotipik hərəkət pozuntu", "Stereotip hərəki pozuntu"), ("stereotipik hərəkət pozuntu", "stereotip hərəki pozuntu"),   # XBT-10 AZ F98.4
+        ("İnkişaf nitq və dil pozuntu", "Nitq və dil inkişafı pozuntu"), ("İnkişaf öyrənmə pozuntu", "Öyrənmə qabiliyyətinin inkişaf pozuntu"),
+        ("İnkişaf hərəki koordinasiya pozuntu", "Hərəki koordinasiyanın inkişaf pozuntu"),
         ("Voyeuristik pozuntu", "Voyerist pozuntu"),                                    # ≈ medium
         ("Epizodik eksplosiv pozuntu", "Epizodik eksploziv pozuntu"),                   # ≈ medium
         ("nevrotik anoreksiyası", "sinir anoreksiyası"), ("Nevrotik anoreksiya", "Sinir anoreksiyası"),   # ✓ high
