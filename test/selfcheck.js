@@ -118,7 +118,7 @@
   function shareBlock(pct, R) {
     var url = ROOT + '/test/r/' + SLUG + '/' + R.code + '.html?p=' + pct.join('.') + '&s=share';
     var txt = fill(D.share.text_template, R), e = encodeURIComponent;
-    var h = '<div class="sc-panel"><p class="sc-ph">Share your type: friends will see it and can take the test to compare</p><div class="sc-share">' +
+    var h = '<div class="sc-panel"><p class="sc-ph">Share your result and recommendations so your friends can discover theirs and compare</p><div class="sc-share">' +
       '<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a>' +
       '<button type="button" class="ig">Instagram Stories</button>' +
       '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + e(txt + ' ' + url) + '">WhatsApp</a>' +
