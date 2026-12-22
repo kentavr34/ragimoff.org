@@ -1,14 +1,14 @@
 /* test/11 — прототип книжного магазина (shop.html) и страницы книги (book.html?b=<id>).
    Каталог — data/shop/index.<lang>.json (собирает _tools/build_shop.py из действующего магазина /books/, который не меняется).
    Чтение и заказ ведут в действующий магазин: корзина и оплата остаются там. Рама — chrome.js, стили — site.css (раздел SHP). */
-import { initChrome, esc, ARR } from './chrome.js?v=12190918';
+import { initChrome, esc, ARR } from './chrome.js?v=12221614';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11131215', kind = document.body.dataset.kind, cache = {};
 const bid = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('b') || '';
-import { ORD } from './shop-order.js?v=12190918';
-import { fixImg } from './blocks.js?v=12190918';
-import { cartRead, cartAdd } from './cart.js?v=12190918';
+import { ORD } from './shop-order.js?v=12221614';
+import { fixImg } from './blocks.js?v=12221614';
+import { cartRead, cartAdd } from './cart.js?v=12221614';
 let turn = 0, filter = (location.hash || '').replace('#', '') || 'all';          /* shop.html#freud — каталог сразу на нужном авторе */
 
 async function load(lang) {
@@ -61,8 +61,10 @@ const amzEn = (it, lang) => lang === 'en' && AMZ_GO[it.id];
 const amzBox = it => `<div class="shp__amzbox"><p class="shp__amzlead">The English edition is available on Amazon: Kindle and print.</p>${(it.f || []).length ? `<ul class="shp__feat">${it.f.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="shp__amzgo"><a class="btn btn--sm" href="${AMZ_GO[it.id]}" target="_blank" rel="noopener">Open on Amazon ↗</a><a class="btn btn--line btn--sm" href="${AMZ_AUTHOR}" target="_blank" rel="noopener">Kenan Ragimoff on Amazon ↗</a></p></div>`;
 const amzSample = (it, lang) => AMZ[it.id] ? `<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>${amzDsm(it, lang)}` : '';
 const actsEn = (it, lang) => acts(Object.assign({}, it, { read: false, closed: false }), lang);
+/* 22.12.2026 (pr №2285): двухтомники учебника (ICD-11 и DSM-5-TR, т. I и т. II) — после основного блока; однотомник первым. */
+const VOLS_CP = `<div class="shp__amzbox shp__vols"><p class="shp__amzlead">Also available as a two-volume edition (Kindle $24.99 · hardcover $49.99 per volume):</p><ul class="shp__feat"><li>ICD-11 edition — Volume I: <a href="/go/cp-icd-v1?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-icd-v1?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>ICD-11 edition — Volume II: <a href="/go/cp-icd-v2?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-icd-v2?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>DSM-5-TR edition — Volume I: <a href="/go/cp-dsm-v1?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-dsm-v1?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>DSM-5-TR edition — Volume II: <a href="/go/cp-dsm-v2?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-dsm-v2?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li></ul></div>`;
 const btns = (it, d, lang) => amzEn(it, lang)
-  ? `<div class="shp__btns">${amzBox(it)}${actsEn(it, lang)}${it.id === 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="/cp/read/">${esc(CPX.en[0])} →</a></p>` : ''}${amzSample(it, lang)}<p class="shp__cart"></p></div>`
+  ? `<div class="shp__btns">${amzBox(it)}${it.id === 'klinik-psixiatriya' ? VOLS_CP : ''}${actsEn(it, lang)}${it.id === 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="/cp/read/">${esc(CPX.en[0])} →</a></p>` : ''}${amzSample(it, lang)}<p class="shp__cart"></p></div>`
   : `<div class="shp__btns">${it.read || it.closed ? '' : `<span class="shp__soon">${esc(d.u.soon)}</span>`}${acts(it, lang)}${cpx(it, lang)}${amz(it, lang)}<p class="shp__cart"></p></div>`;
 
 /* ЕДИНАЯ КАРТОЧКА КНИГИ: обложка, название, сведения, цена, две кнопки. Одна на все книги каталога и на блок «Другие книги» —

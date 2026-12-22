@@ -21,6 +21,11 @@ BOOKS = {
     "phoenix": ("The Phoenix Era", "B0HCCRYQQ6", None),
     "cp-dsm": ("Clinical Psychiatry (DSM-5-TR)", "B0HV24H5YC", "B0H4DVYLDZ"),
     "cp-icd": ("Clinical Psychiatry (ICD-11)", "B0HSQ2719Y", "B0HSQ4FZ9Y"),
+    # 22.12.2026 (pr №2285): двухтомники — твёрдая обложка основная, Kindle через f=kindle
+    "cp-icd-v1": ("Clinical Psychiatry (ICD-11), Volume I", "B0HSQD6DW3", "B0HTMGFVMY"),
+    "cp-icd-v2": ("Clinical Psychiatry (ICD-11), Volume II", "B0HV5SWWWQ", "B0HV5K63P9"),
+    "cp-dsm-v1": ("Clinical Psychiatry (DSM-5-TR), Volume I", "B0HW9S798S", "B0HTKMY9J9"),
+    "cp-dsm-v2": ("Clinical Psychiatry (DSM-5-TR), Volume II", "B0HX43GNF6", "B0HX3Q3K8D"),
 }
 
 TPL = """<!doctype html>
