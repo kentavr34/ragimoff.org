@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Infected Are You? Free Self-Discovery Tests by Kenan Ragimoff, MD</title>
+<meta name="description" content="Three free tests, no sign-up: The Guilt Virus, The Phoenix Era and A Pandemic of Madness. Based on the books of psychiatrist Kenan Ragimoff, MD">
+<link rel="canonical" href="https://ragimoff.org/test/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Infected Are You? Take the free Guilt Virus test">
+<meta property="og:description" content="48 quick statements reveal which of 12 guilt-virus types is running your inner life. Free, no sign-up">
+<meta property="og:image" content="https://ragimoff.org/test/r/guilt-virus/_test.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ragimoff.org/test/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/test/favicon.ico">
+<link rel="stylesheet" href="/test/selfcheck.css">
+<style>
+.hb-t{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hb-t:hover,.hb-t:focus-visible{border-color:var(--acc)}
+.hb-t img{display:block;width:100%;height:auto}
+.hb-b{padding:16px 18px 20px}
+.hb-b h2{font-size:22px;line-height:1.25;font-weight:normal;margin:0 0 6px}
+.hb-b p{font:15px/1.5 system-ui,sans-serif;color:var(--mute);margin:0 0 14px}
+.hb-main{border-color:var(--acc);margin:0 0 26px}
+.hb-main h2{font-size:27px}
+.hb-main .sc-btn{display:block;text-align:center;padding:15px 24px;font-size:18px}
+.hb-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hb-two .sc-btn{padding:9px 18px;font-size:15px}
+.hb-more{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;font:15px/1.6 system-ui,sans-serif;color:var(--mute)}
+.hb-more p{margin:0 0 8px}.hb-more a{color:var(--acc)}
+@media(max-width:520px){.hb-two{grid-template-columns:1fr}.hb-main h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="sc-wrap">
+<div class="sc-topbar"><a href="/">ragimoff.org</a><span>Kenan Ragimoff, MD</span></div>
+<h1 class="sc-title">How infected are you?</h1>
+<p class="sc-sub">Free tests, no sign-up. Your result appears right after the last question.</p>
+
+<a class="hb-t hb-main" data-t="guilt-virus" href="/test/guilt-virus.html">
+<img src="/test/r/guilt-virus/_test.png" alt="" width="1200" height="630">
+<div class="hb-b"><h2>The Guilt Virus</h2><p>48 quick statements reveal which of 12 types of guilt is running your inner life.</p><span class="sc-btn">Take the test</span></div></a>
+
+<div class="hb-two">
+<a class="hb-t" data-t="phoenix-era" href="/test/phoenix-era.html">
+<img src="/test/r/phoenix-era/_test.png" alt="" width="1200" height="630" loading="lazy">
+<div class="hb-b"><h2>The Phoenix Era</h2><p>Lilith, Cinderella or Phoenix? Discover your relationship model.</p><span class="sc-btn">Take the test</span></div></a>
+<a class="hb-t" data-t="pandemic" href="/test/pandemic.html">
+<img src="/test/r/pandemic/_test.png" alt="" width="1200" height="630" loading="lazy">
+<div class="hb-b"><h2>A Pandemic of Madness</h2><p>Which unfounded convictions quietly steer your choices?</p><span class="sc-btn">Take the test</span></div></a>
+</div>
+
+<div class="hb-more">
+<p>The tests are based on the books. <a href="/en/books.html">See the books</a></p>
+<p>Students and trainees: <a href="/kabinet/">personal account</a> (Azerbaijani, Russian)</p>
+</div>
+<p class="sc-note">The tests are for self-reflection. They are not a diagnosis and do not replace a consultation.</p>
+</div>
+<script>
+/* Метка источника (?s=…, utm_…) переходит в тест; без метки ставится s=test-page.
+   Счётчик — тот же /api/s, что у selfcheck.js: hub:open и hub:<тест>. */
+(function () {
+  var q = new URLSearchParams(location.search), API = 'https://api.ragimoff.org/api/s';
+  if (!q.get('s') && !q.get('utm_source')) q.set('s', 'test-page');
+  function id(st, k) { try { var v = st.getItem(k); if (!v) { v = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); st.setItem(k, v); } return v; } catch (e) { return ''; } }
+  function ping(ev) {
+    if (!/(^|\.)ragimoff\.org$/.test(location.hostname) || navigator.webdriver) return;
+    var b = JSON.stringify([{ t: ev === 'open' ? 'pv' : 'click', v: id(localStorage, 'rgm_vid'), s: id(sessionStorage, 'rgm_sid'), p: location.pathname + location.search,
+      l: 'en', r: document.referrer, us: q.get('utm_source') || q.get('s') || '', um: q.get('utm_medium') || '', uc: q.get('utm_campaign') || '',
+      d: innerWidth < 700 ? 'mob' : innerWidth < 1100 ? 'tab' : 'desk', x: 'hub:' + ev }]);
+    try { navigator.sendBeacon(API, new Blob([b], { type: 'text/plain' })); } catch (e) {}
+  }
+  document.querySelectorAll('a[data-t]').forEach(function (a) {
+    a.href = a.getAttribute('href') + '?' + q.toString();
+    a.addEventListener('click', function () { ping(a.getAttribute('data-t')); });
+  });
+  ping('open');
+})();
+</script>
+</body>
+</html>
