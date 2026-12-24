@@ -349,8 +349,8 @@ export const PROGRAMS = {
           d: 'Сертификат International Psychotherapy Association (IPAS) и BPA выдаётся успешно прошедшим итоговую аттестацию. Подлинность проверяется по QR-коду на сертификате или на сайте ассоциации (intpas.com).'
         },
         price: {
-          rows: [['Полная стоимость', '3 600 AZN'], ['При полной оплате (−600 AZN)', '3 000 AZN'], ['Рассрочка 12 мес.', '300 AZN/мес.']],
-          note: 'Рассрочка на 12 месяцев — 300 AZN в месяц.'
+          rows: [['Полная стоимость', '3 600 AZN'], ['При полной оплате (−600 AZN)', '3 000 AZN'], ['Рассрочка 12 мес.', '300 AZN/мес.'], ['Рассрочка 24 мес. (3 900 AZN)', '162 AZN/мес.']],
+          note: 'Рассрочка до 24 месяцев — от 162 AZN в месяц.'
         },
         faq: []
       },
@@ -391,8 +391,8 @@ export const PROGRAMS = {
           d: 'International Psychotherapy Association (IPAS) və BPA sertifikatı yekun attestasiyadan uğurla keçənlərə verilir. Sertifikatın həqiqiliyini üzərindəki QR-kodla və ya assosiasiyanın saytında (intpas.com) yoxlamaq olar.'
         },
         price: {
-          rows: [['Tam qiymət', '3 600 AZN'], ['Öncədən ödənişdə (−600 AZN)', '3 000 AZN'], ['Taksit 12 ay', '300 AZN/ay']],
-          note: '12 ay hissə-hissə ödəniş — ayda 300 AZN.'
+          rows: [['Tam qiymət', '3 600 AZN'], ['Öncədən ödənişdə (−600 AZN)', '3 000 AZN'], ['Taksit 12 ay', '300 AZN/ay'], ['Taksit 24 ay (3 900 AZN)', '162 AZN/ay']],
+          note: '24 aya qədər taksit imkanı — aylıq minimum 162 AZN.'
         },
         faq: []
       },
@@ -433,8 +433,8 @@ export const PROGRAMS = {
           d: 'The IPAS (International Psychotherapy Accreditation Society) and BPA certificate is issued to those who pass the final assessment. Its authenticity can be verified online via the QR code on it or on the association’s website (intpas.com).'
         },
         price: {
-          rows: [['Full price', '3,600 AZN'], ['Full payment (−600 AZN)', '3,000 AZN'], ['12-month instalment', '300 AZN/mo.']],
-          note: 'Instalment plan for 12 months — 300 AZN a month.'
+          rows: [['Full price', '3,600 AZN'], ['Full payment (−600 AZN)', '3,000 AZN'], ['12-month instalment', '300 AZN/mo.'], ['24-month instalment (3,900 AZN)', '162 AZN/mo.']],
+          note: 'Instalment plan up to 24 months — from 162 AZN a month.'
         },
         faq: []
       }
