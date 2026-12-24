@@ -16,8 +16,8 @@ const PRICE_P = [[3800, 4200], [6000, 6600], [3000, 3600], [800, 900], [800, 900
 const CORP_RATE = { online: 100, offline: 150 }, CORP_MIN = 6, CORP_H = [6, 12, 18, 24, 30];       /* корпоративный тренинг: за час, не за человека */
 /* СВОЯ РАССРОЧКА (слово Кенана 23–24.12.2026): клиент сам выбирает срок, первый взнос платит сразу через ePoint любой картой, дальше раз в месяц
    по личной ссылке; напоминает сервер (/opt/ragimoff-api, taksit_core.py). Цена: предоплата +10 % за каждый год срока, вверх до сотни.
-   Решает сервер (/api/taksit/options): закрыта или программы в ответе нет — остаётся прежняя рассрочка банка. «Практикум»: год — 3600 (слово Кенана 24.12.2026), другие сроки ждут его цены. */
-const TK_BASE = { 0: 3800, 1: 6000 }, TK_TERMS = [6, 12, 18, 24], TK_SHORT = { months: 3, total: 900, first: 300, monthly: 300 }, TK_PRAK = { months: 12, total: 3600, first: 300, monthly: 300 };
+   Решает сервер (/api/taksit/options): закрыта или программы в ответе нет — остаётся прежняя рассрочка банка. «Практикум» — цены Кенана 24.12.2026: 3300 / 3600 / 3800 / 3900. */
+const TK_BASE = { 0: 3800, 1: 6000 }, TK_TERMS = [6, 12, 18, 24], TK_SHORT = { months: 3, total: 900, first: 300, monthly: 300 }, TK_PRAK = [[6, 3300], [12, 3600], [18, 3800], [24, 3900]].map(([m, t]) => { const x = Math.floor(t / m); return { months: m, total: t, first: x + t - x * m, monthly: x }; });
 const tkOpt = (b, m) => { const t = Math.ceil(b * (120 + m) / 12000) * 100, x = Math.floor(t / m); return { months: m, total: t, first: x + t - x * m, monthly: x }; };
 const tkSrv = {};                                                                                     /* ответ сервера по коду программы: список сроков или null */
 const L3 = {
@@ -72,7 +72,7 @@ const corpPlace = () => st.place === 1 ? 'online' : 'offline';     /* «Где»
 const corpTopics = () => T.corp.t.concat([T.reg.b2b.other]);
 
 /* сроки своей рассрочки для выбранной программы; null — её нет, работает рассрочка банка */
-function tk() { const c = progCode(); if (c in tkSrv) return tkSrv[c]; if (st.prog === 2) return [TK_PRAK]; return TK_BASE[st.prog] ? TK_TERMS.map(m => tkOpt(TK_BASE[st.prog], m)) : [TK_SHORT]; }
+function tk() { const c = progCode(); if (c in tkSrv) return tkSrv[c]; if (st.prog === 2) return TK_PRAK; return TK_BASE[st.prog] ? TK_TERMS.map(m => tkOpt(TK_BASE[st.prog], m)) : [TK_SHORT]; }
 const tkCur = o => o.find(x => x.months === st.months) || o[0];
 function tkAsk() { const c = progCode(); return c in tkSrv ? Promise.resolve() : fetch(API + '/api/taksit/options?program=' + encodeURIComponent(c)).then(x => x.json()).then(d => { tkSrv[c] = d && d.ok && d.open && (d.options || []).length ? d.options : null; }, () => { tkSrv[c] = null; }); }
 function tkLoad() { if (st.kind !== 'edu' || progCode() in tkSrv) return; const c = progCode(), was = JSON.stringify(tk()); tkAsk().then(() => { if (box && st.kind === 'edu' && progCode() === c && JSON.stringify(tk()) !== was) draw(keep()); }); }
