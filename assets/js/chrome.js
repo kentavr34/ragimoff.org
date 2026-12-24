@@ -1,12 +1,12 @@
 /* test/11 — общая «рама» внутренних страниц: шапка, меню, тема, язык, соцсети, подвал. Тексты — из content.js, стили — из site.css.
    Страница передаёт onRender(t, L, lang): он вызывается при загрузке и при каждой смене языка. */
-import { initTop } from './totop.js?v=12241202';
-import { T, LINKS3 as LINKS } from './content.js?v=12241202';
-import { PROGRAMS } from './programs.js?v=12241202';
-import { initStats } from './stats.js?v=12241202';
-import { initApp } from './app.js?v=12241202';
-import { initSeo, switchLang } from './seo.js?v=12241202';
-import { initCartIcon } from './cart.js?v=12241202';
+import { initTop } from './totop.js?v=12241308';
+import { T, LINKS3 as LINKS } from './content.js?v=12241308';
+import { PROGRAMS } from './programs.js?v=12241308';
+import { initStats } from './stats.js?v=12241308';
+import { initApp } from './app.js?v=12241308';
+import { initSeo, switchLang } from './seo.js?v=12241308';
+import { initCartIcon } from './cart.js?v=12241308';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
