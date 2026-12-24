@@ -71,6 +71,11 @@
     training: { az: 'Ödəniş qəbul edildi. Ödəniş qəbzini ' + PHONE + ' nömrəsinə göndərin — sizi təlim qrupuna qoşacağıq.',
                 ru: 'Оплата принята. Отправьте чек об оплате на номер ' + PHONE + ' — вас подключат к группе обучения.',
                 en: 'Payment received. Send the receipt to ' + PHONE + ' and we will add you to the training group.' },
+    /* Кенан 24.12.2026: оплатил обучение — личный вход в Telegram-группу через бот, чек отправлять не нужно */
+    group: { az: 'Ödəniş qəbul edildi. Təlim qrupuna daxil olmaq üçün düyməni basın: Telegram açılacaq, «Start» basın, bot sizə qrupa şəxsi giriş göndərəcək.',
+             ru: 'Оплата принята. Чтобы войти в группу обучения, нажмите кнопку: откроется Telegram, нажмите «Старт», и бот пришлёт ваш личный вход в группу.',
+             en: 'Payment received. To join the training group, press the button: Telegram will open, press “Start” and the bot will send you your personal link to the group.' },
+    join: { az: 'Qrupa qoşul', ru: 'Войти в группу', en: 'Join the group' },
     wa: { az: 'WhatsApp-a yaz', ru: 'Написать в WhatsApp', en: 'Write on WhatsApp' }
   };
   function nextText(kind) { return (NEXT[kind][lang] || NEXT[kind].az); }
@@ -86,6 +91,18 @@
     var note = document.querySelector('.pay__note'); if (note) note.style.display = 'none';
   }
   if (box) box.textContent = 'Ödəniş yoxlanılır…';
+  function groupAccess() {
+    fetch('https://api.ragimoff.org/api/taksit/access?order_id=' + encodeURIComponent(oid))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.url || d.url.indexOf('https://t.me/') !== 0) return;   /* группы ещё нет — остаётся прежний текст про чек */
+        var b = document.querySelectorAll('.pay__b');
+        if (b[1]) { b[1].href = WA; b[1].target = '_blank'; b[1].rel = 'noopener'; b[1].textContent = NEXT.wa[lang] || NEXT.wa.az; }
+        if (b[0]) { b[0].href = d.url; b[0].textContent = NEXT.join[lang] || NEXT.join.az; }
+        if (box) box.textContent = nextText('group');
+      })
+      .catch(function () {});
+  }
   var tries = 0;
   function ask() {
     fetch('https://api.ragimoff.org/api/billing/epoint/next?order_id=' + encodeURIComponent(oid))
@@ -103,6 +120,7 @@
           if (box) box.textContent = consult ? nextText('consult') : training
             ? (multi && lang === 'az' ? 'Bütün hissələr ödənildi. ' : '') + nextText('training')
             : (multi ? 'Bütün hissələr ödənildi. Təşəkkür edirik!' : 'Ödəniş uğurlu oldu. Sifarişiniz qeydə alındı.');
+          if (training) groupAccess();
         } else if (box && (training || consult)) {
           box.textContent = nextText(consult ? 'consult' : 'training');
         }
