@@ -1,14 +1,14 @@
 /* test/11 — главная: отрисовка из content.js, герой на кадрах, лента программ, книги в объёме, мифы, меню. */
-import { initTop } from './totop.js?v=12241929';
-import { T, LINKS3 as LINKS } from './content.js?v=12241929';
-import { regRender, regOpen } from './reg.js?v=12241929';
-import { initLight } from './light.js?v=12241929';
-import { initStats } from './stats.js?v=12241929';
-import { initApp } from './app.js?v=12241929';
-import { initAlign } from './align.js?v=12241929';
-import { initSeo, switchLang } from './seo.js?v=12241929';
-import { initCartIcon } from './cart.js?v=12241929';
-import { EDU } from './cal.js?v=12241929';
+import { initTop } from './totop.js?v=12241934';
+import { T, LINKS3 as LINKS } from './content.js?v=12241934';
+import { regRender, regOpen } from './reg.js?v=12241934';
+import { initLight } from './light.js?v=12241934';
+import { initStats } from './stats.js?v=12241934';
+import { initApp } from './app.js?v=12241934';
+import { initAlign } from './align.js?v=12241934';
+import { initSeo, switchLang } from './seo.js?v=12241934';
+import { initCartIcon } from './cart.js?v=12241934';
+import { EDU } from './cal.js?v=12241934';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
