@@ -470,7 +470,8 @@ def build_maps(pages, chapters):
     for u in STANDALONE:                         # отдельные английские страницы вне системы языков (30.11.2026, мост №64/№65)
         x.append("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, day))
     x.append("</urlset>\n")
-    write("sitemap.xml", "\n".join(x))
+    if allu:   # 24.12.2026: предварительный вызов и режим chapters не должны затирать карту пустым списком
+        write("sitemap.xml", "\n".join(x))
     robots = ("# robots.txt — ragimoff.org (13.11.2026): сайт открыт для поисковиков и ИИ-моделей\n"
               "User-agent: *\nAllow: /\nDisallow: /_tools/\nDisallow: /_agent/\nDisallow: /sketch/\nDisallow: /payment/\n\n"
               + "".join("User-agent: %s\nAllow: /\n\n" % b for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot",
