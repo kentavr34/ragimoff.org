@@ -16,8 +16,8 @@ const PRICE_P = [[3800, 4200], [6000, 6600], [3000, 3600], [800, 900], [800, 900
 const CORP_RATE = { online: 100, offline: 150 }, CORP_MIN = 6, CORP_H = [6, 12, 18, 24, 30];       /* корпоративный тренинг: за час, не за человека */
 /* СВОЯ РАССРОЧКА (слово Кенана 23–24.12.2026): клиент сам выбирает срок, первый взнос платит сразу через ePoint любой картой, дальше раз в месяц
    по личной ссылке; напоминает сервер (/opt/ragimoff-api, taksit_core.py). Цена: предоплата +10 % за каждый год срока, вверх до сотни.
-   Решает сервер (/api/taksit/options): закрыта или программы в ответе нет — остаётся прежняя рассрочка банка. «Практикум» ждёт цены. */
-const TK_BASE = { 0: 3800, 1: 6000 }, TK_TERMS = [6, 12, 18, 24], TK_SHORT = { months: 3, total: 900, first: 300, monthly: 300 };
+   Решает сервер (/api/taksit/options): закрыта или программы в ответе нет — остаётся прежняя рассрочка банка. «Практикум»: год — 3600 (слово Кенана 24.12.2026), другие сроки ждут его цены. */
+const TK_BASE = { 0: 3800, 1: 6000 }, TK_TERMS = [6, 12, 18, 24], TK_SHORT = { months: 3, total: 900, first: 300, monthly: 300 }, TK_PRAK = { months: 12, total: 3600, first: 300, monthly: 300 };
 const tkOpt = (b, m) => { const t = Math.ceil(b * (120 + m) / 12000) * 100, x = Math.floor(t / m); return { months: m, total: t, first: x + t - x * m, monthly: x }; };
 const tkSrv = {};                                                                                     /* ответ сервера по коду программы: список сроков или null */
 const L3 = {
@@ -27,7 +27,7 @@ const L3 = {
     pk: { l: 'Что оплачиваете', o: [[0, 'Одна встреча, 1 час'], [1, 'Пакет на месяц: 4 сессии + поддержка в WhatsApp']] }, pkSub: '4 сессии + поддержка в WhatsApp (до 100 минут)',
     mods: ['Семейная терапия · Модуль 1 · Терапия пары', 'Семейная терапия · Модуль 2 · Ребёнок и родители'],
     b: { rowL: 'Тренинг {n}', prog: 'Программа', hours: 'Часов', own: 'своё', add: '+ Добавить ещё тренинг', del: 'Убрать', rate: '{r} AZN за час (за час, а не за человека), минимум {m} часов', otherF: 'Ваша тема', sum: 'Ориентировочная стоимость', hint: 'Одна программа — одна строка: для каждой своё число часов.' },
-    tk: { inst: 'В рассрочку', from: 'от {x} AZN в месяц', fix: '{x} AZN × {m} месяца', term: 'Срок', opt: '{m} мес. — {t} AZN', same: 'Платежей: {m}, по {x} AZN. Первый — сегодня.', diff: 'Первый платёж сегодня — {f} AZN, затем {n} по {x} AZN.',
+    tk: { inst: 'В рассрочку', from: 'от {x} AZN в месяц', fix: '{x} AZN × {m} мес.', term: 'Срок', opt: '{m} мес. — {t} AZN', same: 'Платежей: {m}, по {x} AZN. Первый — сегодня.', diff: 'Первый платёж сегодня — {f} AZN, затем {n} по {x} AZN.',
       now: 'После регистрации откроется страница оплаты ePoint на выбранную сумму.', note: 'Одобрение банка не нужно, подойдёт любая карта. После регистрации откроется страница ePoint для первого платежа, дальше платите раз в месяц по личной ссылке. За 2 дня до даты напомним.',
       ok: 'Согласен получать напоминания о датах оплаты в WhatsApp и Telegram.', need: 'Чтобы оформить рассрочку, отметьте согласие на напоминания.' } },
   az: { payL: 'Ödəniş üsulu', now: 'Birdəfəlik', inst: 'Bank vasitəsilə hissə-hissə', nowSub: 'birdəfəlik ödəniş, endirim {d} AZN', instLong: '{m} ayadək hissə-hissə — ayda {x} AZN-dən', instShort: 'bank vasitəsilə hissə-hissə — məsələn, {x} AZN × 3 ay',
@@ -72,7 +72,7 @@ const corpPlace = () => st.place === 1 ? 'online' : 'offline';     /* «Где»
 const corpTopics = () => T.corp.t.concat([T.reg.b2b.other]);
 
 /* сроки своей рассрочки для выбранной программы; null — её нет, работает рассрочка банка */
-function tk() { const c = progCode(); if (c in tkSrv) return tkSrv[c]; if (st.prog === 2) return null; return TK_BASE[st.prog] ? TK_TERMS.map(m => tkOpt(TK_BASE[st.prog], m)) : [TK_SHORT]; }
+function tk() { const c = progCode(); if (c in tkSrv) return tkSrv[c]; if (st.prog === 2) return [TK_PRAK]; return TK_BASE[st.prog] ? TK_TERMS.map(m => tkOpt(TK_BASE[st.prog], m)) : [TK_SHORT]; }
 const tkCur = o => o.find(x => x.months === st.months) || o[0];
 function tkAsk() { const c = progCode(); return c in tkSrv ? Promise.resolve() : fetch(API + '/api/taksit/options?program=' + encodeURIComponent(c)).then(x => x.json()).then(d => { tkSrv[c] = d && d.ok && d.open && (d.options || []).length ? d.options : null; }, () => { tkSrv[c] = null; }); }
 function tkLoad() { if (st.kind !== 'edu' || progCode() in tkSrv) return; const c = progCode(), was = JSON.stringify(tk()); tkAsk().then(() => { if (box && st.kind === 'edu' && progCode() === c && JSON.stringify(tk()) !== was) draw(keep()); }); }
