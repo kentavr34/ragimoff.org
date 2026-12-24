@@ -53,6 +53,9 @@ h = re.sub(r"<main.*?</main>", lambda m: TEST_MAIN, src, flags=re.S)
 h = h.replace('<body class="inner">', '<body class="inner" data-kind="test" data-test="sistemli-aile-terapiyasi">').replace("assets/js/page-program.js", "assets/js/page-test.js")
 h = h.replace("</body>", '<script src="/test/quiz.js"></script>' + chr(10) + "</body>")
 assert "page-test.js" in h and "/test/quiz.js" in h and 'data-test="sistemli-aile-terapiyasi"' in h
+# переход с /test на английские тесты для иностранцев (слово Кенана 23.12.2026, доска №171); не убирать
+TEST_EN = """<script>/* 23.12.2026: адрес /test из роликов — иностранцу английские тесты; Азербайджан и Россия остаются здесь. Источник — _tools/make_shells.py */(function(){var G=window.R11GEO;if(!G||window.__LANG||!G.direct())return;G.resolve(function(l){if(l==='en')location.replace('/test/'+location.search+location.hash);});})();</script>"""
+h = h.replace("</head>", TEST_EN + chr(10) + "</head>", 1)
 io.open(os.path.join(D, "test.html"), "w", encoding="utf-8", newline=chr(10)).write(h)
 print("оболочка: test.html")
 
