@@ -1,11 +1,11 @@
 /* test/11 — внутренняя страница из блоков: один сценарий на специалистов, консультации, контакты, тренинги, право, блог и статью.
    Вид страницы — <body data-kind="spec|cons|page|blog|post" data-slug="…">; данные — data/<папка>/<slug>.<lang>.json; рама — chrome.js; форма — reg.js. */
-import { initChrome, esc } from './chrome.js?v=12241738';
-import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12241738';
-import { regRender, regOpen } from './reg.js?v=12241738';
-import { CONS, CONS_TOPIC } from './content.js?v=12241738';
+import { initChrome, esc } from './chrome.js?v=12241811';
+import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12241811';
+import { regRender, regOpen } from './reg.js?v=12241811';
+import { CONS, CONS_TOPIC } from './content.js?v=12241811';
 
-const V = '12241738';
+const V = '12241811';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const kind = document.body.dataset.kind || 'page';
 const q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1)));
