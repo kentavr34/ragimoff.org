@@ -4,9 +4,10 @@
    → оплата на странице ePoint: сразу картой или в рассрочку (оформляет банк, 04.11.2026).
    Сервер оплаты не менялся: тот же запрос /api/billing/epoint/create, что у прежней корзины; сумму считает сервер.
    Книги Фрейда продаются только на азербайджанском; книги Кенана и Самиры — на AZ, RU, EN (08.11.2026). */
-import { initChrome, esc, ARR } from './chrome.js?v=12251449';
-import { ORD } from './shop-order.js?v=12251449';
-import { cartRead, cartWrite } from './cart.js?v=12251449';
+import { initChrome, esc, ARR } from './chrome.js?v=12251557';
+import { ORD } from './shop-order.js?v=12251557';
+import { cartRead, cartWrite } from './cart.js?v=12251557';
+import { phoneFull, PHONE_HINT } from './phone.js?v=12251557';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PAY_API = 'https://api.ragimoff.org/api/billing/epoint/create';
@@ -140,6 +141,9 @@ function form(lang) {
   const o = { name: v('cName'), phone: v('cPhone'), address: v('cAddr') };
   $$('#crtForm .inp').forEach(i => i.classList.toggle('is-bad', !i.value.trim()));
   if (!o.name || !o.phone || !o.address) { msg(T.fill, true); return null; }
+  const ph = phoneFull(o.phone); $('#cPhone').classList.toggle('is-bad', !ph);   /* неполный номер не принимаем (слово Кенана 25.12.2026) */
+  if (!ph) { msg(PHONE_HINT[lang] || PHONE_HINT.az, true); return null; }
+  o.phone = ph;
   profileSave(o); return o;
 }
 function msg(t, err) { const m = $('#crtMsg'); if (m) { m.textContent = t; m.classList.toggle('is-err', !!err); } }

@@ -42,9 +42,11 @@ JS = r"""
   const go = async () => { form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); await new Promise(r => setTimeout(r, 500)); };
   await go(); out.emptySent = out.sent.length;                       /* пустая форма уходить не должна */
   const set = (n, v) => { const e = document.querySelector('#regBox [name="' + n + '"]'); if (e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } return !!e; };
-  set('fname', 'Проверка'); set('lname', 'Формы'); set('phone', '+994 50 000 00 00'); set('company', 'Проверка');
+  set('fname', 'Проверка'); set('lname', 'Формы'); set('company', 'Проверка');
   const idf = document.querySelector('#regBox [name="idcard"]'); out.needsDoc = !!idf;
-  if (idf) { await go(); out.noDocSent = out.sent.length; const dt = new DataTransfer(); dt.items.add(new File(['x'], 'id.jpg', { type: 'image/jpeg' })); idf.files = dt.files; }
+  if (idf) { set('phone', '+994 50 000 00 00'); await go(); out.noDocSent = out.sent.length; const dt = new DataTransfer(); dt.items.add(new File(['x'], 'id.jpg', { type: 'image/jpeg' })); idf.files = dt.files; }
+  set('phone', '+994 50 123 45'); await go(); out.shortSent = out.sent.length; out.shortMsg = (document.querySelector('#regBox .reg__msg') || {}).textContent || '';   /* неполный номер уходить не должен (слово Кенана 25.12.2026) */
+  set('phone', '+994 50 000 00 00');
   await go();
   out.msg = (document.querySelector('#regBox .reg__msg') || {}).textContent || '';
   return out;
@@ -99,6 +101,7 @@ async def main():
                 else:
                     if o.get("emptySent"): v.append("пустая форма отправилась")
                     if o.get("needsDoc") and o.get("noDocSent"): v.append("программа обучения ушла без документа")
+                    if o.get("shortSent") or "+994 50 123 45 67" not in o.get("shortMsg", ""): v.append("неполный номер принят или нет подсказки")
                     reqs = [s for s in o["sent"] if "/api/training-reg" in s["url"]]
                     if len(reqs) != 1:
                         v.append("заявок %d вместо одной (%s)" % (len(reqs), o.get("msg", "")[:60]))

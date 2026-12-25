@@ -2,6 +2,7 @@
    Отправка: заявка на api.ragimoff.org/api/training-reg, затем оплата ePoint на ту сумму и тем способом, что выбраны в форме.
    Слово Кенана 10.12.2026: опция, которая сформирована на форме, она же и уходит на оплату; цифры сайта и ePoint совпадают;
    два модуля семейной терапии — отдельные программы; корпоративный тренинг — у каждой программы свои часы (минимум 6), цена видна. */
+import { phoneFull, PHONE_HINT } from './phone.js?v=12251557';
 const API = 'https://api.ragimoff.org';
 const WA = 'https://wa.me/994702200376';
 const RATE = { one: { online: 100, offline: 150 }, both: { online: 150, offline: 200 } };          /* AZN за час, слово владельца 08.11 */
@@ -144,10 +145,11 @@ async function submit(form) {
   const need = ['fname', 'lname', 'phone'].concat(k === 'b2b' ? ['company'] : []).concat(k === 'consult' && st.topic === T.cons.t.length ? ['other'] : [])
     .concat(k === 'b2b' ? st.rows.map((x, i) => x.t === all.length - 1 ? 'bother' + i : null).filter(Boolean) : []);
   let ok = true;
-  need.forEach(n => { const el = form.querySelector(`[name="${n}"]`); const bad = !el || el.value.replace(/[+\s\d]/g, n === 'phone' ? '' : '$&').trim().length < (n === 'phone' ? 0 : 2) || (n === 'phone' && el.value.replace(/\D/g, '').length < 9); if (el) el.classList.toggle('is-bad', bad); if (bad) ok = false; });
+  need.forEach(n => { const el = form.querySelector(`[name="${n}"]`); const bad = !el || (n === 'phone' ? !phoneFull(el.value) : el.value.trim().length < 2); if (el) el.classList.toggle('is-bad', bad); if (bad) ok = false; });
   const idf = form.querySelector('[name="idcard"]'); if (idf && !idf.files[0]) { idf.classList.add('is-bad'); ok = false; } else if (idf) idf.classList.remove('is-bad');
   const okBox = form.querySelector('[data-tkok]'), noOk = okBox && !okBox.checked; if (okBox) okBox.closest('.reg__ok').classList.toggle('is-bad', noOk);
-  if (!ok) { say(r.req, true); return; }
+  const badF = [...form.querySelectorAll('.is-bad')], badPh = badF.some(x => x.name === 'phone'), hint = PHONE_HINT[lang] || PHONE_HINT.az;   /* неполный номер: говорим, как надо (слово Кенана 25.12.2026) */
+  if (!ok) { say(badPh ? (badF.length > 1 ? r.req + ' ' + hint : hint) : r.req, true); return; }
   if (noOk) { say(LL().tk.need, true); return; }
   const lab = (o, v) => { const x = o.find(a => a[0] === v); return x ? x[1] : ''; };
   if (k === 'edu' && st.pay === 'installment') { const was = price().total, go = form.querySelector('.reg__go'); go.disabled = true; await tkAsk(); go.disabled = false; if (price().total !== was) { draw(keep()); say(r.err, true, true); return; } }   /* условия сервера главнее показанных */
@@ -164,7 +166,7 @@ async function submit(form) {
   const btn = form.querySelector('.reg__go'), lbl = btn.textContent; btn.disabled = true; btn.textContent = r.sending;
   const att = [];
   for (const fn of ['idcard', 'diploma']) { const fe = form.querySelector(`[name="${fn}"]`), f = fe && fe.files[0]; if (f && f.size < 10 * 1024 * 1024) att.push({ field: fn === 'idcard' ? 'shexsiyyet' : 'diplom', filename: f.name, mime: f.type || 'application/octet-stream', data: await b64(f) }); }
-  const payload = Object.assign({ type: 'registration', fname: g('fname').trim(), lname: g('lname').trim(), phone: g('phone').trim(), email: '', address: '', service, lang, note, source: location.pathname.replace(/^\//, ''), attachments: att }, extra);
+  const payload = Object.assign({ type: 'registration', fname: g('fname').trim(), lname: g('lname').trim(), phone: phoneFull(g('phone')), email: '', address: '', service, lang, note, source: location.pathname.replace(/^\//, ''), attachments: att }, extra);
   const reg = await fetch(API + '/api/training-reg', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
     .then(x => x.ok ? x.json().catch(() => ({ ok: true })) : null, () => null);
   if (reg) dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'reg', x: 'reg:' + (payload.service || k || '') } }));   /* статистика 13.11 */
