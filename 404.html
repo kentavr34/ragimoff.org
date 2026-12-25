@@ -13,7 +13,8 @@
   var PROG = { 'umumi-psixologiya': 'general', 'klinik-psixologiya': 'clinical', 'psixoterapiya-praktikumu': 'practicum', 'psixodiaqnostika': 'psychodiagnostics', 'qisamuddetli': 'cbt', 'psixoanaliz': 'psychoanalysis', 'aile-terapiyasi': 'family' };
   var SPEC = { 'kenan-rehimov': 'kenan', 'samire-rehimova': 'samira' };
   var BOOKS = ['freud-afaziya', 'freud-aforizmlar', 'freud-fliesse-mektublari', 'freud-gw01', 'freud-gw02', 'freud-gw04', 'freud-gw05', 'freud-gw06', 'freud-gw07', 'freud-gw08', 'freud-gw09', 'freud-gw10', 'freud-gw11', 'freud-gw12', 'freud-gw13', 'freud-gw14', 'freud-gw15', 'freud-gw16', 'freud-gw17', 'freud-kokain', 'freud-referatlar-1884-1885', 'freud-resenziyalar-1887-1910', 'freud-sehnede-psixopatik-personajlar', 'freud-sevgi-mektublari', 'freud-sossur-on-sozu', 'freud-usaq-iflici', 'freud-yung-mektublari', 'freud-zweig-mektublari', 'phoenix-era', 'shizofreniya', 'virus-viny', 'klinik-psixiatriya'];
-  if ((m = p.match(/^\/test\/11\/(.*)$/))) to = '/' + m[1] + location.search + h;                                   /* адреса тестовой версии */
+  if (/^\/test\/nocturne(\/|$)/.test(p)) to = '/index.html' + location.search;   /* приложение, собранное 08.11.2026, открывает этот прежний адрес (25.12.2026) */
+  else if ((m = p.match(/^\/test\/11\/(.*)$/))) to = '/' + m[1] + location.search + h;                                   /* адреса тестовой версии */
   else if ((m = p.match(/^\/klinik-psixiatriya\/(?:(ru|en|tr)\/)?(?:([\w-]+)\.html)?$/))) {                        /* книга «Клиническая психиатрия» */
     to = '/read.html?b=klinik-psixiatriya' + (m[2] && m[2] !== 'index' ? '&p=' + m[2] : '') + h;
     if (m[1] === 'tr') { try { localStorage.setItem('r11_rd_lang_klinik-psixiatriya', 'tr|' + (localStorage.getItem('r11_lang') || 'ru')); } catch (e) {} } else lang = m[1] || 'az';
@@ -42,7 +43,7 @@
   document.documentElement.lang = window.__LANG || l || (function () { var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} if (z === 'Asia/Baku' || b === 'az') return 'az'; if (z === 'Europe/Istanbul' || z === 'Asia/Istanbul' || b === 'tr') return 'az'; if (b === 'ru' || /^Europe\/(Moscow|Samara|Volgograd|Kirov|Ulyanovsk|Saratov|Astrakhan|Kaliningrad)$|^Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr)$/.test(z)) return 'ru'; return 'en'; })();   /* 28.11: по стране посетителя (geo_lang_patch.py) */ }
 })();
 </script>
-<link rel="stylesheet" href="/assets/css/site.css?v=12250836">
+<link rel="stylesheet" href="/assets/css/site.css?v=12251131">
 </head>
 <body class="inner">
 <main class="pp" style="min-height:100vh;display:grid;place-items:center;text-align:center">

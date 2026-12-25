@@ -1,8 +1,8 @@
 /* test/11 — страница программы обучения: один шаблон на все программы. Данные — programs.js, подписи — content.js (T[l].pp), форма — reg.js. */
-import { PROGRAMS } from './programs.js?v=12250836';
-import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12250836';
-import { rich, fixImg, artMosaic, artPhoto } from './blocks.js?v=12250836';
-import { regRender, regOpen } from './reg.js?v=12250836';
+import { PROGRAMS } from './programs.js?v=12251131';
+import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12251131';
+import { rich, fixImg, artMosaic, artPhoto } from './blocks.js?v=12251131';
+import { regRender, regOpen } from './reg.js?v=12251131';
 
 const $ = s => document.querySelector(s);
 const slug = (() => { const p = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('p'); return PROGRAMS.items[p] ? p : PROGRAMS.order[0]; })();
@@ -53,11 +53,19 @@ const page = initChrome({
   },
 });
 page.watch();
+let gz = null;   /* открытый документ галереи */
 document.addEventListener('click', e => {
   const mg = e.target.closest('[data-mod]'); if (mg) { regOpen('edu', null, P.reg, null, +mg.dataset.mod); }   /* запись на выбранный модуль */
-  if (e.target.closest('#docBtn')) { const lb = $('#lb'); $('#lbImg').src = $('#docBtn img').src; $('#lbCap').textContent = $('#docBtn img').alt; lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); return; }
-  const z = e.target.closest('.gal__i'); if (z) { const lb = $('#lb'); lb.classList.add('lb--doc');     /* документ открывается во всю ширину и листается */ $('#lbImg').src = z.dataset.zoom; $('#lbCap').textContent = z.dataset.cap; lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); return; }
+  if (e.target.closest('#docBtn')) { gz = null; const lb = $('#lb'); $('#lbImg').src = $('#docBtn img').src; $('#lbCap').textContent = $('#docBtn img').alt; lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); return; }
+  const z = e.target.closest('.gal__i'); if (z) { gz = z; const lb = $('#lb'); lb.classList.add('lb--doc');     /* документ открывается во всю ширину и листается */ $('#lbImg').src = z.dataset.zoom; $('#lbCap').textContent = z.dataset.cap; lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); return; }
   if (e.target.closest('#lb')) { $('#lb').classList.remove('is-open'); $('#lb').setAttribute('aria-hidden', 'true'); }
 });
 
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#lb').classList.contains('is-open')) { $('#lb').classList.remove('is-open'); $('#lb').setAttribute('aria-hidden', 'true'); } });
+/* 25.12.2026 (слово Кенана: «чтобы свайпы все работали»): открытый диплом или лицензия листается свайпом, как на страницах специалистов */
+let dg = null;
+$('#lb').addEventListener('touchstart', e => { dg = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+$('#lb').addEventListener('touchend', e => { if (!dg || !gz) return; const dx = e.changedTouches[0].clientX - dg[0], dy = e.changedTouches[0].clientY - dg[1]; dg = null;
+  if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4 || (window.visualViewport && visualViewport.scale > 1.05)) return;
+  const all = [...gz.closest('.gal').querySelectorAll('.gal__i')]; gz = all[(all.indexOf(gz) + (dx < 0 ? 1 : -1) + all.length) % all.length];
+  $('#lbImg').src = gz.dataset.zoom; $('#lbCap').textContent = gz.dataset.cap; $('#lb').scrollTop = 0; }, { passive: true });

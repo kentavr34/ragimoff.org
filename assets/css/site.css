@@ -1639,3 +1639,34 @@ body[data-kind="read"] .rdr__lg--toc .rdr__lib { font-size: calc(15px * min(var(
   html.rd-noprint body { background: #fff !important; }
   html.rd-noprint body::before { content: attr(data-noprint); display: block; margin: 30mm 20mm; font: 400 16pt/1.5 Georgia, serif; color: #000; }
 }
+
+/* RDR-PHONE 25.12.2026 (слово Кенана): 1) горизонтальный жест — листание глав, вертикальный — прокрутка; таблицы шире экрана прокручиваются сами;
+   2) A−/A+ меняет в одной пропорции и то, что оставалось прежним: слово «Содержание», кнопки и ссылки титула, строка о правах, «Все книги»;
+   3) телефон лежит на боку: шапка ниже, обложка рядом с названием. */
+html.rd-noprint { overscroll-behavior-x: none; }
+body[data-kind="read"] { touch-action: pan-y pinch-zoom; }
+body[data-kind="read"] .rdr__contents .pp__h { font-size: calc(clamp(30px, 3.4vw, 52px) * var(--rd-k, 1)); }
+body[data-kind="read"] .rdr__ti .btn { font-size: calc(15px * var(--rd-k, 1)); white-space: normal; }
+body[data-kind="read"] .rdr__ti .chip { font-size: calc(15px * var(--rd-k, 1)); }
+body[data-kind="read"] .rdr__ti .sh__link { font-size: calc(15px * var(--rd-k, 1)); }
+body[data-kind="read"] .rdr__law { font-size: calc(13px * var(--rd-k, 1)); }
+body[data-kind="read"] .rdr__toc .rdr__lg--toc .rdr__lib { font-size: calc(15px * var(--rd-k, 1)); }
+body[data-kind="read"] .rdr__ti .pp__t { overflow-wrap: anywhere; hyphens: auto; }
+.rdr__body pre { margin-bottom: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }   /* глава со справочными таблицами учебника: длинная строка уходила за край экрана */
+/* таблицы работ Фрейда (.tbl) — общий стиль сайта в px; в читалке размер идёт вместе с A−/A+ */
+body[data-kind="read"] .rdr__body .tbl { font-size: calc(16.5px * var(--rd-k, 1)); } body[data-kind="read"] .rdr__body .tbl th { font-size: calc(13px * var(--rd-k, 1)); }
+body[data-kind="read"] .rdr__body .tbl caption { font-size: calc(12.5px * var(--rd-k, 1)); }
+@media (max-width: 760px) {
+  body[data-kind="read"] .rdr__body .tbl { font-size: calc(15.5px * var(--rd-k, 1)); }
+  body[data-kind="read"] .rdr__body .tbl td:first-child { font-size: calc(20px * var(--rd-k, 1)); }
+  body[data-kind="read"] .rdr__body .tbl td[data-l]::before { font-size: calc(11.5px * var(--rd-k, 1)); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  body[data-kind="read"] .rdr__bar { min-height: calc(var(--hc) + var(--p10)); }
+  body[data-kind="read"] .pp__hero { padding-top: var(--r1); }
+  body[data-kind="read"] .rdr__tp { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--r2); align-items: start; }
+  body[data-kind="read"] .rdr__cover { width: min(100%, 220px); }
+  body[data-kind="read"] .rdr__toc { padding-top: var(--r1); }
+  body[data-kind="read"] .rdr__toch { top: calc(var(--r1) * -1); margin-top: calc(var(--r1) * -1); padding-top: var(--p10); }
+  body[data-kind="read"] .rdr__pop { max-height: 70vh; }
+}

@@ -3,7 +3,7 @@
    собирает _tools/build_library.py. Новая книга или язык не требуют новых страниц.
    Как в прежней читалке: одна глава на экране, листание кнопками, клавишами ←/→ и свайпом, оглавление, размер шрифта,
    сноски во всплывающем окне, место чтения запоминается. Рама (шапка, темы, язык) — chrome.js, стили — site.css (раздел RDR). */
-import { initChrome, esc } from './chrome.js?v=12250836';
+import { initChrome, esc } from './chrome.js?v=12251131';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11121146', q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))), bid = (q.get('b') || '').replace(/[^\w-]/g, '');
@@ -221,7 +221,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#rdPrev')) { show(cur - 1, true); return; }
   if (e.target.closest('#rdNext')) { show(cur + 1, true); return; }
   const fm = e.target.closest('#rdFsM, [data-fs="m"]'), fp = e.target.closest('#rdFsP, [data-fs="p"]');
-  if (fm || fp) { fs = Math.min(1.5, Math.max(.9, +(fs + (fp ? .06 : -.06)).toFixed(2))); document.documentElement.style.setProperty('--rd-fs', fs + 'rem'); document.documentElement.style.setProperty('--rd-k', (fs / 1.1).toFixed(3)); store.set('r11_rd_fs', fs); return; }
+  if (fm || fp) { const m = scrollY > 40 ? topLine() : null; fs = Math.min(1.5, Math.max(.9, +(fs + (fp ? .06 : -.06)).toFixed(2))); document.documentElement.style.setProperty('--rd-fs', fs + 'rem'); document.documentElement.style.setProperty('--rd-k', (fs / 1.1).toFixed(3)); store.set('r11_rd_fs', fs); toLine(m); mark = topLine(); return; }
   /* сноска: текст примечания показывается во всплывающем окне, а не прыжком в конец главы */
   const ref = e.target.closest('.fn-ref a'); const pop = $('#rdPop');
   if (ref) { e.preventDefault(); const n = document.getElementById((ref.getAttribute('href') || '').slice(1)); if (n) { const c = n.cloneNode(true); c.querySelectorAll('.fn-back').forEach(x => x.remove()); pop.innerHTML = `<b>${esc(u().notes)} · ${esc(ref.textContent)}</b><p>${c.innerHTML}</p>`; pop.hidden = false; } return; }
@@ -239,8 +239,38 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' && cur < N()) show(cur + 1, true);
   if (e.key === 'ArrowLeft' && cur > 0) show(cur - 1, true);
 });
-/* свайп по тексту: влево — следующая глава, вправо — предыдущая */
-let sx = 0, sy = 0, st = 0;
-document.addEventListener('touchstart', e => { const p = e.changedTouches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); }, { passive: true });
-document.addEventListener('touchend', e => { if (!B || cur === 0 || e.target.closest('.rdr__tw, #rdToc')) return; const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
-  if (Date.now() - st < 600 && Math.abs(dx) > 90 && Math.abs(dy) < 50) { if (dx < 0 && cur < N()) show(cur + 1, true); if (dx > 0) show(cur - 1, true); } }, { passive: true });
+/* СВАЙП (25.12.2026, слово Кенана: «чтобы свайпы все работали»): влево — дальше, вправо — назад; работает и на титуле книги.
+   Прежде засчитывался только быстрый (до 0,6 с), длинный (от 90 px) и почти ровный жест. Теперь — от 48 px, если движение
+   больше вбок, чем вниз. Не листает: таблица, которая сама прокручивается вбок; оглавление; окно сноски; выделение текста;
+   два пальца и увеличенная щипком страница. touch-action в site.css (RDR-PHONE) отдаёт горизонтальный жест читалке. */
+const sideScroll = el => { for (let x = el; x && x !== document.body; x = x.parentElement) if (x.scrollWidth > x.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(x).overflowX)) return true; return false; };
+const selected = () => { const s = getSelection(); return !!s && !s.isCollapsed; };
+let sw = null;
+document.addEventListener('touchstart', e => {
+  const p = e.touches[0], el = e.target.nodeType === 1 ? e.target : e.target.parentElement, vv = window.visualViewport;
+  if (!B || e.touches.length > 1 || !el || document.body.classList.contains('rd-toc-open') || selected() || (vv && vv.scale > 1.05) || el.closest('input, textarea, select, #rdToc, #rdPop, #lb') || sideScroll(el)) { sw = null; return; }
+  sw = { x: p.clientX, y: p.clientY, lx: p.clientX, ly: p.clientY, t: Date.now() };
+}, { passive: true });
+document.addEventListener('touchmove', e => { if (!sw) return; if (e.touches.length > 1) { sw = null; return; } sw.lx = e.touches[0].clientX; sw.ly = e.touches[0].clientY; }, { passive: true });
+const swipeEnd = e => {
+  if (!sw) return; const g = sw, p = e.type === 'touchend' && e.changedTouches[0]; sw = null; if (p) { g.lx = p.clientX; g.ly = p.clientY; }
+  const dx = g.lx - g.x, dy = g.ly - g.y;
+  if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4 || Date.now() - g.t > 1500 || selected()) return;
+  if (dx > 0) { if (cur > 0) show(cur - 1, true); return; }
+  if (cur > 0) { if (cur < N()) show(cur + 1, true); return; }
+  const s = +(store.get(posKey()) || 0); show(s > 0 && s <= N() ? s : 1, true);   /* титул: то же, что кнопка «Начать / Продолжить чтение» */
+};
+document.addEventListener('touchend', swipeEnd, { passive: true }); document.addEventListener('touchcancel', swipeEnd, { passive: true });
+
+/* МЕСТО ЧТЕНИЯ при повороте телефона и смене размера букв: строка, которая была вверху экрана, остаётся вверху (25.12.2026) */
+const topLine = () => {
+  if (!cur) return null; const b = $('#rdBar').getBoundingClientRect().bottom + 4;
+  for (const el of $$('#rdChap .rdr__ch > *, #rdChap .rdr__body p, #rdChap .rdr__body li, #rdChap .rdr__body tr, #rdChap .rdr__body h2, #rdChap .rdr__body h3, #rdChap .rdr__body h4')) { const r = el.getBoundingClientRect(); if (r.height && r.bottom > b) return { el, f: Math.max(0, (b - r.top) / r.height), d: Math.max(0, r.top - b) }; }
+  return null;
+};
+const toLine = m => { if (!m || !m.el.isConnected) return; const r = m.el.getBoundingClientRect(), b = $('#rdBar').getBoundingClientRect().bottom + 4; scrollBy(0, r.top + r.height * m.f - b - m.d); };
+let mark = null, vw = innerWidth, rst = 0, quiet = 0;
+addEventListener('scroll', () => { if (innerWidth !== vw || Date.now() < quiet) return; clearTimeout(rst); rst = setTimeout(() => { mark = topLine(); }, 120); }, { passive: true });
+addEventListener('resize', () => { if (innerWidth === vw) return; vw = innerWidth; quiet = Date.now() + 500; clearTimeout(rst); const m = scrollY > 40 ? mark : null; if (!m) return; toLine(m); setTimeout(() => { toLine(m); progress(); }, 250); });
+/* приложение, установленное до 25.12.2026, держит экран вертикально: просим разрешить поворот (где браузер это не поддерживает — без последствий) */
+if (matchMedia('(display-mode: standalone)').matches && screen.orientation && screen.orientation.lock) { try { screen.orientation.lock('any').catch(() => {}); } catch (e) {} }
