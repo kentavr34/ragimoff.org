@@ -1,8 +1,8 @@
 /* test/11 — страница программы обучения: один шаблон на все программы. Данные — programs.js, подписи — content.js (T[l].pp), форма — reg.js. */
-import { PROGRAMS } from './programs.js?v=12251156';
-import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12251156';
-import { rich, fixImg, artMosaic, artPhoto } from './blocks.js?v=12251156';
-import { regRender, regOpen } from './reg.js?v=12251156';
+import { PROGRAMS } from './programs.js?v=12251248';
+import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12251248';
+import { rich, fixImg, artMosaic, artPhoto } from './blocks.js?v=12251248';
+import { regRender, regOpen } from './reg.js?v=12251248';
 
 const $ = s => document.querySelector(s);
 const slug = (() => { const p = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('p'); return PROGRAMS.items[p] ? p : PROGRAMS.order[0]; })();
