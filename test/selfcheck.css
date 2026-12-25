@@ -46,3 +46,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sc-share .more,.sc-share .cp{background:#2a303c}
 .sc-hint{font:13px system-ui,sans-serif;color:var(--acc);margin:10px 0 0;text-align:center}
 @media print{body *{visibility:hidden!important}body:after{content:"Share your result at ragimoff.org/test";visibility:visible}}
+/* 25.12.2026: азербайджанские тесты. В Georgia нет буквы «ə» — Literata */
+body[data-lang="az"]{font-family:Literata,"Palatino Linotype","Times New Roman",serif}
+.sc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.sc-two .sc-btn{text-align:center;padding:14px 16px}
+.sc-btn2{background:none;border:1px solid var(--acc);color:var(--acc)}
+@media(max-width:520px){.sc-two{grid-template-columns:1fr}body[data-lang="az"] .sc-type .sc-h{font-size:31px}}
+@media print{body[data-lang="az"]:after{content:"Nəticənizi ragimoff.org/az/test ünvanında paylaşın"}}
