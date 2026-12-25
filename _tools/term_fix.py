@@ -87,11 +87,13 @@ def _ser(m):
 BASE = {
     "az": [
         ("İnfantil Serebral İfliclə", "Uşaq Serebral İflici ilə"), ("İnfantil Serebral İflic", "Uşaq Serebral İflici"),
-        ("Levi cisimcik", "Lewy cisimcik"),                            # Lewy cisimcikləri ✓ (имя — в оригинале)
+        ("Lewy cisimciklər", "Levi cisimciklər"),    # 25.12.2026: протокол Минздрава АР «Demensiya», isim.az
+        #                            # Lewy cisimcikləri ✓ (имя — в оригинале)
         ("Vilson xəstəliy", "Wilson xəstəliy"),                        # Wilson xəstəliyi ✓
         ("amigdala", "amiqdala"),                                      # amiqdala ✓
-        ("Generalizə olunmuş təşviş pozuntu", "Ümumiləşmiş təşviş pozuntu"),          # ÜTP ≈ medium
-        ("Generalizə olunmuş Təşviş Pozuntu", "Ümumiləşmiş Təşviş Pozuntu"),
+        ("Ümumiləşmiş təşviş pozuntu", "Generalizə olunmuş təşviş pozuntu"),    # 25.12.2026: протокол Минздрава АР, isim.az; слово Кенана
+        #          # ÜTP ≈ medium
+        ("Ümumiləşmiş Təşviş Pozuntu", "Generalizə olunmuş Təşviş Pozuntu"),
         ("Diqqət əskikliyi və hiperaktiv pozuntu", "Diqqət əskikliyi və hiperaktivlik pozuntusu"),   # DƏHP ≈
         ("Tək epizodlu depressiv pozuntu", "Təksaylı depressiv epizod pozuntusu"),     # ✓ high
         ("Təkrarlanan depressiv pozuntu", "Rekurrent depressiv pozuntu"),               # ✓ high
