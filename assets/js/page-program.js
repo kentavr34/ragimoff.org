@@ -2,7 +2,7 @@
 import { PROGRAMS } from './programs.js?v=12251557';
 import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12251557';
 import { rich, fixImg, artMosaic, artPhoto } from './blocks.js?v=12251557';
-import { regRender, regOpen } from './reg.js?v=12262010';
+import { regRender, regOpen } from './reg.js?v=12262330';
 
 const $ = s => document.querySelector(s);
 const slug = (() => { const p = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('p'); return PROGRAMS.items[p] ? p : PROGRAMS.order[0]; })();

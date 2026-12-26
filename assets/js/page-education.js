@@ -3,7 +3,7 @@
 import { PROGRAMS } from './programs.js?v=12251557';
 import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12251557';
 import { renderCal, EDU, calGroups } from './cal.js?v=12251557';
-import { regRender, regOpen } from './reg.js?v=12262010';
+import { regRender, regOpen } from './reg.js?v=12262330';
 import { artMosaic } from './blocks.js?v=12251557';
 
 const $ = s => document.querySelector(s);
