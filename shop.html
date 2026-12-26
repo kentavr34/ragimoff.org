@@ -5,6 +5,9 @@
 <script>/* 09.12.2026 (слово Кенана): магазин живёт по адресу /books (/<язык>/books.html); /shop — только переадресация.
    Локальная сборка снимков (localhost) шаблон не переадресует. */
 if (!window.__LANG && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace('/books/' + location.hash);
+/* 26.12.2026 (слово Кенана: «Да, через сайт»): гость рекламы учебника в Instagram сразу попадает на страницу учебника.
+   Признак — номер кампании в ссылке (utm_id), метки рекламы сохраняются; остальные видят каталог. */
+if (window.__LANG === 'az' && /[?&]utm_id=120253224867790458(&|$)/.test(location.search)) location.replace('/az/book-klinik-psixiatriya.html' + location.search);
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
