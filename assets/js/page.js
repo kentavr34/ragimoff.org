@@ -2,7 +2,7 @@
    Вид страницы — <body data-kind="spec|cons|page|blog|post" data-slug="…">; данные — data/<папка>/<slug>.<lang>.json; рама — chrome.js; форма — reg.js. */
 import { initChrome, esc } from './chrome.js?v=12251557';
 import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12251557';
-import { regRender, regOpen } from './reg.js?v=12251557';
+import { regRender, regOpen } from './reg.js?v=12261930';
 import { CONS, CONS_TOPIC } from './content.js?v=12251557';
 
 const V = '12251557';

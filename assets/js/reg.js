@@ -50,11 +50,22 @@ const L3 = {
       now: 'After you register, the ePoint payment page opens for the amount you chose.', note: 'No bank approval is needed and any card will do. After you register, the ePoint page opens for the first payment; after that you pay once a month using your personal link. We will remind you 2 days before each date.',
       ok: 'I agree to receive payment date reminders in WhatsApp and Telegram.', need: 'To pay in instalments, please tick your consent to reminders.' } },
 };
+/* ДОГОВОР И ПЕРЕВОД НА КАРТУ — проба на одной странице (слово Кенана 26.12.2026): /az/consult.html?sinaq=1. Две галочки, договор в PDF с данными клиента,
+   выбор «ePoint» или перевод на корпоративную карту / счёт. Всё решает сервер (/api/sened/options, sened_routes.py); без метки в адресе форма прежняя. */
+const SN_ON = /[?&]sinaq=1(&|$)/.test(location.search) && /\/az\/consult(\.html)?$/.test(location.pathname);
+const SN = { d: 'Fərdi məlumatlarımın işlənməsinə razıyam.', dl: 'Razılığın mətni', c: 'Müqavilənin şərtlərini oxudum və qəbul edirəm.', cl: 'Müqaviləni aç (PDF)', need: 'Davam etmək üçün hər iki razılığı qeyd edin.',
+  fill: 'Müqavilə sizin adınıza hazırlanır: əvvəlcə adınızı, soyadınızı və telefonunuzu yazın.', ml: 'Necə ödəyirsiniz', o: [['epoint', 'Kartla saytda (ePoint)'], ['card', 'Karta və ya hesaba köçürmə']],
+  note: 'Qeydiyyatdan sonra “RAGİMOFF” MMC-nin korporativ kartının nömrəsi və bank hesabı olan səhifə açılacaq. Köçürmə edin və çeki göndərin.' };
+let snSrv = null;                                                                                     /* ответ сервера: { mode, card } */
+if (SN_ON) fetch(API + '/api/sened/options').then(x => x.json()).then(d => { if (d && d.ok && d.mode !== 'off') { snSrv = d; if (box) draw(keep()); } }, () => {});
+const snOn = () => !!snSrv && st.kind !== 'b2b';
+const snCard = () => snOn() && snSrv.card && !(st.kind === 'edu' && st.pay === 'installment');
+const snPay = () => snCard() && st.pm === 'card' ? 'card' : 'epoint';
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k]);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const parts = t => { const n = Math.max(1, Math.ceil(t / EP_MAX)), b = Math.floor(t / n), a = Array(n).fill(b); a[n - 1] += t - b * n; return a; };   /* как _training_parts на сервере */
-const st = { kind: 'consult', who: 'kenan', fmt: 'online', topic: 0, prog: 0, hours: 20, enu: 'first', pk: 0, pay: 'prepay', months: 12, ok: false, goal: 0, count: 1, blang: 0, place: 0, fmod: 2,
+const st = { kind: 'consult', who: 'kenan', fmt: 'online', topic: 0, prog: 0, hours: 20, enu: 'first', pk: 0, pay: 'prepay', months: 12, ok: false, pm: 'epoint', okD: false, okC: false, goal: 0, count: 1, blang: 0, place: 0, fmod: 2,
   rows: [{ t: 0, h: 6 }] };
 let T = null, lang = 'ru', box = null;
 const LL = () => L3[lang] || L3.ru;
@@ -121,8 +132,23 @@ function html() {
   const who3 = `<div class="reg__me">${field('fname', r.f.fname, 'text', 'autocomplete="given-name" maxlength="60"')}${field('lname', r.f.lname, 'text', 'autocomplete="family-name" maxlength="60"')}${field('phone', r.f.phone, 'tel', 'autocomplete="tel" inputmode="tel" value="+994 " maxlength="24"')}</div>`;
   const pp = parts(pr.total), split = !pr.b2b && !pr.own && pp.length > 1 ? `<p class="reg__parts">${esc(fill(L.parts, { n: pp.length, l: pp.map(money).join(' + ') }) + (pr.inst ? L.partsInst : ''))}</p>` : '';
   const side = `<aside class="reg__side"><p class="reg__pl">${esc(pr.b2b ? L.b.sum : r.price)}</p><p class="reg__p">${esc(money(pr.total) + ' AZN')}</p><p class="reg__ps">${esc(pr.sub)}</p>${split}${pr.b2b ? `<p class="reg__pl">${esc(r.b2b.free)}</p>` : ''}
-    <p class="reg__note">${esc(k === 'b2b' ? r.noteB2b : (pr.note || T.cons.note))}</p><button type="submit" class="btn reg__go">${esc(r.send[k])}</button><p class="reg__msg" role="status" hidden></p></aside>`;
+    ${snCard() ? row(SN.ml, chips('pm', SN.o, st.pm)) : ''}<p class="reg__note">${esc(k === 'b2b' ? r.noteB2b : snPay() === 'card' ? SN.note : (pr.note || T.cons.note))}</p>${snOn() ? snBoxes() : ''}<button type="submit" class="btn reg__go">${esc(r.send[k])}</button><p class="reg__msg" role="status" hidden></p></aside>`;
   return `${head}<form class="reg__f" novalidate><div class="reg__main">${body}${who3}</div>${side}</form>`;
+}
+const snBoxes = () => `<div class="reg__sn"><label class="reg__ok"><input type="checkbox" data-sn="okD"${st.okD ? ' checked' : ''}><span>${esc(SN.d)}</span></label><a href="${API}/sened/ferdi-melumatlar" target="_blank" rel="noopener">${esc(SN.dl)}</a>
+    <label class="reg__ok"><input type="checkbox" data-sn="okC"${st.okC ? ' checked' : ''}><span>${esc(SN.c)}</span></label><button type="button" data-snpdf="1">${esc(SN.cl)}</button></div>`;
+/* код услуги для сервера — тот же, что уходит в заявку */
+function svc() { const k = st.kind; if (k === 'edu') return progCode(); if (k === 'ind') return `individual|${st.who}|${st.fmt}|${st.hours}`;
+  return st.topic === ENU ? 'consult|kenan|enurez-' + st.enu : `consult|${st.who}|${st.fmt}` + (st.pk === 1 && st.who !== 'both' ? '|paket' : ''); }
+function snBody() { const inst = st.kind === 'edu' && st.pay === 'installment', o = inst && tk(); return { program: svc(), mode: inst ? 'installment' : 'prepay', months: o ? tkCur(o).months : 0 }; }
+/* договор открывается обычной отправкой формы в новую вкладку: так он открывается и внутри Instagram */
+function snPdf() {
+  const v = keep(), bad = [['fname', (v.fname || '').trim().length < 2], ['lname', (v.lname || '').trim().length < 2], ['phone', !phoneFull(v.phone || '')]].filter(x => x[1]);
+  bad.forEach(x => box.querySelector(`[name="${x[0]}"]`).classList.add('is-bad'));
+  if (bad.length) { say(SN.fill, true); return; }
+  const f = document.createElement('form'); f.method = 'post'; f.action = API + '/api/sened/pdf'; f.target = '_blank'; f.hidden = true;
+  Object.entries(Object.assign({ fname: v.fname.trim(), lname: v.lname.trim(), phone: phoneFull(v.phone) }, snBody())).forEach(([n, x]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = x; f.appendChild(i); });
+  document.body.appendChild(f); f.submit(); f.remove();
 }
 const FPICK = { az: ['Fayl seçin', 'Fayl seçilməyib'], ru: ['Выбрать файл', 'Файл не выбран'], en: ['Choose file', 'No file chosen'] };   /* своя кнопка: подпись браузера была на его языке (критик 10.12.2026) */
 function fileFld(lab, name) { const P = FPICK[lang] || FPICK.az; return `<label class="fld fld--file"><span>${esc(lab)}</span><span class="fpk"><input class="inp fpk__in" name="${name}" type="file" accept="image/*,.pdf"><b class="fpk__b">${esc(P[0])}</b><i class="fpk__n">${esc(P[1])}</i></span></label>`; }
@@ -151,6 +177,7 @@ async function submit(form) {
   const badF = [...form.querySelectorAll('.is-bad')], badPh = badF.some(x => x.name === 'phone'), hint = PHONE_HINT[lang] || PHONE_HINT.az;   /* неполный номер: говорим, как надо (слово Кенана 25.12.2026) */
   if (!ok) { say(badPh ? (badF.length > 1 ? r.req + ' ' + hint : hint) : r.req, true); return; }
   if (noOk) { say(LL().tk.need, true); return; }
+  if (snOn() && !(st.okD && st.okC)) { form.querySelectorAll('[data-sn]').forEach(i => i.closest('.reg__ok').classList.toggle('is-bad', !i.checked)); say(SN.need, true); return; }
   const lab = (o, v) => { const x = o.find(a => a[0] === v); return x ? x[1] : ''; };
   if (k === 'edu' && st.pay === 'installment') { const was = price().total, go = form.querySelector('.reg__go'); go.disabled = true; await tkAsk(); go.disabled = false; if (price().total !== was) { draw(keep()); say(r.err, true, true); return; } }   /* условия сервера главнее показанных */
   const pr = price();
@@ -174,6 +201,13 @@ async function submit(form) {
   if (!reg) { say(r.err, true, true); return; }
   if (k === 'b2b' || !reg.prices) { say(r.ok); return; }
   /* сумма выбрана в форме; сервер считает её сам по коду — расхождение значит устаревшую страницу: не платить вслепую */
+  if (snOn()) {   /* договор и согласия сохраняются в папке заявки до оплаты; при переводе сервер отдаёт личную страницу с реквизитами */
+    btn.disabled = true;
+    const a = await fetch(API + '/api/sened/accept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(snBody(), { folder: reg.folder || '', pay: snPay(), contract: st.okC, data: st.okD })) }).then(x => x.json(), () => null).catch(() => null);
+    btn.disabled = false;
+    if (!a || !a.ok) { say(r.err, true, true); return; }
+    if (a.url) { dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'pay', x: 'pay:card' } })); location.href = API + a.url; return; }
+  }
   if (pr.own) {
     btn.disabled = true;
     fetch(API + '/api/taksit/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ folder: reg.folder || '', program: service, months: pr.own.months, lang, consent: true }) }).then(x => x.json())
@@ -193,6 +227,7 @@ async function submit(form) {
 
 document.addEventListener('click', e => {
   if (!box) return;
+  if (e.target.closest('#regBox [data-snpdf]')) { snPdf(); return; }
   const c = e.target.closest('#regBox [data-set]');
   if (c) { const n = c.dataset.set, raw = c.dataset.v, vals = keep();
     if (n === 'prog') { const [p, m] = raw.split('.'); st.prog = +p; if (m) st.fmod = +m; }
@@ -208,6 +243,7 @@ document.addEventListener('submit', e => { const f = e.target.closest('#regBox f
 document.addEventListener('input', e => {
   if (!e.target.closest || !e.target.closest('#regBox')) return;
   if (e.target.classList) e.target.classList.remove('is-bad');
+  if (e.target.matches('[data-sn]')) { st[e.target.dataset.sn] = e.target.checked; e.target.closest('.reg__ok').classList.remove('is-bad'); return; }
   if (e.target.matches('[data-tkok]')) { st.ok = e.target.checked; e.target.closest('.reg__ok').classList.remove('is-bad'); const m = box.querySelector('.reg__msg'); if (m) m.hidden = true; return; }
   const h = e.target.closest('[data-hrow]'); if (h) { const v = parseInt(h.value, 10); if (v >= 1) { st.rows[+h.dataset.hrow].h = Math.min(400, v); sideOnly(); } }
 });
