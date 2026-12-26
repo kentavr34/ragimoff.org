@@ -1,7 +1,7 @@
 /* test/11 — главная: отрисовка из content.js, герой на кадрах, лента программ, книги в объёме, мифы, меню. */
 import { initTop } from './totop.js?v=12251557';
 import { T, LINKS3 as LINKS } from './content.js?v=12251557';
-import { regRender, regOpen } from './reg.js?v=12261930';
+import { regRender, regOpen } from './reg.js?v=12262010';
 import { initLight } from './light.js?v=12251557';
 import { initStats } from './stats.js?v=12251557';
 import { initApp } from './app.js?v=12251557';

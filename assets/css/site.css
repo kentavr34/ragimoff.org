@@ -657,7 +657,7 @@ main, .foot { position: relative; z-index: 1; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .chip { min-height: var(--tap); padding: 0 var(--s3); border-radius: 99px; border: 1px solid var(--line); color: var(--text); font: 500 15px/1.2 var(--f-sub); text-align: left; transition: background var(--t1), color var(--t1), border-color var(--t1); }
 .chip:hover { border-color: color-mix(in srgb, var(--gold) 60%, transparent); } .chip.is-on { background: color-mix(in srgb, var(--gold) 18%, transparent); border-color: var(--gold); color: var(--milk); }
-.reg__me { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); padding-top: var(--r1); border-top: 1px solid var(--line); }
+.reg__me { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); padding-top: var(--r1); border-top: 1px solid var(--line); }
 .fld { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
 .inp { width: 100%; min-height: var(--btn-h-sm); padding: 0 var(--s3); border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--milk); font: 400 17px/1.2 var(--f-read); transition: border-color var(--t1); }
 .inp:focus { outline: none; border-color: var(--gold); } .inp.is-bad { border-color: #C0563F; } .inp[type="file"] { padding: var(--p10) var(--s3); font-size: 14px; font-family: var(--f-sub); color: var(--text); }
@@ -1625,6 +1625,7 @@ body[data-kind="read"] .rdr__lg--toc .rdr__lib { font-size: calc(15px * min(var(
 .reg__parts { font: 400 14.5px/1.45 var(--f-sub); color: var(--text); padding: var(--s2) var(--s3); border-left: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 7%, transparent); }
 .reg__ok { display: flex; gap: var(--s2); align-items: flex-start; font: 400 15px/1.4 var(--f-sub); color: var(--text); cursor: pointer; } .reg__ok input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--gold); } .reg__ok.is-bad { color: #D0705A; }   /* согласие на напоминания, своя рассрочка 24.12.2026 */
 .reg__sn { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); } .reg__sn a, .reg__sn button { min-height: var(--tap); display: inline-flex; align-items: center; margin-left: calc(var(--p20) + var(--s2)); font: 500 15px/1.3 var(--f-sub); color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }   /* договор и согласие на данные, 26.12.2026 */
+.reg__hint { grid-column: 1 / -1; font: 400 15px/1.4 var(--f-sub); color: var(--text); } .reg__wait, .reg__back { font: 500 15px/1.45 var(--f-sub); color: var(--gold-hi); } .reg__back { margin-top: var(--s3); } .reg__back a { text-decoration: underline; text-underline-offset: 3px; }
 .brow { padding-bottom: var(--r1); border-bottom: 1px solid var(--line); }
 .brow__x { margin-left: var(--s2); font: 500 13px/1 var(--f-sub); color: var(--gold-hi); text-decoration: underline; text-transform: none; letter-spacing: 0; }
 .chip--in { display: inline-flex; align-items: center; padding: 0 var(--s2); }

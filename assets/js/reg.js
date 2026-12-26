@@ -52,14 +52,34 @@ const L3 = {
 };
 /* ДОГОВОР И ПЕРЕВОД НА КАРТУ — проба на одной странице (слово Кенана 26.12.2026): /az/consult.html?sinaq=1. Две галочки, договор в PDF с данными клиента,
    выбор «ePoint» или перевод на корпоративную карту / счёт. Всё решает сервер (/api/sened/options, sened_routes.py); без метки в адресе форма прежняя. */
+/* ПОЛЯ ЗАЯВКИ (слово Кенана 26.12.2026): ДПО (общая и клиническая) — диплом о высшем образовании и удостоверение обязательны; практикум, курсы и
+   индивидуальные занятия — только удостоверение; консультация — только имя, фамилия, телефон. E-mail можно не писать. */
+const FT = {
+  ru: { email: 'E-mail (необязательно)', dip: 'Диплом о высшем образовании — фото или скан', asId: 'Имя и фамилию пишите как в удостоверении личности.', bad: 'Напишите настоящие имя и фамилию.', badMail: 'Проверьте адрес e-mail или оставьте поле пустым.', files: 'Приложите отмеченные документы.' },
+  az: { email: 'E-poçt (istəyə görə)', dip: 'Ali təhsil haqqında diplom — foto və ya skan', asId: 'Ad və soyadı şəxsiyyət vəsiqəsindəki kimi yazın.', bad: 'Əsl adınızı və soyadınızı yazın.', badMail: 'E-poçt ünvanını yoxlayın və ya xananı boş saxlayın.', files: 'İşarələnmiş sənədləri əlavə edin.' },
+  en: { email: 'E-mail (optional)', dip: 'Higher-education diploma — photo or scan', asId: 'Write your first and last name as in your identity document.', bad: 'Please write your real first and last name.', badMail: 'Check the e-mail address or leave the field empty.', files: 'Please attach the marked documents.' },
+};
+const ft = () => FT[lang] || FT.az;
+const needId = () => st.kind === 'edu' || st.kind === 'ind', needDip = () => st.kind === 'edu' && st.prog < 2;
+/* имя — буквы любого языка, без цифр; явная брань не проходит (сверяем слово целиком, чтобы не задеть настоящие имена) */
+const RUDE = /^(бля|блять|блядь|сука|суки|хуй|хуи|хуйня|пизда|пиздец|ебать|ебал|ебан|мудак|гандон|пидор|пидорас|шлюха|sik|sikim|sikdir|sikdirin|siktir|peysər|qəhbə|qehbe|gijdillaq|gicdillaq|dalbayob|fuck|fucker|fuckyou|shit|bitch|asshole|cunt|dick|blya|blyat|suka|pidor|pidaras|xuy|huy|pizdec)$/i;
+const nameOk = v => { const t = String(v || '').trim(); return /^\p{L}[\p{L}\p{M}'’. -]*$/u.test(t) && (t.match(/\p{L}/gu) || []).length > 1 && !/^(\p{L})\1+$/iu.test(t) && !t.split(/[ .'’-]+/).some(w => RUDE.test(w)); };
+const mailOk = v => { const t = String(v || '').trim(); return !t || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t); };
+const docs = {};                                                                                      /* выбранные файлы: раньше терялись при любом нажатии в форме */
 const SN_ON = /[?&]sinaq=1(&|$)/.test(location.search) && /\/az\/consult(\.html)?$/.test(location.pathname);
-const SN = { d: 'Fərdi məlumatlarımın işlənməsinə razıyam.', dl: 'Razılığın mətni', c: 'Müqavilənin şərtlərini oxudum və qəbul edirəm.', cl: 'Müqaviləni aç (PDF)', need: 'Davam etmək üçün hər iki razılığı qeyd edin.',
+const SN = { d: 'Fərdi məlumatlarımın işlənməsinə razıyam.', dl: 'Razılığın mətni', c: 'Müqavilənin şərtlərini oxudum və qəbul edirəm.', cl: 'Müqaviləni aç (PDF)', need: 'Davam etmək üçün hər iki razılığı qeyd edin.', wait: 'Yuxarıdakı xanaları doldurun: müqavilə sizin adınıza hazırlanacaq.', back: 'Ödəniş səhifənizə qayıt',
   fill: 'Müqavilə sizin adınıza hazırlanır: əvvəlcə adınızı, soyadınızı və telefonunuzu yazın.', ml: 'Necə ödəyirsiniz', o: [['epoint', 'Kartla saytda (ePoint)'], ['card', 'Karta və ya hesaba köçürmə']],
-  note: 'Qeydiyyatdan sonra “RAGİMOFF” MMC-nin korporativ kartının nömrəsi və bank hesabı olan səhifə açılacaq. Köçürmə edin və çeki göndərin.' };
+  note: 'Qeydiyyatdan sonra “RAGİMOFF” MMC-nin korporativ kartının nömrəsi və bank hesabı olan səhifə açılacaq. Köçürmə edin və çeki göndərin.',
+  noteI: 'Qeydiyyatdan sonra birinci ödəniş üçün “RAGİMOFF” MMC-nin korporativ kartının nömrəsi və bank hesabı olan səhifə açılacaq. Köçürmə edin və çeki göndərin. Sonra ayda bir dəfə şəxsi keçidinizlə ödəyəcəksiniz.' };
 let snSrv = null;                                                                                     /* ответ сервера: { mode, card } */
 if (SN_ON) fetch(API + '/api/sened/options').then(x => x.json()).then(d => { if (d && d.ok && d.mode !== 'off') { snSrv = d; if (box) draw(keep()); } }, () => {});
 const snOn = () => !!snSrv && st.kind !== 'b2b';
-const snCard = () => snOn() && snSrv.card && !(st.kind === 'edu' && st.pay === 'installment');
+const snCard = () => snOn() && snSrv.card && !(st.kind === 'edu' && st.pay === 'installment' && !tk());   /* своя рассрочка — тоже переводом; рассрочка банка — нет */
+/* всё ли вписано: до этого договор и согласия не показываем (слово Кенана 26.12.2026) */
+function ready() { const g = n => { const i = box && box.querySelector(`[name="${n}"]`); return i ? i.value : ''; };
+  return nameOk(g('fname')) && nameOk(g('lname')) && !!phoneFull(g('phone')) && (!needId() || !!docs.idcard) && (!needDip() || !!docs.diploma); }
+let wasReady = false;
+function snSync() { if (!snOn()) return; const r = ready(); if (r !== wasReady) sideOnly(); }
 const snPay = () => snCard() && st.pm === 'card' ? 'card' : 'epoint';
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k]);
@@ -129,21 +149,23 @@ function html() {
   if (k === 'ind') body = who + fmt + row(r.hours.l, `<div class="step"><button type="button" class="step__b" data-step="-5" aria-label="−5">−</button><output class="step__v">${st.hours}</output><button type="button" class="step__b" data-step="5" aria-label="+5">+</button><span class="step__h">${esc(r.hours.min)}</span></div>`) + files();
   if (k === 'b2b') body = field('company', r.f.company, 'text', 'autocomplete="organization" maxlength="120"') + b2bRows()
     + row(r.b2b.place.l, chips('place', r.b2b.place.o, st.place)) + row(r.b2b.goal.l, chips('goal', r.b2b.goal.o, st.goal)) + row(r.b2b.count.l, chips('count', r.b2b.count.o, st.count)) + row(r.b2b.lang.l, chips('blang', r.b2b.lang.o, st.blang));
-  const who3 = `<div class="reg__me">${field('fname', r.f.fname, 'text', 'autocomplete="given-name" maxlength="60"')}${field('lname', r.f.lname, 'text', 'autocomplete="family-name" maxlength="60"')}${field('phone', r.f.phone, 'tel', 'autocomplete="tel" inputmode="tel" value="+994 " maxlength="24"')}</div>`;
+  const who3 = `<div class="reg__me">${needId() ? `<p class="reg__hint">${esc(ft().asId)}</p>` : ''}${field('fname', r.f.fname, 'text', 'autocomplete="given-name" maxlength="60"')}${field('lname', r.f.lname, 'text', 'autocomplete="family-name" maxlength="60"')}${field('phone', r.f.phone, 'tel', 'autocomplete="tel" inputmode="tel" value="+994 " maxlength="24"')}${k === 'b2b' ? '' : field('email', ft().email, 'email', 'autocomplete="email" inputmode="email" maxlength="120"')}</div>`;
   const pp = parts(pr.total), split = !pr.b2b && !pr.own && pp.length > 1 ? `<p class="reg__parts">${esc(fill(L.parts, { n: pp.length, l: pp.map(money).join(' + ') }) + (pr.inst ? L.partsInst : ''))}</p>` : '';
   const side = `<aside class="reg__side"><p class="reg__pl">${esc(pr.b2b ? L.b.sum : r.price)}</p><p class="reg__p">${esc(money(pr.total) + ' AZN')}</p><p class="reg__ps">${esc(pr.sub)}</p>${split}${pr.b2b ? `<p class="reg__pl">${esc(r.b2b.free)}</p>` : ''}
-    ${snCard() ? row(SN.ml, chips('pm', SN.o, st.pm)) : ''}<p class="reg__note">${esc(k === 'b2b' ? r.noteB2b : snPay() === 'card' ? SN.note : (pr.note || T.cons.note))}</p>${snOn() ? snBoxes() : ''}<button type="submit" class="btn reg__go">${esc(r.send[k])}</button><p class="reg__msg" role="status" hidden></p></aside>`;
-  return `${head}<form class="reg__f" novalidate><div class="reg__main">${body}${who3}</div>${side}</form>`;
+    ${snCard() ? row(SN.ml, chips('pm', SN.o, st.pm)) : ''}<p class="reg__note">${esc(k === 'b2b' ? r.noteB2b : snPay() === 'card' ? (pr.own ? SN.noteI : SN.note) : (pr.note || T.cons.note))}</p>${snOn() ? snBoxes() : ''}<button type="submit" class="btn reg__go">${esc(r.send[k])}</button><p class="reg__msg" role="status" hidden></p></aside>`;
+  let kart = ''; try { kart = snOn() && localStorage.getItem('rgm_kart') || ''; } catch (e) {}
+  const back = /^\/kart\/[\w-]{20,40}$/.test(kart) ? `<p class="reg__back"><a href="${API + kart}">${esc(SN.back)}</a></p>` : '';
+  return `${head}${back}<form class="reg__f" novalidate><div class="reg__main">${body}${who3}</div>${side}</form>`;
 }
-const snBoxes = () => `<div class="reg__sn"><label class="reg__ok"><input type="checkbox" data-sn="okD"${st.okD ? ' checked' : ''}><span>${esc(SN.d)}</span></label><a href="${API}/sened/ferdi-melumatlar" target="_blank" rel="noopener">${esc(SN.dl)}</a>
-    <label class="reg__ok"><input type="checkbox" data-sn="okC"${st.okC ? ' checked' : ''}><span>${esc(SN.c)}</span></label><button type="button" data-snpdf="1">${esc(SN.cl)}</button></div>`;
+const snBoxes = () => (wasReady = ready()) ? `<div class="reg__sn"><label class="reg__ok"><input type="checkbox" data-sn="okD"${st.okD ? ' checked' : ''}><span>${esc(SN.d)}</span></label><a href="${API}/sened/ferdi-melumatlar" target="_blank" rel="noopener">${esc(SN.dl)}</a>
+    <label class="reg__ok"><input type="checkbox" data-sn="okC"${st.okC ? ' checked' : ''}><span>${esc(SN.c)}</span></label><button type="button" data-snpdf="1">${esc(SN.cl)}</button></div>` : `<p class="reg__wait">${esc(SN.wait)}</p>`;
 /* код услуги для сервера — тот же, что уходит в заявку */
 function svc() { const k = st.kind; if (k === 'edu') return progCode(); if (k === 'ind') return `individual|${st.who}|${st.fmt}|${st.hours}`;
   return st.topic === ENU ? 'consult|kenan|enurez-' + st.enu : `consult|${st.who}|${st.fmt}` + (st.pk === 1 && st.who !== 'both' ? '|paket' : ''); }
 function snBody() { const inst = st.kind === 'edu' && st.pay === 'installment', o = inst && tk(); return { program: svc(), mode: inst ? 'installment' : 'prepay', months: o ? tkCur(o).months : 0 }; }
 /* договор открывается обычной отправкой формы в новую вкладку: так он открывается и внутри Instagram */
 function snPdf() {
-  const v = keep(), bad = [['fname', (v.fname || '').trim().length < 2], ['lname', (v.lname || '').trim().length < 2], ['phone', !phoneFull(v.phone || '')]].filter(x => x[1]);
+  const v = keep(), bad = [['fname', !nameOk(v.fname)], ['lname', !nameOk(v.lname)], ['phone', !phoneFull(v.phone || '')]].filter(x => x[1]);
   bad.forEach(x => box.querySelector(`[name="${x[0]}"]`).classList.add('is-bad'));
   if (bad.length) { say(SN.fill, true); return; }
   const f = document.createElement('form'); f.method = 'post'; f.action = API + '/api/sened/pdf'; f.target = '_blank'; f.hidden = true;
@@ -152,13 +174,15 @@ function snPdf() {
 }
 const FPICK = { az: ['Fayl seçin', 'Fayl seçilməyib'], ru: ['Выбрать файл', 'Файл не выбран'], en: ['Choose file', 'No file chosen'] };   /* своя кнопка: подпись браузера была на его языке (критик 10.12.2026) */
 function fileFld(lab, name) { const P = FPICK[lang] || FPICK.az; return `<label class="fld fld--file"><span>${esc(lab)}</span><span class="fpk"><input class="inp fpk__in" name="${name}" type="file" accept="image/*,.pdf"><b class="fpk__b">${esc(P[0])}</b><i class="fpk__n">${esc(P[1])}</i></span></label>`; }
-function files() { const r = T.reg; return `<div class="reg__files">${fileFld(r.f.id, 'idcard')}${fileFld(r.f.dip, 'diploma')}</div>`; }
+function files() { const r = T.reg; return `<div class="reg__files">${fileFld(r.f.id, 'idcard')}${needDip() ? fileFld(ft().dip, 'diploma') : ''}</div>`; }
+/* вернуть выбранные файлы в перерисованную форму */
+function putDocs() { Object.keys(docs).forEach(n => { const i = box.querySelector(`[name="${n}"]`); if (!i || !docs[n]) return; try { const t = new DataTransfer(); t.items.add(docs[n]); i.files = t.files; i.closest('.fpk').querySelector('.fpk__n').textContent = docs[n].name; } catch (e) { docs[n] = null; } }); }
 
 function keep() { const o = {}; box.querySelectorAll('input[name]:not([type=file])').forEach(i => { o[i.name] = i.value; }); return o; }
-function draw(vals) { tkLoad(); box.innerHTML = html(); if (vals) Object.keys(vals).forEach(n => { const i = box.querySelector(`input[name="${n}"]`); if (i && vals[n]) i.value = vals[n]; }); }
+function draw(vals) { tkLoad(); box.innerHTML = html(); if (vals) Object.keys(vals).forEach(n => { const i = box.querySelector(`input[name="${n}"]`); if (i && vals[n]) i.value = vals[n]; }); putDocs(); snSync(); }
 function sideOnly() { const f = box.querySelector('form'); if (!f) return; const tmp = document.createElement('div'); tmp.innerHTML = html(); const ns = tmp.querySelector('.reg__side'), os = f.querySelector('.reg__side'); if (ns && os) os.replaceWith(ns); }
 
-document.addEventListener('change', e => { const i = e.target; if (!i.classList || !i.classList.contains('fpk__in')) return; const n = i.closest('.fpk').querySelector('.fpk__n'); n.textContent = i.files[0] ? i.files[0].name : (FPICK[lang] || FPICK.az)[1]; i.classList.remove('is-bad'); });
+document.addEventListener('change', e => { const i = e.target; if (!i.classList || !i.classList.contains('fpk__in')) return; const n = i.closest('.fpk').querySelector('.fpk__n'); n.textContent = i.files[0] ? i.files[0].name : (FPICK[lang] || FPICK.az)[1]; i.classList.remove('is-bad'); docs[i.name] = i.files[0] || null; snSync(); });
 export function regRender(t, l) { T = t; lang = l; box = document.getElementById('regBox'); if (!box || !t.reg) return; draw(box.querySelector('form') ? keep() : null); }
 export function regOpen(kind, topic, prog, who, fmod) { if (!box) return; const v = keep(); if (kind) st.kind = kind; if (topic != null) st.topic = topic; if (prog != null) st.prog = prog; if (who) st.who = who; if (fmod) st.fmod = fmod; if (st.who === 'both') st.pk = 0; draw(v); }
 
@@ -171,11 +195,14 @@ async function submit(form) {
   const need = ['fname', 'lname', 'phone'].concat(k === 'b2b' ? ['company'] : []).concat(k === 'consult' && st.topic === T.cons.t.length ? ['other'] : [])
     .concat(k === 'b2b' ? st.rows.map((x, i) => x.t === all.length - 1 ? 'bother' + i : null).filter(Boolean) : []);
   let ok = true;
-  need.forEach(n => { const el = form.querySelector(`[name="${n}"]`); const bad = !el || (n === 'phone' ? !phoneFull(el.value) : el.value.trim().length < 2); if (el) el.classList.toggle('is-bad', bad); if (bad) ok = false; });
-  const idf = form.querySelector('[name="idcard"]'); if (idf && !idf.files[0]) { idf.classList.add('is-bad'); ok = false; } else if (idf) idf.classList.remove('is-bad');
+  need.forEach(n => { const el = form.querySelector(`[name="${n}"]`); const bad = !el || (n === 'phone' ? !phoneFull(el.value) : n === 'fname' || n === 'lname' ? !nameOk(el.value) : el.value.trim().length < 2); if (el) el.classList.toggle('is-bad', bad); if (bad) ok = false; });
+  form.querySelectorAll('.fpk__in').forEach(i => { i.classList.toggle('is-bad', !i.files[0]); if (!i.files[0]) ok = false; });          /* показанные документы обязательны все */
+  const ml = form.querySelector('[name="email"]'); if (ml) { ml.classList.toggle('is-bad', !mailOk(ml.value)); if (!mailOk(ml.value)) ok = false; }
   const okBox = form.querySelector('[data-tkok]'), noOk = okBox && !okBox.checked; if (okBox) okBox.closest('.reg__ok').classList.toggle('is-bad', noOk);
   const badF = [...form.querySelectorAll('.is-bad')], badPh = badF.some(x => x.name === 'phone'), hint = PHONE_HINT[lang] || PHONE_HINT.az;   /* неполный номер: говорим, как надо (слово Кенана 25.12.2026) */
-  if (!ok) { say(badPh ? (badF.length > 1 ? r.req + ' ' + hint : hint) : r.req, true); return; }
+  if (!ok) { const is = n => badF.some(x => x.name === n), rude = ['fname', 'lname'].some(n => is(n) && g(n).trim().length > 1), t = [];
+    if (rude) t.push(ft().bad); if (badPh) t.push(hint); if (is('email')) t.push(ft().badMail); if (is('idcard') || is('diploma')) t.push(ft().files);
+    if (!t.length || badF.some(x => !['phone', 'email', 'idcard', 'diploma'].includes(x.name) && !(rude && /name$/.test(x.name)))) t.unshift(r.req); say(t.join(' '), true); badF[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   if (noOk) { say(LL().tk.need, true); return; }
   if (snOn() && !(st.okD && st.okC)) { form.querySelectorAll('[data-sn]').forEach(i => i.closest('.reg__ok').classList.toggle('is-bad', !i.checked)); say(SN.need, true); return; }
   const lab = (o, v) => { const x = o.find(a => a[0] === v); return x ? x[1] : ''; };
@@ -193,7 +220,7 @@ async function submit(form) {
   const btn = form.querySelector('.reg__go'), lbl = btn.textContent; btn.disabled = true; btn.textContent = r.sending;
   const att = [];
   for (const fn of ['idcard', 'diploma']) { const fe = form.querySelector(`[name="${fn}"]`), f = fe && fe.files[0]; if (f && f.size < 10 * 1024 * 1024) att.push({ field: fn === 'idcard' ? 'shexsiyyet' : 'diplom', filename: f.name, mime: f.type || 'application/octet-stream', data: await b64(f) }); }
-  const payload = Object.assign({ type: 'registration', fname: g('fname').trim(), lname: g('lname').trim(), phone: phoneFull(g('phone')), email: '', address: '', service, lang, note, source: location.pathname.replace(/^\//, ''), attachments: att }, extra);
+  const payload = Object.assign({ type: 'registration', fname: g('fname').trim(), lname: g('lname').trim(), phone: phoneFull(g('phone')), email: g('email').trim(), address: '', service, lang, note, source: location.pathname.replace(/^\//, ''), attachments: att }, extra);
   const reg = await fetch(API + '/api/training-reg', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
     .then(x => x.ok ? x.json().catch(() => ({ ok: true })) : null, () => null);
   if (reg) dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'reg', x: 'reg:' + (payload.service || k || '') } }));   /* статистика 13.11 */
@@ -203,10 +230,10 @@ async function submit(form) {
   /* сумма выбрана в форме; сервер считает её сам по коду — расхождение значит устаревшую страницу: не платить вслепую */
   if (snOn()) {   /* договор и согласия сохраняются в папке заявки до оплаты; при переводе сервер отдаёт личную страницу с реквизитами */
     btn.disabled = true;
-    const a = await fetch(API + '/api/sened/accept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(snBody(), { folder: reg.folder || '', pay: snPay(), contract: st.okC, data: st.okD })) }).then(x => x.json(), () => null).catch(() => null);
+    const a = await fetch(API + '/api/sened/accept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(snBody(), { lang, folder: reg.folder || '', pay: snPay(), contract: st.okC, data: st.okD })) }).then(x => x.json(), () => null).catch(() => null);
     btn.disabled = false;
     if (!a || !a.ok) { say(r.err, true, true); return; }
-    if (a.url) { dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'pay', x: 'pay:card' } })); location.href = API + a.url; return; }
+    if (a.url) { dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'pay', x: 'pay:card' } })); try { localStorage.setItem('rgm_kart', a.url); } catch (e) {} location.href = API + a.url; return; }
   }
   if (pr.own) {
     btn.disabled = true;
@@ -243,6 +270,7 @@ document.addEventListener('submit', e => { const f = e.target.closest('#regBox f
 document.addEventListener('input', e => {
   if (!e.target.closest || !e.target.closest('#regBox')) return;
   if (e.target.classList) e.target.classList.remove('is-bad');
+  if (/^(fname|lname|phone)$/.test(e.target.name || '')) snSync();
   if (e.target.matches('[data-sn]')) { st[e.target.dataset.sn] = e.target.checked; e.target.closest('.reg__ok').classList.remove('is-bad'); return; }
   if (e.target.matches('[data-tkok]')) { st.ok = e.target.checked; e.target.closest('.reg__ok').classList.remove('is-bad'); const m = box.querySelector('.reg__msg'); if (m) m.hidden = true; return; }
   const h = e.target.closest('[data-hrow]'); if (h) { const v = parseInt(h.value, 10); if (v >= 1) { st.rows[+h.dataset.hrow].h = Math.min(400, v); sideOnly(); } }

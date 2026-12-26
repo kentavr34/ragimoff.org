@@ -44,7 +44,7 @@ JS = r"""
   const set = (n, v) => { const e = document.querySelector('#regBox [name="' + n + '"]'); if (e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } return !!e; };
   set('fname', 'Проверка'); set('lname', 'Формы'); set('company', 'Проверка');
   const idf = document.querySelector('#regBox [name="idcard"]'); out.needsDoc = !!idf;
-  if (idf) { set('phone', '+994 50 000 00 00'); await go(); out.noDocSent = out.sent.length; const dt = new DataTransfer(); dt.items.add(new File(['x'], 'id.jpg', { type: 'image/jpeg' })); idf.files = dt.files; }
+  if (idf) { set('phone', '+994 50 000 00 00'); await go(); out.noDocSent = out.sent.length; document.querySelectorAll('#regBox .fpk__in').forEach(i => { const dt = new DataTransfer(); dt.items.add(new File(['x'], i.name + '.jpg', { type: 'image/jpeg' })); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true })); }); }
   set('phone', '+994 50 123 45'); await go(); out.shortSent = out.sent.length; out.shortMsg = (document.querySelector('#regBox .reg__msg') || {}).textContent || '';   /* неполный номер уходить не должен (слово Кенана 25.12.2026) */
   set('phone', '+994 50 000 00 00');
   await go();
