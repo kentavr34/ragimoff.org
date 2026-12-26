@@ -4,7 +4,7 @@ import { initTop } from './totop.js?v=12251557';
 import { T, LINKS3 as LINKS } from './content.js?v=12251557';
 import { PROGRAMS } from './programs.js?v=12251557';
 import { initStats } from './stats.js?v=12251557';
-import { initApp } from './app.js?v=12251557';
+import { initApp } from './app.js?v=12262150';
 import { initSeo, switchLang } from './seo.js?v=12251557';
 import { initCartIcon } from './cart.js?v=12251557';
 

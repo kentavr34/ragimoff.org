@@ -1070,6 +1070,7 @@ body[data-kind="post"] .pg__art { aspect-ratio: 16 / 10; max-width: 620px; } bod
 #shpHero:empty { min-height: 70vh; } #shpBody:empty { min-height: 120vh; }
 @media (max-width: 900px) { .shp__row, .shp__bk { grid-template-columns: 1fr; gap: var(--r1); } .shp__row--rev .shp__scene { order: 0; } .shp__obj { --w: min(58vw, 260px); } .shp__scene--big .shp__obj { --w: min(62vw, 280px); } .shp__btns .btn { width: 100%; }
   .shp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--r1) var(--p14); } .shp__chips { flex-wrap: nowrap; overflow-x: auto; margin: var(--r1) calc(var(--pad) * -1) 0; padding: 0 var(--pad) var(--p8); scrollbar-width: none; } .shp__chips .chip { flex: 0 0 auto; } }
+@media (max-width: 560px) { .shp__scene--big { padding: 0; } .shp__scene--big .shp__obj { --w: min(36vw, 140px); } .shp__txt .pp__back { margin-bottom: 0; } }   /* телефон: название, цена и корзина видны без прокрутки (26.12.2026) */
 @media (prefers-reduced-motion: reduce) { .shp__obj, .shp__cv { transition: none; } }
 
 /* ══ TST: страница теста для студентов в новой системе (test.html) — 12.11.2026. Движок — прежний /test/quiz.js, сервер и админка не меняются ══ */

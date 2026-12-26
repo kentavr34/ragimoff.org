@@ -46,7 +46,7 @@ function bar(lang) {
 /* вызывать один раз на каждой странице: getLang — текущий язык страницы */
 export function initApp(getLang) {
   document.addEventListener('click', e => { if (e.target.closest('.logo')) st.set(sessionStorage, LOGO, '1'); }, true);
-  if (standalone()) return;
+  if (standalone() || document.querySelector('.shp__bk')) return;   /* страница книги: плашка закрывала цену и корзину (26.12.2026) */
   const first = !st.get(localStorage, SEEN), viaLogo = st.get(sessionStorage, LOGO) && isHome();
   if (!first && !viaLogo) return;
   if (viaLogo) st.set(sessionStorage, LOGO, '');
