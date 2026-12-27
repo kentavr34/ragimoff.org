@@ -1,14 +1,13 @@
 /* Единая форма записи: сначала «на что», дальше поля меняются. Всё, что можно, выбирается нажатием и уже выбрано по умолчанию.
-   Отправка: заявка на api.ragimoff.org/api/training-reg, затем оплата ePoint на ту сумму и тем способом, что выбраны в форме.
+   Отправка: заявка на api.ragimoff.org/api/training-reg, затем своя страница оплаты: перевод на карту или счёт и чек боту (без ePoint — слово Кенана 27.12.2026).
    Слово Кенана 10.12.2026: опция, которая сформирована на форме, она же и уходит на оплату; цифры сайта и ePoint совпадают;
    два модуля семейной терапии — отдельные программы; корпоративный тренинг — у каждой программы свои часы (минимум 6), цена видна. */
-import { phoneFull, PHONE_HINT } from './phone.js?v=12251557';
+import { phoneFull, PHONE_HINT } from './phone.js?v=12271235';
 const API = 'https://api.ragimoff.org';
 const WA = 'https://wa.me/994702200376';
 const RATE = { one: { online: 100, offline: 150 }, both: { online: 150, offline: 200 } };          /* AZN за час, слово владельца 08.11 */
 const PKG = { online: 400, offline: 600 };                                                            /* пакет на месяц: 4 сессии + WhatsApp, один специалист */
 const ENU = 3, ENU_P = { first: 50, course: 500 };                                                    /* ночной энурез (тема № 4): слово владельца 11.11 */
-const EP_MAX = 2000;                                                                                  /* предел одной операции ePoint (проверено 10.12.2026 и для рассрочки) */
 /* коды сервера оплаты; семейная терапия (6) — два модуля отдельными кодами */
 const PROG = ['Общая психология', 'Клиническая психология', 'Практикум по психотерапии', 'short-psixodiaqnostika', 'short-kdt', 'short-psixoanaliz', 'short-aile'];
 const FAM_I = 6, FAM_CODE = { 1: 'short-aile-m1', 2: 'short-aile-m2' };
@@ -22,36 +21,33 @@ const TK_BASE = { 0: 3800, 1: 6000 }, TK_TERMS = [6, 12, 18, 24], TK_SHORT = { m
 const tkOpt = (b, m) => { const t = Math.ceil(b * (120 + m) / 12000) * 100, x = Math.floor(t / m); return { months: m, total: t, first: x + t - x * m, monthly: x }; };
 const tkSrv = {};                                                                                     /* ответ сервера по коду программы: список сроков или null */
 const L3 = {
-  ru: { payL: 'Способ оплаты', now: 'Сразу', inst: 'В рассрочку через банк', nowSub: 'оплата сразу, скидка {d} AZN', instLong: 'в рассрочку до {m} месяцев — от {x} AZN в месяц', instShort: 'в рассрочку через банк — например, {x} AZN × 3 месяца',
-    note: 'После регистрации откроется страница оплаты ePoint на выбранную сумму. При рассрочке срок (до 24 месяцев) выбираете на странице банка, его одобряет банк.',
-    parts: 'Банк проводит не больше 2 000 AZN за одну операцию, поэтому оплата пройдёт {n} платежами: {l} AZN. После каждого платежа страница сама откроет следующий.', partsInst: ' Каждый платёж оформляется в рассрочку отдельно.',
+  ru: { payL: 'Способ оплаты', now: 'Сразу', nowSub: 'оплата сразу, скидка {d} AZN',
+    note: 'После регистрации откроется страница оплаты: переведите сумму на карту или банковским переводом и отправьте чек.',
     pk: { l: 'Что оплачиваете', o: [[0, 'Одна встреча, 1 час'], [1, 'Пакет на месяц: 4 сессии + поддержка в WhatsApp']] }, pkSub: '4 сессии + поддержка в WhatsApp (до 100 минут)',
     mods: ['Семейная терапия · Модуль 1 · Терапия пары', 'Семейная терапия · Модуль 2 · Ребёнок и родители'],
     b: { rowL: 'Тренинг {n}', prog: 'Программа', hours: 'Часов', own: 'своё', add: '+ Добавить ещё тренинг', del: 'Убрать', rate: '{r} AZN за час (за час, а не за человека), минимум {m} часов', otherF: 'Ваша тема', sum: 'Ориентировочная стоимость', hint: 'Одна программа — одна строка: для каждой своё число часов.' },
     tk: { inst: 'В рассрочку', from: 'от {x} AZN в месяц', fix: '{x} AZN × {m} мес.', term: 'Срок', opt: '{m} мес. — {t} AZN', same: 'Платежей: {m}, по {x} AZN. Первый — сегодня.', diff: 'Первый платёж сегодня — {f} AZN, затем {n} по {x} AZN.',
-      now: 'После регистрации откроется страница оплаты ePoint на выбранную сумму.', note: 'Одобрение банка не нужно, подойдёт любая карта. После регистрации откроется страница ePoint для первого платежа, дальше платите раз в месяц по личной ссылке. За 2 дня до даты напомним.',
+      now: 'После регистрации откроется страница оплаты: переведите сумму на карту или банковским переводом и отправьте чек.', note: 'Одобрение банка не нужно. После регистрации откроется страница оплаты для первого платежа: переведите сумму на карту или банковским переводом и отправьте чек. Дальше платите раз в месяц по личной ссылке. За 2 дня до даты напомним.',
       ok: 'Согласен получать напоминания о датах оплаты в WhatsApp и Telegram.', need: 'Чтобы оформить рассрочку, отметьте согласие на напоминания.' } },
-  az: { payL: 'Ödəniş üsulu', now: 'Birdəfəlik', inst: 'Bank vasitəsilə hissə-hissə', nowSub: 'birdəfəlik ödəniş, endirim {d} AZN', instLong: '{m} ayadək hissə-hissə — ayda {x} AZN-dən', instShort: 'bank vasitəsilə hissə-hissə — məsələn, {x} AZN × 3 ay',
-    note: 'Qeydiyyatdan sonra seçdiyiniz məbləğ üçün ePoint ödəniş səhifəsi açılacaq. Hissə-hissə ödənişdə müddəti (24 aya qədər) bank səhifəsində seçirsiniz, onu bank təsdiqləyir.',
-    parts: 'Bank bir əməliyyatda 2 000 AZN-dən çox keçirmir, ona görə ödəniş {n} hissədə olacaq: {l} AZN. Hər ödənişdən sonra səhifə növbətisini özü açacaq.', partsInst: ' Hər ödəniş ayrıca hissə-hissə rəsmiləşdirilir.',
+  az: { payL: 'Ödəniş üsulu', now: 'Birdəfəlik', nowSub: 'birdəfəlik ödəniş, endirim {d} AZN',
+    note: 'Qeydiyyatdan sonra ödəniş səhifəsi açılacaq: məbləği karta və ya bank köçürməsi ilə ödəyin və çeki göndərin.',
     pk: { l: 'Nəyi ödəyirsiniz', o: [[0, 'Bir görüş, 1 saat'], [1, 'Aylıq paket: 4 seans + WhatsApp dəstəyi']] }, pkSub: '4 seans + WhatsApp dəstəyi (100 dəqiqəyədək)',
     mods: ['Ailə terapiyası · Modul 1 · Cütlük terapiyası', 'Ailə terapiyası · Modul 2 · Övlad-valideyn münasibətləri'],
     b: { rowL: 'Təlim {n}', prog: 'Proqram', hours: 'Saat', own: 'başqa', add: '+ Daha bir təlim əlavə edin', del: 'Silin', rate: 'saatı {r} AZN (iştirakçıya görə yox, saata görə), ən azı {m} saat', otherF: 'Sizin mövzu', sum: 'Təxmini qiymət', hint: 'Bir proqram — bir sətir: hər biri üçün öz saat sayı.' },
     tk: { inst: 'Hissə-hissə', from: 'ayda {x} AZN-dən', fix: '{x} AZN × {m} ay', term: 'Müddət', opt: '{m} ay — {t} AZN', same: 'Ödəniş sayı: {m}, hər biri {x} AZN. Birincisi — bu gün.', diff: 'İlk ödəniş bu gün — {f} AZN, sonra hər biri {x} AZN olmaqla {n} ödəniş.',
-      now: 'Qeydiyyatdan sonra seçdiyiniz məbləğ üçün ePoint ödəniş səhifəsi açılacaq.', note: 'Bankın təsdiqi lazım deyil, istənilən kartla ödəmək olar. Qeydiyyatdan sonra ilk ödəniş üçün ePoint səhifəsi açılacaq, sonra ayda bir dəfə şəxsi keçidinizlə ödəyəcəksiniz. Ödəniş tarixindən 2 gün əvvəl xatırladacağıq.',
+      now: 'Qeydiyyatdan sonra ödəniş səhifəsi açılacaq: məbləği karta və ya bank köçürməsi ilə ödəyin və çeki göndərin.', note: 'Bankın təsdiqi lazım deyil. Qeydiyyatdan sonra ilk ödəniş üçün səhifə açılacaq: məbləği karta və ya bank köçürməsi ilə ödəyin və çeki göndərin. Sonra ayda bir dəfə şəxsi keçidinizlə ödəyəcəksiniz. Ödəniş tarixindən 2 gün əvvəl xatırladacağıq.',
       ok: 'Ödəniş tarixləri barədə WhatsApp və Telegram vasitəsilə xatırlatma almağa razıyam.', need: 'Hissə-hissə ödəniş üçün xatırlatmalara razılığınızı qeyd edin.' } },
-  en: { payL: 'Payment', now: 'At once', inst: 'In instalments via the bank', nowSub: 'paid at once, you save {d} AZN', instLong: 'in instalments for up to {m} months — from {x} AZN a month', instShort: 'in instalments via the bank — e.g. {x} AZN × 3 months',
-    note: 'After you register, the ePoint payment page opens for the amount you chose. For instalments you choose the term (up to 24 months) on the bank page; the bank approves it.',
-    parts: 'The bank processes no more than 2,000 AZN per operation, so the payment will go in {n} parts: {l} AZN. After each payment the page opens the next one by itself.', partsInst: ' Each part is set up as instalments separately.',
+  en: { payL: 'Payment', now: 'At once', nowSub: 'paid at once, you save {d} AZN',
+    note: 'After you register, the payment page opens: pay by transfer to our card or bank account and send the receipt.',
     pk: { l: 'What you pay for', o: [[0, 'One session, 1 hour'], [1, 'Monthly package: 4 sessions + WhatsApp support']] }, pkSub: '4 sessions + WhatsApp support (up to 100 minutes)',
     mods: ['Family therapy · Module 1 · Couple therapy', 'Family therapy · Module 2 · Child and parents'],
     b: { rowL: 'Training {n}', prog: 'Programme', hours: 'Hours', own: 'other', add: '+ Add another training', del: 'Remove', rate: '{r} AZN per hour (per hour, not per person), at least {m} hours', otherF: 'Your topic', sum: 'Estimated cost', hint: 'One programme per line, each with its own number of hours.' },
     tk: { inst: 'In instalments', from: 'from {x} AZN a month', fix: '{x} AZN × {m} months', term: 'Term', opt: '{m} months — {t} AZN', same: '{m} payments of {x} AZN. The first one is today.', diff: 'The first payment today is {f} AZN, then {n} payments of {x} AZN.',
-      now: 'After you register, the ePoint payment page opens for the amount you chose.', note: 'No bank approval is needed and any card will do. After you register, the ePoint page opens for the first payment; after that you pay once a month using your personal link. We will remind you 2 days before each date.',
+      now: 'After you register, the payment page opens: pay by transfer to our card or bank account and send the receipt.', note: 'No bank approval is needed. After you register, the page for the first payment opens: pay by transfer to our card or bank account and send the receipt. After that you pay once a month using your personal link. We will remind you 2 days before each date.',
       ok: 'I agree to receive payment date reminders in WhatsApp and Telegram.', need: 'To pay in instalments, please tick your consent to reminders.' } },
 };
 /* ДОГОВОР И ПЕРЕВОД НА КАРТУ ИЛИ СЧЁТ — у всех клиентов на всех языках (слово Кенана 26.12.2026, вечер). Две галочки, договор в PDF с данными клиента,
-   выбор «ePoint» или перевод. Всё решает сервер (/api/sened/options, sened_routes.py): режим не live или нет ответа — форма прежняя. */
+   оплата только переводом. Всё решает сервер (/api/sened/options, sened_routes.py): режим не live или нет ответа — форма прежняя. */
 /* ПОЛЯ ЗАЯВКИ (слово Кенана 26.12.2026): ДПО (общая и клиническая) — диплом о высшем образовании и удостоверение обязательны; практикум, курсы и
    индивидуальные занятия — только удостоверение; консультация — только имя, фамилия, телефон. E-mail можно не писать. */
 const FT = {
@@ -68,17 +64,11 @@ const mailOk = v => { const t = String(v || '').trim(); return !t || /^[^\s@]+@[
 const docs = {};                                                                                      /* выбранные файлы: раньше терялись при любом нажатии в форме */
 const SNT = {
   az: { d: 'Fərdi məlumatlarımın işlənməsinə razıyam.', dl: 'Razılığın mətni', c: 'Müqavilənin şərtlərini oxudum və qəbul edirəm.', cl: 'Müqaviləni aç (PDF)', need: 'Davam etmək üçün hər iki razılığı qeyd edin.', wait: 'Yuxarıdakı xanaları doldurun: müqavilə sizin adınıza hazırlanacaq.', back: 'Ödəniş səhifənizə qayıt',
-    fill: 'Müqavilə sizin adınıza hazırlanır: əvvəlcə adınızı, soyadınızı və telefonunuzu yazın.', ml: 'Necə ödəyirsiniz', o: [['epoint', 'Kartla saytda (ePoint)'], ['card', 'Karta və ya hesaba köçürmə']],
-    note: 'Qeydiyyatdan sonra “RAGİMOFF” MMC-nin köçürmə rekvizitləri olan səhifə açılacaq. Köçürmə edin və çeki göndərin.',
-    noteI: 'Qeydiyyatdan sonra birinci ödəniş üçün “RAGİMOFF” MMC-nin köçürmə rekvizitləri olan səhifə açılacaq. Köçürmə edin və çeki göndərin. Sonra ayda bir dəfə şəxsi keçidinizlə ödəyəcəksiniz.' },
+    fill: 'Müqavilə sizin adınıza hazırlanır: əvvəlcə adınızı, soyadınızı və telefonunuzu yazın.' },
   ru: { d: 'Согласен(на) на обработку моих персональных данных.', dl: 'Текст согласия (на азербайджанском)', c: 'Прочитал(а) условия договора и принимаю их.', cl: 'Открыть договор (PDF, на азербайджанском)', need: 'Чтобы продолжить, отметьте оба согласия.', wait: 'Заполните поля выше: договор будет составлен на ваше имя.', back: 'Вернуться на вашу страницу оплаты',
-    fill: 'Договор составляется на ваше имя: сначала напишите имя, фамилию и телефон.', ml: 'Как вы платите', o: [['epoint', 'Картой на сайте (ePoint)'], ['card', 'Переводом на карту или счёт']],
-    note: 'После записи откроется страница с реквизитами RAGİMOFF MMC для перевода в манатах. Переведите сумму и отправьте чек.',
-    noteI: 'После записи откроется страница с реквизитами RAGİMOFF MMC для первого платежа в манатах. Переведите сумму и отправьте чек. Дальше платите раз в месяц по личной ссылке.' },
+    fill: 'Договор составляется на ваше имя: сначала напишите имя, фамилию и телефон.' },
   en: { d: 'I agree to the processing of my personal data.', dl: 'Consent text (in Azerbaijani)', c: 'I have read the contract terms and accept them.', cl: 'Open the contract (PDF, in Azerbaijani)', need: 'To continue, tick both boxes.', wait: 'Fill in the fields above: the contract will be made out in your name.', back: 'Back to your payment page',
-    fill: 'The contract is made out in your name: first enter your first name, last name and phone.', ml: 'How you pay', o: [['epoint', 'By card on the site (ePoint)'], ['card', 'By transfer to our card or account']],
-    note: 'After you register, a page opens with the RAGİMOFF MMC details for a transfer in manats. Transfer the amount and send the receipt.',
-    noteI: 'After you register, a page opens with the RAGİMOFF MMC details for the first payment in manats. Transfer the amount and send the receipt. After that you pay once a month using your personal link.' },
+    fill: 'The contract is made out in your name: first enter your first name, last name and phone.' },
 };
 const sn = () => SNT[lang] || SNT.az;
 const snNo = Array.from(crypto.getRandomValues(new Uint8Array(3)), x => x.toString(16).padStart(2, '0')).join('').toUpperCase();   /* один номер у скачанного и у принятого договора */
@@ -86,18 +76,15 @@ let snSrv = null;                                                               
 let snAsked = false;
 function snAsk() { if (snAsked) return; snAsked = true; fetch(API + '/api/sened/options').then(x => x.json()).then(d => { if (d && d.ok && d.mode === 'live') { snSrv = d; if (box) draw(keep()); } }, () => { snAsked = false; }); }
 const snOn = () => !!snSrv && st.kind !== 'b2b';
-const snCard = () => snOn() && snSrv.card && !(st.kind === 'edu' && st.pay === 'installment' && !tk());   /* своя рассрочка — тоже переводом; рассрочка банка — нет */
 /* всё ли вписано: до этого договор и согласия не показываем (слово Кенана 26.12.2026) */
 function ready() { const g = n => { const i = box && box.querySelector(`[name="${n}"]`); return i ? i.value : ''; };
   return nameOk(g('fname')) && nameOk(g('lname')) && !!phoneFull(g('phone')) && (!needId() || !!docs.idcard) && (!needDip() || !!docs.diploma); }
 let wasReady = false;
 function snSync() { if (!snOn()) return; const r = ready(); if (r !== wasReady) sideOnly(); }
-const snPay = () => snCard() && st.pm === 'card' ? 'card' : 'epoint';
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k]);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const parts = t => { const n = Math.max(1, Math.ceil(t / EP_MAX)), b = Math.floor(t / n), a = Array(n).fill(b); a[n - 1] += t - b * n; return a; };   /* как _training_parts на сервере */
-const st = { kind: 'consult', who: 'kenan', fmt: 'online', topic: 0, prog: 0, hours: 20, enu: 'first', pk: 0, pay: 'prepay', months: 12, ok: false, pm: 'epoint', okD: false, okC: false, goal: 0, count: 1, blang: 0, place: 0, fmod: 2,
+const st = { kind: 'consult', who: 'kenan', fmt: 'online', topic: 0, prog: 0, hours: 20, enu: 'first', pk: 0, pay: 'prepay', months: 12, ok: false, okD: false, okC: false, goal: 0, count: 1, blang: 0, place: 0, fmod: 2,
   rows: [{ t: 0, h: 6 }] };
 let T = null, lang = 'ru', box = null;
 const LL = () => L3[lang] || L3.ru;
@@ -123,16 +110,16 @@ function tkLoad() { if (st.kind !== 'edu' || progCode() in tkSrv) return; const 
 
 /* что именно будет оплачено: сумма, подписи, части платежа */
 function price() {
+  if (st.kind === 'edu' && st.pay === 'installment' && !tk()) st.pay = 'prepay';                      /* рассрочки банка больше нет: она шла через ePoint */
   const r = T.reg, L = LL(), who = st.who === 'both' ? 'both' : 'one';
   if (st.kind === 'consult' && st.topic === ENU) return { total: ENU_P[st.enu], sub: r.enu.sub[st.enu] };
   if (st.kind === 'consult' && st.pk === 1 && who === 'one') return { total: PKG[st.fmt], sub: L.pkSub };
   if (st.kind === 'consult') return { total: RATE[who][st.fmt], sub: r.perHour };
   if (st.kind === 'ind') return { total: RATE[who][st.fmt] * st.hours, sub: st.hours + ' × ' + RATE[who][st.fmt] + ' AZN' };
-  if (st.kind === 'edu') { const [a, b] = PRICE_P[st.prog], long = st.prog < 3, own = tk();
+  if (st.kind === 'edu') { const [a] = PRICE_P[st.prog], own = tk();
     if (own && st.pay === 'installment') { const o = tkCur(own); return { total: o.total, own: o, sub: fill(o.first === o.monthly ? L.tk.same : L.tk.diff, { m: o.months, n: o.months - 1, x: money(o.monthly), f: money(o.first) }), note: L.tk.note }; }
     if (own) return { total: a, sub: fill(L.nowSub, { d: money(tkCur(own).total - a) }), note: L.tk.now };
-    if (st.pay === 'installment') return { total: b, inst: true, sub: long ? fill(L.instLong, { m: LONG_M, x: money(Math.round(b / LONG_M)) }) : fill(L.instShort, { x: money(Math.round(b / 3)) }), note: L.note };
-    return { total: a, sub: fill(L.nowSub, { d: money(b - a) }), note: L.note }; }
+    return { total: a, sub: '', note: L.note }; }
   if (st.kind === 'b2b') { const rt = CORP_RATE[corpPlace()]; return { total: st.rows.reduce((s, x) => s + Math.max(CORP_MIN, x.h) * rt, 0), sub: fill(L.b.rate, { r: rt, m: CORP_MIN }), b2b: true }; }
   return { total: 0, sub: '' };
 }
@@ -153,18 +140,17 @@ function html() {
   const who = row(r.who.l, chips('who', r.who.o, st.who)), fmt = row(r.fmt.l, chips('fmt', r.fmt.o, st.fmt));
   let body = '';
   if (k === 'consult') body = row(r.topic, chips('topic', topics, st.topic)) + (st.topic === ENU ? row(r.enu.l, chips('enu', r.enu.o, st.enu)) : who + fmt + (st.who === 'both' ? '' : row(L.pk.l, chips('pk', L.pk.o, st.pk)))) + (st.topic === topics.length - 1 ? field('other', r.f.other, 'text', 'maxlength="160"') : '');
-  if (k === 'edu') { const [a, b] = PRICE_P[st.prog], own = tk(), low = own && own[own.length - 1];
-    const inst = own ? L.tk.inst + ' — ' + fill(own.length > 1 ? L.tk.from : L.tk.fix, { x: money(low.monthly), m: low.months }) : L.inst + ' — ' + money(b) + ' AZN';
+  if (k === 'edu') { const [a] = PRICE_P[st.prog], own = tk(), low = own && own[own.length - 1];
+    const inst = own && L.tk.inst + ' — ' + fill(own.length > 1 ? L.tk.from : L.tk.fix, { x: money(low.monthly), m: low.months });
     const terms = own && st.pay === 'installment' ? row(L.tk.term, chips('months', own.map(o => [o.months, fill(L.tk.opt, { m: o.months, t: money(o.total) })]), tkCur(own).months))
       + `<label class="reg__ok"><input type="checkbox" data-tkok${st.ok ? ' checked' : ''}><span>${esc(L.tk.ok)}</span></label>` : '';
-    body = row(r.prog, chips('prog', progOpts(), progCur())) + row(L.payL, chips('pay', [['prepay', L.now + ' — ' + money(a) + ' AZN'], ['installment', inst]], st.pay)) + terms + files(); }
+    body = row(r.prog, chips('prog', progOpts(), progCur())) + row(L.payL, chips('pay', [['prepay', L.now + ' — ' + money(a) + ' AZN']].concat(inst ? [['installment', inst]] : []), st.pay)) + terms + files(); }
   if (k === 'ind') body = who + fmt + row(r.hours.l, `<div class="step"><button type="button" class="step__b" data-step="-5" aria-label="−5">−</button><output class="step__v">${st.hours}</output><button type="button" class="step__b" data-step="5" aria-label="+5">+</button><span class="step__h">${esc(r.hours.min)}</span></div>`) + files();
   if (k === 'b2b') body = field('company', r.f.company, 'text', 'autocomplete="organization" maxlength="120"') + b2bRows()
     + row(r.b2b.place.l, chips('place', r.b2b.place.o, st.place)) + row(r.b2b.goal.l, chips('goal', r.b2b.goal.o, st.goal)) + row(r.b2b.count.l, chips('count', r.b2b.count.o, st.count)) + row(r.b2b.lang.l, chips('blang', r.b2b.lang.o, st.blang));
   const who3 = `<div class="reg__me">${needId() ? `<p class="reg__hint">${esc(ft().asId)}</p>` : ''}${field('fname', r.f.fname, 'text', 'autocomplete="given-name" maxlength="60"')}${field('lname', r.f.lname, 'text', 'autocomplete="family-name" maxlength="60"')}${field('phone', r.f.phone, 'tel', 'autocomplete="tel" inputmode="tel" value="+994 " maxlength="24"')}${k === 'b2b' ? '' : field('email', ft().email, 'email', 'autocomplete="email" inputmode="email" maxlength="120"')}</div>`;
-  const pp = parts(pr.total), split = !pr.b2b && !pr.own && pp.length > 1 ? `<p class="reg__parts">${esc(fill(L.parts, { n: pp.length, l: pp.map(money).join(' + ') }) + (pr.inst ? L.partsInst : ''))}</p>` : '';
-  const side = `<aside class="reg__side"><p class="reg__pl">${esc(pr.b2b ? L.b.sum : r.price)}</p><p class="reg__p">${esc(money(pr.total) + ' AZN')}</p><p class="reg__ps">${esc(pr.sub)}</p>${split}${pr.b2b ? `<p class="reg__pl">${esc(r.b2b.free)}</p>` : ''}
-    ${snCard() ? row(sn().ml, chips('pm', sn().o, st.pm)) : ''}<p class="reg__note">${esc(k === 'b2b' ? r.noteB2b : snPay() === 'card' ? (pr.own ? sn().noteI : sn().note) : (pr.note || T.cons.note))}</p>${snOn() ? snBoxes() : ''}<button type="submit" class="btn reg__go">${esc(r.send[k])}</button><p class="reg__msg" role="status" hidden></p></aside>`;
+  const side = `<aside class="reg__side"><p class="reg__pl">${esc(pr.b2b ? L.b.sum : r.price)}</p><p class="reg__p">${esc(money(pr.total) + ' AZN')}</p><p class="reg__ps">${esc(pr.sub)}</p>${pr.b2b ? `<p class="reg__pl">${esc(r.b2b.free)}</p>` : ''}
+    <p class="reg__note">${esc(k === 'b2b' ? r.noteB2b : (pr.note || LL().note))}</p>${snOn() ? snBoxes() : ''}<button type="submit" class="btn reg__go">${esc(r.send[k])}</button><p class="reg__msg" role="status" hidden></p></aside>`;
   let kart = ''; try { kart = snOn() && localStorage.getItem('rgm_kart') || ''; } catch (e) {}
   const back = /^\/kart\/[\w-]{20,40}$/.test(kart) ? `<p class="reg__back"><a href="${API + kart}">${esc(sn().back)}</a></p>` : '';
   return `${head}${back}<form class="reg__f" novalidate><div class="reg__main">${body}${who3}</div>${side}</form>`;
@@ -223,7 +209,7 @@ async function submit(form) {
   let service = '', note = '', extra = {};
   if (k === 'consult') { const en = st.topic === ENU, pk = !en && st.pk === 1 && st.who !== 'both'; service = en ? 'consult|kenan|enurez-' + st.enu : `consult|${st.who}|${st.fmt}` + (pk ? '|paket' : ''); const tp = st.topic < T.cons.t.length ? T.cons.t[st.topic][0] : r.topicOther + ': ' + g('other');
     note = (en ? [lab(r.who.o, 'kenan'), tp, lab(r.enu.o, st.enu)] : [lab(r.who.o, st.who), lab(r.fmt.o, st.fmt), tp].concat(pk ? [lab(LL().pk.o, 1)] : [])).concat([pr.total + ' AZN']).join(' · '); }
-  if (k === 'edu') { service = progCode(); note = [progName(), (pr.own ? LL().tk.inst + ', ' + fill(LL().tk.opt, { m: pr.own.months, t: pr.total }) + ', ' + pr.sub : (st.pay === 'installment' ? LL().inst : LL().now) + ' — ' + pr.total + ' AZN')].join(' · '); }
+  if (k === 'edu') { service = progCode(); note = [progName(), (pr.own ? LL().tk.inst + ', ' + fill(LL().tk.opt, { m: pr.own.months, t: pr.total }) + ', ' + pr.sub : LL().now + ' — ' + pr.total + ' AZN')].join(' · '); }
   if (k === 'ind') { const rate = RATE[st.who === 'both' ? 'both' : 'one'][st.fmt]; service = `individual|${st.who}|${st.fmt}|${st.hours}`; note = [lab(r.who.o, st.who), lab(r.fmt.o, st.fmt), `${st.hours} × ${rate} = ${st.hours * rate} AZN`].join(' · '); }
   if (k === 'b2b') { service = 'b2b|' + corpPlace();
     const items = st.rows.map((x, i) => ({ title: x.t === all.length - 1 ? all[x.t] + ': ' + g('bother' + i).trim() : all[x.t], hours: Math.max(CORP_MIN, x.h) }));
@@ -242,7 +228,7 @@ async function submit(form) {
   /* сумма выбрана в форме; сервер считает её сам по коду — расхождение значит устаревшую страницу: не платить вслепую */
   if (snOn()) {   /* договор и согласия сохраняются в папке заявки до оплаты; при переводе сервер отдаёт личную страницу с реквизитами */
     btn.disabled = true;
-    const a = await fetch(API + '/api/sened/accept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(snBody(), { lang, folder: reg.folder || '', pay: snPay(), contract: st.okC, data: st.okD })) }).then(x => x.json(), () => null).catch(() => null);
+    const a = await fetch(API + '/api/sened/accept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(snBody(), { lang, folder: reg.folder || '', pay: 'card', contract: st.okC, data: st.okD })) }).then(x => x.json(), () => null).catch(() => null);
     btn.disabled = false;
     if (!a || !a.ok) { say(r.err, true, true); return; }
     if (a.url) { dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'pay', x: 'pay:card' } })); try { localStorage.setItem('rgm_kart', a.url); } catch (e) {} location.href = API + a.url; return; }
@@ -250,12 +236,12 @@ async function submit(form) {
   if (pr.own) {
     btn.disabled = true;
     fetch(API + '/api/taksit/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ folder: reg.folder || '', program: service, months: pr.own.months, lang, consent: true }) }).then(x => x.json())
-      .then(d => { if (d && d.ok && d.redirect_url) { dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'pay', x: 'pay:training' } })); location.href = d.redirect_url; return; } if (d && d.plan) { location.href = d.plan; return; } throw new Error('taksit'); })   /* план есть, ePoint не ответил: на личной странице та же кнопка оплаты */
+      .then(d => { if (d && d.ok && d.redirect_url) { dispatchEvent(new CustomEvent('rgm:stat', { detail: { t: 'pay', x: 'pay:training' } })); location.href = d.redirect_url; return; } if (d && d.plan) { location.href = d.plan; return; } throw new Error('taksit'); })   /* на личной странице та же кнопка оплаты */
       .catch(() => { btn.disabled = false; say(r.err, true, true); });
     return;
   }
-  const mode = k === 'edu' ? st.pay : 'prepay', srv = mode === 'installment' ? reg.prices.full : reg.prices.prepay;
-  if (+srv !== +pr.total) { say(r.err, true, true); return; }
+  const mode = 'prepay';
+  if (+reg.prices.prepay !== +pr.total) { say(r.err, true, true); return; }
   try { localStorage.setItem('rgm_pay_lang', lang); } catch (e) {}
   btn.disabled = true;
   const data = { name: payload.fname + ' ' + payload.lname, phone: payload.phone, program: service, folder: reg.folder || '', lang, mode };
