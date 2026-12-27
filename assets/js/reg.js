@@ -2,7 +2,7 @@
    Отправка: заявка на api.ragimoff.org/api/training-reg, затем своя страница оплаты: перевод на карту или счёт и чек боту (без ePoint — слово Кенана 27.12.2026).
    Слово Кенана 10.12.2026: опция, которая сформирована на форме, она же и уходит на оплату; цифры сайта и ePoint совпадают;
    два модуля семейной терапии — отдельные программы; корпоративный тренинг — у каждой программы свои часы (минимум 6), цена видна. */
-import { phoneFull, PHONE_HINT } from './phone.js?v=12271235';
+import { phoneFull, PHONE_HINT } from './phone.js?v=12280238';
 const API = 'https://api.ragimoff.org';
 const WA = 'https://wa.me/994702200376';
 const RATE = { one: { online: 100, offline: 150 }, both: { online: 150, offline: 200 } };          /* AZN за час, слово владельца 08.11 */

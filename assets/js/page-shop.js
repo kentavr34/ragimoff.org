@@ -1,14 +1,14 @@
 /* test/11 — прототип книжного магазина (shop.html) и страницы книги (book.html?b=<id>).
    Каталог — data/shop/index.<lang>.json (собирает _tools/build_shop.py из действующего магазина /books/, который не меняется).
    Чтение и заказ ведут в действующий магазин: корзина и оплата остаются там. Рама — chrome.js, стили — site.css (раздел SHP). */
-import { initChrome, esc, ARR } from './chrome.js?v=12271235';
+import { initChrome, esc, ARR } from './chrome.js?v=12280238';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11131215', kind = document.body.dataset.kind, cache = {};
 const bid = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))).get('b') || '';
-import { ORD } from './shop-order.js?v=12271235';
-import { fixImg } from './blocks.js?v=12271235';
-import { cartRead, cartAdd } from './cart.js?v=12271235';
+import { ORD } from './shop-order.js?v=12280238';
+import { fixImg } from './blocks.js?v=12280238';
+import { cartRead, cartAdd } from './cart.js?v=12280238';
 let turn = 0, filter = (location.hash || '').replace('#', '') || 'all';          /* shop.html#freud — каталог сразу на нужном авторе */
 
 async function load(lang) {
@@ -45,7 +45,7 @@ const AMZB_T = { az: 'Amazon-da alın', ru: 'Купить на Amazon', en: 'Get
 const amzBuy = (it, lang) => AMZ[it.id] && it.id !== 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="https://www.amazon.com/dp/${AMZ[it.id]}" target="_blank" rel="noopener">${esc(AMZB_T[lang] || AMZB_T.en)} ↗</a></p>` : '';
 /* 01.12.2026 (мост №255 от pr): у учебника на EN — второе Kindle-издание, DSM-5-TR (ASIN B0H4DVYLDZ). */
 const AMZ_DSM = { 'klinik-psixiatriya': 'B0H4DVYLDZ' };
-const amzDsm = (it, lang) => AMZ_DSM[it.id] && lang === 'en' ? `<p class="shp__amz"><a href="https://www.amazon.com/dp/${AMZ_DSM[it.id]}" target="_blank" rel="noopener">DSM-5-TR edition on Amazon Kindle ↗</a></p>` : '';
+const amzDsm = (it, lang) => AMZ_DSM[it.id] && lang === 'en' ? `<p class="shp__amz"><a href="https://www.amazon.com/dp/${AMZ_DSM[it.id]}" target="_blank" rel="noopener">Edition with DSM-5-TR codes on Amazon Kindle ↗</a></p>` : '';
 const amz = (it, lang) => AMZ[it.id] ? `${amzBuy(it, lang)}<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>${amzDsm(it, lang)}` : '';
 /* 30.11.2026 (мост №64 от pr): у учебника — открытая глава на сайте (/cp/read/, английский текст Kindle-издания) и покупка
    на Amazon через короткий адрес со счётчиком переходов (/cp/?s=book — метка источника «страница книги»). */
@@ -62,7 +62,7 @@ const amzBox = it => `<div class="shp__amzbox"><p class="shp__amzlead">The Engli
 const amzSample = (it, lang) => AMZ[it.id] ? `<p class="shp__amz"><a href="https://read.amazon.com/sample/${AMZ[it.id]}?clientId=share" target="_blank" rel="noopener">${esc(AMZ_T[lang] || AMZ_T.en)} ↗</a></p>${amzDsm(it, lang)}` : '';
 const actsEn = (it, lang) => acts(Object.assign({}, it, { read: false, closed: false }), lang);
 /* 22.12.2026 (pr №2285): двухтомники учебника (ICD-11 и DSM-5-TR, т. I и т. II) — после основного блока; однотомник первым. */
-const VOLS_CP = `<div class="shp__amzbox shp__vols"><p class="shp__amzlead">Also available as a two-volume edition (Kindle $24.99 · hardcover $49.99 per volume):</p><ul class="shp__feat"><li>ICD-11 edition — Volume I: <a href="/go/cp-icd-v1?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-icd-v1?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>ICD-11 edition — Volume II: <a href="/go/cp-icd-v2?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-icd-v2?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>DSM-5-TR edition — Volume I: <a href="/go/cp-dsm-v1?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-dsm-v1?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>DSM-5-TR edition — Volume II: <a href="/go/cp-dsm-v2?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-dsm-v2?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li></ul></div>`;
+const VOLS_CP = `<div class="shp__amzbox shp__vols"><p class="shp__amzlead">Also available as a two-volume edition (Kindle $24.99 · hardcover $49.99 per volume):</p><ul class="shp__feat"><li>ICD-11 edition — Volume I: <a href="/go/cp-icd-v1?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-icd-v1?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>ICD-11 edition — Volume II: <a href="/go/cp-icd-v2?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-icd-v2?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>Edition with DSM-5-TR codes — Volume I: <a href="/go/cp-dsm-v1?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-dsm-v1?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li><li>Edition with DSM-5-TR codes — Volume II: <a href="/go/cp-dsm-v2?s=book-2vol&amp;f=kindle" target="_blank" rel="noopener">Kindle ↗</a> · <a href="/go/cp-dsm-v2?s=book-2vol" target="_blank" rel="noopener">Hardcover ↗</a></li></ul></div>`;
 const btns = (it, d, lang) => amzEn(it, lang)
   ? `<div class="shp__btns">${amzBox(it)}${it.id === 'klinik-psixiatriya' ? VOLS_CP : ''}${actsEn(it, lang)}${it.id === 'klinik-psixiatriya' ? `<p class="shp__amz"><a href="/cp/read/">${esc(CPX.en[0])} →</a></p>` : ''}${amzSample(it, lang)}<p class="shp__cart"></p></div>`
   : `<div class="shp__btns">${it.read || it.closed ? '' : `<span class="shp__soon">${esc(d.u.soon)}</span>`}${acts(it, lang)}${cpx(it, lang)}${amz(it, lang)}<p class="shp__cart"></p></div>`;
