@@ -3,7 +3,7 @@
    Страницы, стили и сценарии: сначала сеть (всегда свежая версия), без сети — сохранённая копия. Остальные файлы (шрифты,
    картинки, главы книг, данные): сразу из памяти, в фоне обновляются. Заявки и оплата (api.ragimoff.org, POST, /payment/) — никогда.
    Копии прежнего сайта (rgm-v1…v4) при первом запуске стираются. */
-var V = 'rgm-v6';   /* 20.12.2026: v6 — стереть у всех старые копии глав книг (Кенан видел старый текст «Klinik Psixiatriya») */
+var V = 'rgm-v7';   /* 20.12.2026: v6 — стереть у всех старые копии глав книг (Кенан видел старый текст «Klinik Psixiatriya») ; 28.12.2026: v7 — стереть сохранённые турецкие главы (договор) */
 var PAGES = V + '-pages', FILES = V + '-files';
 var MAX_PAGES = 400, MAX_FILES = 2500;
 var OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAGIMOFF</title>' +
