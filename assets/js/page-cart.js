@@ -4,10 +4,10 @@
    → две галочки и договор PDF → своя страница оплаты: перевод на карту или счёт, чек в Telegram или WhatsApp
    (без ePoint и рассрочки банка — слово Кенана 27.12.2026). Адрес запроса прежний, /api/billing/epoint/create: сервер сам ведёт на страницу перевода; сумму считает он.
    Книги Фрейда продаются только на азербайджанском; книги Кенана и Самиры — на AZ, RU, EN (08.11.2026). */
-import { initChrome, esc, ARR } from './chrome.js?v=12281402';
-import { ORD } from './shop-order.js?v=12281402';
-import { cartRead, cartWrite } from './cart.js?v=12281402';
-import { phoneFull, PHONE_HINT } from './phone.js?v=12281402';
+import { initChrome, esc, ARR } from './chrome.js?v=12281535';
+import { ORD } from './shop-order.js?v=12281535';
+import { cartRead, cartWrite } from './cart.js?v=12281535';
+import { phoneFull, PHONE_HINT } from './phone.js?v=12281535';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const API = 'https://api.ragimoff.org', PAY_API = API + '/api/billing/epoint/create';
