@@ -1,12 +1,12 @@
 /* test/11 — общая «рама» внутренних страниц: шапка, меню, тема, язык, соцсети, подвал. Тексты — из content.js, стили — из site.css.
    Страница передаёт onRender(t, L, lang): он вызывается при загрузке и при каждой смене языка. */
-import { initTop } from './totop.js?v=12281535';
-import { T, LINKS3 as LINKS } from './content.js?v=12281535';
-import { PROGRAMS } from './programs.js?v=12281535';
-import { initStats } from './stats.js?v=12281535';
-import { initApp } from './app.js?v=12281535';
-import { initSeo, switchLang } from './seo.js?v=12281535';
-import { initCartIcon } from './cart.js?v=12281535';
+import { initTop } from './totop.js?v=12282217';
+import { T, LINKS3 as LINKS } from './content.js?v=12282217';
+import { PROGRAMS } from './programs.js?v=12282217';
+import { initStats } from './stats.js?v=12282217';
+import { initApp } from './app.js?v=12282217';
+import { initSeo, switchLang } from './seo.js?v=12282217';
+import { initCartIcon } from './cart.js?v=12282217';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,7 +24,7 @@ export function initChrome({ home = 'index.html', onRender }) {
     document.documentElement.lang = lang;
     const groups = [
       /* 29.11.2026 (слово Кенана): первый раздел — «О нас»: специалисты, блог, контакты; «Перевод» из меню убран */
-      { k: 'about', href: home + '#spec', sub: t.spec.p.map((p, i) => [L.spec[i], p.n]).concat([[L.blogAll || 'blog.html', t.nav.blog], [L.contact, t.nav.contact]]) },
+      { k: 'about', href: home + '#spec', sub: t.spec.p.map((p, i) => [L.spec[i], p.n]).concat([['manifest.html', t.nav.manifest], [L.blogAll || 'blog.html', t.nav.blog], [L.contact, t.nav.contact]]) },
       { k: 'books', href: L.shop || home + '#books', sub: t.books.b.map((b, i) => [L.books[i], b.t]).concat(L.shop && t.books.allBooks ? [[L.shop, t.books.allBooks]] : []) },
       { k: 'edu', href: 'education.html', sub: PROGRAMS.order.map(s => [progUrl(s), PROGRAMS.items[s][lang].title]) },
       { k: 'cons', href: 'consult.html?c=index', sub: t.cons.t.map((x, i) => [L.cons[i], x[0]]) },

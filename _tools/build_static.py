@@ -77,6 +77,9 @@ DESC = {
     "education": {"az": "Psixoloqlar üçün təhsil: əlavə təhsil (DPO), psixoterapiya praktikumu və 3 aylıq təlimlər — 2027-ci ilin təqvimi, başlanğıc və son tarixləri, sənədlər, qiymətlər.",
                   "ru": "Обучение психологов: ДПО, практикум по психотерапии и трёхмесячные тренинги — расписание на 2027 год, даты начала и конца, документы, стоимость.",
                   "en": "Training for psychologists: CPD, a psychotherapy practicum and three-month courses — the 2027 schedule, start and end dates, documents and prices."},
+    "manifest": {"az": "Psixoterapevtin yaradıcılıq manifesti: Kənan Ragimoff dərslikləri və kitabları nə üçün yazır, elmi müstəqillik və həmkarlara dəvət.",
+                 "ru": "Творческий манифест психотерапевта: почему Кенан Рагимов пишет учебники и книги, научная независимость и приглашение коллегам.",
+                 "en": "A psychotherapist’s manifesto: why Kenan Ragimoff writes textbooks and books, academic independence, and an invitation to colleagues."},
     "contact": {"az": "Doctor Ragimoff ilə əlaqə: konsultasiyaya yazılış, təhsil və təlimlər haqqında suallar — telefon, WhatsApp, ünvan (Bakı).",
                 "ru": "Контакты Doctor Ragimoff: запись на консультацию, вопросы об обучении и тренингах — телефон, WhatsApp, адрес в Баку.",
                 "en": "Contact Doctor Ragimoff: book a consultation, ask about training and courses — phone, WhatsApp, address in Baku."},
@@ -124,7 +127,7 @@ def static_href(h, lang):
         return None if m.group(2) else "/%s/%s" % (lang, hs)
     if page == "shop":          # 09.12.2026 (слово Кенана): магазин живёт по адресу books; shop — переадресация
         return None if m.group(2) else P("books")
-    if page in ("blog", "contact", "corporate", "test", "education"):
+    if page in ("blog", "contact", "manifest", "corporate", "test", "education"):
         return None if m.group(2) else P(page)
     if page == "program":
         return P("program-" + (q.get("p") or "general"))
@@ -160,7 +163,7 @@ progs = re.findall(r"'([\w-]+)'", re.search(r"order:\s*\[([^\]]*)\]", io.open("a
 
 def page_list():
     out = []   # (url шаблона, slug снимка, тип, [языки])
-    for u, s in (("index.html", "index"), ("shop.html", "books"), ("blog.html", "blog"), ("contact.html", "contact"), ("corporate.html", "corporate"), ("education.html", "education"),
+    for u, s in (("index.html", "index"), ("shop.html", "books"), ("blog.html", "blog"), ("contact.html", "contact"), ("manifest.html", "manifest"), ("corporate.html", "corporate"), ("education.html", "education"),
                  ("test.html", "test"), ("consult.html?c=index", "consult")):
         out.append((u, s, "shop" if s == "books" else s, LANGS))
     out += [("program.html?p=" + p, "program-" + p, "program", LANGS) for p in progs]

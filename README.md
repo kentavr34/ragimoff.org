@@ -58,7 +58,7 @@ test/11/
 ```
 specialist.html?s=kenan|samira   специалисты          data/spec/<slug>.<lang>.json
 consult.html?c=<slug>            консультации (7)     data/cons/<slug>.<lang>.json
-contact.html · corporate.html · law.html              data/page/<slug>.<lang>.json
+contact.html · corporate.html · manifest.html · law.html              data/page/<slug>.<lang>.json
 blog.html · article.html?a=<slug>   блог (37–38 статей на язык)   data/blog/<slug>.<lang>.json, index.<lang>.json
 program.html?p=<slug>            программы обучения   assets/js/programs.js
 ```

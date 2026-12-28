@@ -6,7 +6,7 @@ D = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(D)
 B = "https://ragimoff.org/"
 slugs = lambda sec: sorted(set(os.path.basename(f).split(".")[0] for f in glob.glob("data/%s/*.json" % sec)))
-u = ["", "shop.html", "blog.html", "contact.html", "corporate.html", "test.html"]
+u = ["", "shop.html", "blog.html", "contact.html", "manifest.html", "corporate.html", "test.html"]
 m = re.search(r"order:\s*\[([^\]]*)\]", io.open("assets/js/programs.js", encoding="utf-8").read())
 u += ["program.html?p=" + s for s in re.findall(r"'([\w-]+)'", m.group(1))]
 u += ["specialist.html?s=" + s for s in slugs("spec")]

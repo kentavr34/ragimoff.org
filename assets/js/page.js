@@ -1,11 +1,11 @@
 /* test/11 — внутренняя страница из блоков: один сценарий на специалистов, консультации, контакты, тренинги, право, блог и статью.
    Вид страницы — <body data-kind="spec|cons|page|blog|post" data-slug="…">; данные — data/<папка>/<slug>.<lang>.json; рама — chrome.js; форма — reg.js. */
-import { initChrome, esc } from './chrome.js?v=12281535';
-import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12281535';
-import { regRender, regOpen } from './reg.js?v=12281535';
-import { CONS, CONS_TOPIC } from './content.js?v=12281535';
+import { initChrome, esc } from './chrome.js?v=12282217';
+import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12282217';
+import { regRender, regOpen } from './reg.js?v=12282217';
+import { CONS, CONS_TOPIC } from './content.js?v=12282217';
 
-const V = '12281535';
+const V = '12282217';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const kind = document.body.dataset.kind || 'page';
 const q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1)));
@@ -74,7 +74,7 @@ const page = initChrome({
     let other = '';
     if (kind === 'spec') other = `<span>${esc(u.other.spec)}</span>` + t.spec.p.map((p, i) => [i ? 'samira' : 'kenan', p.n]).filter(x => x[0] !== slug).map(x => `<a href="specialist.html?s=${x[0]}">${esc(x[1])}</a>`).join('');
     if (kind === 'cons') { const ci = await load('cons', 'index', lang); if (my !== turn) return; other = `<span>${esc(u.other.cons)}</span>` + (ci ? ci.items : []).filter(x => x.slug !== slug).map(x => `<a href="consult.html?c=${esc(x.slug)}">${esc(x.title)}</a>`).join(''); }
-    if (kind === 'page' || kind === 'blog' || kind === 'post') other = `<span>${esc(u.other.page)}</span>` + [['contact.html', u.pages.contact, 'contact'], ['corporate.html', u.pages.corporate, 'corporate'], [L.law, u.pages.law, 'law'], ['blog.html', t.nav.blog, 'index'], [L.tests, u.pages.tests, '']].filter(x => !(x[2] === slug && kind !== 'post')).map(x => `<a href="${x[0]}">${esc(x[1])}</a>`).join('');
+    if (kind === 'page' || kind === 'blog' || kind === 'post') other = `<span>${esc(u.other.page)}</span>` + [['manifest.html', t.nav.manifest, 'manifest'], ['contact.html', u.pages.contact, 'contact'], ['corporate.html', u.pages.corporate, 'corporate'], [L.law, u.pages.law, 'law'], ['blog.html', t.nav.blog, 'index'], [L.tests, u.pages.tests, '']].filter(x => !(x[2] === slug && kind !== 'post')).map(x => `<a href="${x[0]}">${esc(x[1])}</a>`).join('');
     $('#ppOther').innerHTML = other;
     /* форма уже настроена на эту страницу */
     const TOPIC = [['panik', 0], ['depressiya', 1], ['sosial-fobiya', 2], ['enurez', 3], ['aile', 4], ['yeniyetme', 4]];

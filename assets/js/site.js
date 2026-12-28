@@ -1,14 +1,14 @@
 /* test/11 — главная: отрисовка из content.js, герой на кадрах, лента программ, книги в объёме, мифы, меню. */
-import { initTop } from './totop.js?v=12281535';
-import { T, LINKS3 as LINKS } from './content.js?v=12281535';
-import { regRender, regOpen } from './reg.js?v=12281535';
-import { initLight } from './light.js?v=12281535';
-import { initStats } from './stats.js?v=12281535';
-import { initApp } from './app.js?v=12281535';
-import { initAlign } from './align.js?v=12281535';
-import { initSeo, switchLang } from './seo.js?v=12281535';
-import { initCartIcon } from './cart.js?v=12281535';
-import { EDU } from './cal.js?v=12281535';
+import { initTop } from './totop.js?v=12282217';
+import { T, LINKS3 as LINKS } from './content.js?v=12282217';
+import { regRender, regOpen } from './reg.js?v=12282217';
+import { initLight } from './light.js?v=12282217';
+import { initStats } from './stats.js?v=12282217';
+import { initApp } from './app.js?v=12282217';
+import { initAlign } from './align.js?v=12282217';
+import { initSeo, switchLang } from './seo.js?v=12282217';
+import { initCartIcon } from './cart.js?v=12282217';
+import { EDU } from './cal.js?v=12282217';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -32,7 +32,7 @@ function render() {
   /* меню: заголовки, под ними — подзаголовки (на телефоне по стрелке) */
   const groups = [
     /* 29.11.2026 (слово Кенана): первый раздел — «О нас»: специалисты, блог, контакты; «Перевод» из меню убран */
-    { k: 'about', href: '#spec', sub: t.spec.p.map((p, i) => [L.spec[i], p.n]).concat([[L.blogAll || 'blog.html', t.nav.blog], [L.contact, t.nav.contact]]) },
+    { k: 'about', href: '#spec', sub: t.spec.p.map((p, i) => [L.spec[i], p.n]).concat([['manifest.html', t.nav.manifest], [L.blogAll || 'blog.html', t.nav.blog], [L.contact, t.nav.contact]]) },
     { k: 'books', href: L.shop || '#books', sub: t.books.b.map((b, i) => [L.books[i], b.t]).concat(L.shop && t.books.allBooks ? [[L.shop, t.books.allBooks]] : []) },
     { k: 'edu', href: 'education.html', sub: t.edu.p.map((p, i) => [L.prog[i], p.t]).concat([[L.law, t.nav.law]]) },
     { k: 'cons', href: 'consult.html?c=index', sub: t.cons.t.map((x, i) => [L.cons[i], x[0]]) },
