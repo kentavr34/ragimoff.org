@@ -132,13 +132,13 @@ def hub(D):
         return (f'<a class="hb-t{" hb-main" if main else ""}" data-t="{slug}" href="/az/test/{slug}.html">\n'
                 f'<img src="/az/test/r/{slug}/_test.png" alt="" width="1200" height="630"{lazy}>\n'
                 f'<div class="hb-b"><h2>{e(D[slug]["book"])}</h2><p>{e(c["card"])}</p><span class="sc-btn">Testdən keçin</span></div></a>')
-    t = 'Sizdə hansı virus var? Kənan Rəhimovun kitabları əsasında pulsuz testlər'
+    t = 'Sizdə hansı virus var? Kənan Ragimoffun kitabları əsasında pulsuz testlər'
     s = head(t, 'Qeydiyyatsız üç pulsuz test: «Günahkarlıq virusu», «Feniks Erası» və «Cinnət pandemiyası». Nəticə son sualdan sonra dərhal görünür.',
              f'{ROOT}/az/test/r/guilt-virus/_test.png', f'{ROOT}/az/test/', f'{ROOT}/test/') + style + f'''
 </head>
 <body data-lang="az">
 <div class="sc-wrap">
-<div class="sc-topbar"><a href="/az/">ragimoff.org</a><span>Kənan Rəhimov</span></div>
+<div class="sc-topbar"><a href="/az/">ragimoff.org</a><span>Kənan Ragimoff</span></div>
 <h1 class="sc-title">Virus sizə nə qədər yoluxub?</h1>
 <p class="sc-sub">Pulsuz testlər, qeydiyyat yoxdur. Nəticə son sualdan sonra dərhal görünür.</p>
 

@@ -68,9 +68,9 @@ FACTS = jl("_tools/shop_facts.json") if os.path.exists("_tools/shop_facts.json")
 
 # ---------- описания: главные страницы — написаны вручную; книги — из сведений каталога
 DESC = {
-    "index": {"az": "Doctor Ragimoff — psixiatr-psixoterapevt Kənan Rəhimovun psixologiya məktəbi (Bakı): psixoterapiya və konsultasiyalar, psixoloq təhsili, təlimlər, kitablar, Freydin əsərləri Azərbaycan dilində.",
+    "index": {"az": "Doctor Ragimoff — psixiatr-psixoterapevt Kənan Ragimoffun psixologiya məktəbi (Bakı): psixoterapiya və konsultasiyalar, psixoloq təhsili, təlimlər, kitablar, Freydin əsərləri Azərbaycan dilində.",
               "ru": "Doctor Ragimoff — школа психологии психиатра-психотерапевта Кенана Рагимова (Баку): психотерапия и консультации, обучение психологов, тренинги, книги, Фрейд на азербайджанском.",
-              "en": "Doctor Ragimoff — the school of psychology of psychiatrist and psychotherapist Kenan Ragimov in Baku: psychotherapy, consultations, psychologist training, books, Freud in Azerbaijani."},
+              "en": "Doctor Ragimoff — the school of psychology of psychiatrist and psychotherapist Kenan Ragimoff in Baku: psychotherapy, consultations, psychologist training, books, Freud in Azerbaijani."},
     "blog": {"az": "Psixiatr və psixoterapevtin psixi sağlamlıq, münasibətlər və psixoterapiya haqqında məqalələri — Doctor Ragimoff bloqu.",
              "ru": "Статьи психиатра и психотерапевта о психическом здоровье, отношениях и психотерапии — блог Doctor Ragimoff.",
              "en": "Articles by a psychiatrist and psychotherapist on mental health, relationships and psychotherapy — the Doctor Ragimoff blog."},
@@ -187,11 +187,12 @@ def url_of(slug, lang):
 
 # ---------- разметка schema.org
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Doctor Ragimoff", "url": SITE + "/", "logo": SITE + "/assets/img/og/ragimoff.jpg"}
-KENAN = {"az": "Kənan Rəhimov", "ru": "Кенан Рагимов", "en": "Kenan Ragimov"}
+KENAN = {"az": "Kənan Ragimoff", "ru": "Кенан Рагимов", "en": "Kenan Ragimoff"}   # публичное имя — Ragimoff (слово Кенана 28.12.2026)
+KENAN_OLD = ["Kənan Rəhimov", "Kenan Ragimov"]   # прежние написания: только в разметке, для поиска
 
 
 def person(lang, desc="", img=""):
-    p = {"@type": "Person", "@id": SITE + "/#kenan", "name": KENAN[lang], "alternateName": [v for k, v in KENAN.items() if k != lang],
+    p = {"@type": "Person", "@id": SITE + "/#kenan", "name": KENAN[lang], "alternateName": [v for k, v in KENAN.items() if k != lang] + KENAN_OLD,
          "url": url_of("specialist-kenan", lang), "jobTitle": {"az": "Psixiatr, psixoterapevt", "ru": "Психиатр, психотерапевт", "en": "Psychiatrist, psychotherapist"}[lang],
          "worksFor": {"@id": SITE + "/#org"}, "address": {"@type": "PostalAddress", "addressLocality": "Bakı" if lang == "az" else ("Баку" if lang == "ru" else "Baku"), "addressCountry": "AZ"}}
     if desc:
@@ -486,7 +487,7 @@ def build_maps(pages, chapters):
 
 def build_llms():
     L = ["# Doctor Ragimoff — ragimoff.org", "",
-         "> Kənan Rəhimov (Kenan Ragimov, Кенан Рагимов) — psychiatrist and psychotherapist in Baku, Azerbaijan; school of psychology, consultations, "
+         "> Kənan Ragimoff (Kenan Ragimoff, Kənan Rəhimov, Кенан Рагимов) — psychiatrist and psychotherapist in Baku, Azerbaijan; school of psychology, consultations, "
          "training programs and books. Site languages: Azerbaijani (main), Russian, English. Every page exists at /az/, /ru/ and /en/.", ""]
     for lang, head in (("az", "Azərbaycan dilində"), ("ru", "На русском"), ("en", "In English")):
         it = ITEMS[lang]

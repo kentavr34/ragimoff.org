@@ -3,7 +3,7 @@
    собирает _tools/build_library.py. Новая книга или язык не требуют новых страниц.
    Как в прежней читалке: одна глава на экране, листание кнопками, клавишами ←/→ и свайпом, оглавление, размер шрифта,
    сноски во всплывающем окне, место чтения запоминается. Рама (шапка, темы, язык) — chrome.js, стили — site.css (раздел RDR). */
-import { initChrome, esc } from './chrome.js?v=12290510';
+import { initChrome, esc } from './chrome.js?v=12291044';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11121146', q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))), bid = (q.get('b') || '').replace(/[^\w-]/g, '');
@@ -23,12 +23,12 @@ for (const k of Object.keys(U)) Object.assign(U[k], { home: { ru: 'На глав
 const LAW = {
   ru: { by: 'Кенан Рагимов', src: 'Источник', law: '© Кенан Рагимов. Все права защищены. Книги на этом сайте открыты только для чтения онлайн. Копирование сайта, сохранение книг в PDF, а также распространение книг полностью или частями в виде электронных или печатных изданий без письменного разрешения автора запрещены: это нарушение авторских прав, такие копии являются контрафактом и влекут ответственность по закону. Цитировать материалы сайта можно только с указанием автора и ссылкой на источник — ragimoff.org.',
         print: 'Печать и сохранение книг в PDF недоступны. Книги сайта ragimoff.org открыты только для чтения онлайн. © Кенан Рагимов.' },
-  az: { by: 'Kenan Ragimov', src: 'Mənbə', law: '© Kenan Ragimov. Bütün hüquqlar qorunur. Bu saytdakı kitablar yalnız onlayn oxumaq üçündür. Saytın surətinin çıxarılması, kitabların PDF formatında saxlanılması, habelə kitabların tam və ya hissə-hissə elektron və ya çap nəşri şəklində müəllifin yazılı icazəsi olmadan yayılması qadağandır: bu, müəllif hüquqlarının pozulmasıdır, belə nüsxələr kontrafakt sayılır və qanunla məsuliyyətə səbəb olur. Sayt materiallarından yalnız müəllifi və mənbəni — ragimoff.org — göstərməklə sitat gətirmək olar.',
-        print: 'Kitabları çap etmək və PDF formatında saxlamaq mümkün deyil. ragimoff.org saytındakı kitablar yalnız onlayn oxumaq üçündür. © Kenan Ragimov.' },
+  az: { by: 'Kenan Ragimoff', src: 'Mənbə', law: '© Kenan Ragimoff. Bütün hüquqlar qorunur. Bu saytdakı kitablar yalnız onlayn oxumaq üçündür. Saytın surətinin çıxarılması, kitabların PDF formatında saxlanılması, habelə kitabların tam və ya hissə-hissə elektron və ya çap nəşri şəklində müəllifin yazılı icazəsi olmadan yayılması qadağandır: bu, müəllif hüquqlarının pozulmasıdır, belə nüsxələr kontrafakt sayılır və qanunla məsuliyyətə səbəb olur. Sayt materiallarından yalnız müəllifi və mənbəni — ragimoff.org — göstərməklə sitat gətirmək olar.',
+        print: 'Kitabları çap etmək və PDF formatında saxlamaq mümkün deyil. ragimoff.org saytındakı kitablar yalnız onlayn oxumaq üçündür. © Kenan Ragimoff.' },
   en: { by: 'Kenan Ragimoff', src: 'Source', law: '© Kenan Ragimoff. All rights reserved. The books on this site are for online reading only. Copying the site, saving the books as PDF, or distributing the books in whole or in part as e-books or printed editions without the author’s written permission is prohibited: it infringes copyright, such copies are counterfeit, and liability arises under the law. You may quote materials from the site only with attribution to the author and a link to the source, ragimoff.org.',
         print: 'Printing and saving the books as PDF are not available. The books on ragimoff.org are for online reading only. © Kenan Ragimoff.' },
-  tr: { by: 'Kenan Ragimov', src: 'Kaynak', law: '© Kenan Ragimov. Tüm hakları saklıdır. Bu sitedeki kitaplar yalnızca çevrimiçi okuma içindir. Sitenin kopyalanması, kitapların PDF olarak kaydedilmesi ve yazarın yazılı izni olmadan kitapların tamamen veya kısmen elektronik ya da basılı kitap olarak dağıtılması yasaktır: bu, telif hakkı ihlalidir; bu tür kopyalar korsan sayılır ve yasal sorumluluk doğurur. Site içeriğinden yalnızca yazar ve kaynak (ragimoff.org) belirtilerek alıntı yapılabilir.',
-        print: 'Kitapları yazdırmak ve PDF olarak kaydetmek mümkün değildir. ragimoff.org sitesindeki kitaplar yalnızca çevrimiçi okuma içindir. © Kenan Ragimov.' },
+  tr: { by: 'Kenan Ragimoff', src: 'Kaynak', law: '© Kenan Ragimoff. Tüm hakları saklıdır. Bu sitedeki kitaplar yalnızca çevrimiçi okuma içindir. Sitenin kopyalanması, kitapların PDF olarak kaydedilmesi ve yazarın yazılı izni olmadan kitapların tamamen veya kısmen elektronik ya da basılı kitap olarak dağıtılması yasaktır: bu, telif hakkı ihlalidir; bu tür kopyalar korsan sayılır ve yasal sorumluluk doğurur. Site içeriğinden yalnızca yazar ve kaynak (ragimoff.org) belirtilerek alıntı yapılabilir.',
+        print: 'Kitapları yazdırmak ve PDF olarak kaydetmek mümkün değildir. ragimoff.org sitesindeki kitaplar yalnızca çevrimiçi okuma içindir. © Kenan Ragimoff.' },
 };
 const law = () => LAW[lang] || LAW[site] || LAW.ru;
 function lawNote() {

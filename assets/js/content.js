@@ -84,15 +84,15 @@ export const T = {
     hero: { school: 'Psixologiya Məktəbi', q: 'Doctor Ragimoff', scroll: 'Sürüşdürün', b: ['Konsultasiyalar', 'Təhsil', 'Kitablar', 'Təlimlər'] },
     belt: ['Psixoterapiya', 'Psixoloqların təhsili', 'Kitablar', 'Superviziya', 'Ailə terapiyası', 'Təlimlər'],
     spec: { eye: '', h: 'Mütəxəssislər', sub: 'Hər biri haqqında ətraflı — öz səhifəsində.', more: 'Ətraflı',
-      mentors: 'Kənan Rəhimov 2001–2003-cü illərdə Bexterev adına İnstitutda professorlar Boris Dmitriyeviç Karvasarski və Viktor Davidoviç Viddən dərs alıb.',
-      p: [{ n: 'Kənan Rəhimov', r: 'Psixoterapevt', f: ['2003-cü ildən Sankt-Peterburqda həkim-psixoterapevt', '2022-ci ildən Beynəlxalq Psixoterapiya Assosiasiyasının səfiri', 'Psixoterapiya üzrə dərsliklərin və kitabların müəllifi'] },
+      mentors: 'Kənan Ragimoff 2001–2003-cü illərdə Bexterev adına İnstitutda professorlar Boris Dmitriyeviç Karvasarski və Viktor Davidoviç Viddən dərs alıb.',
+      p: [{ n: 'Kənan Ragimoff', r: 'Psixoterapevt', f: ['2003-cü ildən Sankt-Peterburqda həkim-psixoterapevt', '2022-ci ildən Beynəlxalq Psixoterapiya Assosiasiyasının səfiri', 'Psixoterapiya üzrə dərsliklərin və kitabların müəllifi'] },
           { n: 'Samirə Rəhimova', r: 'Psixoloq', f: ['Klinik psixoloq', 'Ailə terapevti', '«Feniks erası» kitabının müəllifi'] }] },
     books: { eye: '', h: 'Kitablar', sub: 'Dərslik, müəllif kitabları və Azərbaycan dilində Freyd.', read: 'Pulsuz oxuyun', order: 'Çap nüsxəsini sifariş edin',
-      b: [{ k: 'Dərslik', t: 'Klinik Psixiatriya', a: 'Kənan Rəhimov', f: ['XBT-10, XBT-11 və DSM-5 bir kitabda toplanıb.', 'B5 formatında 820 çap səhifəsi: həm öyrənmək, həm praktik iş üçün.', 'Kitab Azərbaycan, rus, ingilis və türk dillərində mövcuddur.'] },
+      b: [{ k: 'Dərslik', t: 'Klinik Psixiatriya', a: 'Kənan Ragimoff', f: ['XBT-10, XBT-11 və DSM-5 bir kitabda toplanıb.', 'B5 formatında 820 çap səhifəsi: həm öyrənmək, həm praktik iş üçün.', 'Kitab Azərbaycan, rus, ingilis və türk dillərində mövcuddur.'] },
           { k: 'Azərbaycan dilində ilk dəfə', t: 'Ziqmund Freyd', a: 'Azərbaycan dilinə tərcümə', f: ['Nəşrə Freydin 25 kitabı daxildir.', 'Tərcümə alman dilindəki orijinaldan edilib.', 'Pulsuz oxumaq olar: açın və tərcüməni özünüz yoxlayın.'] },
-          { k: 'Psixoterapiya metodologiyası', t: 'Feniks erası', a: 'Samirə Rəhimova, həmmüəllif — Kənan Rəhimov', f: ['Şüurlu münasibətlərə aparan yol haqqında kitab.', 'On iki münasibət modeli — «Lilit»dən «Feniks»ə qədər.', 'Sonda diaqnostik test, oyun praktikası və «Feniks» dəsti var.'] },
-          { k: 'Maarifləndirmə', t: 'Günahkarlıq virusu', a: 'Kənan Rəhimov', f: ['Günahkarlıq hissindən azad olmaq haqqında kitab.', 'Üç hissə: diaqnoz, günahkarlığın mənbələri və sağalma yolu.', 'Əlavədə özünü yoxlama testləri və tövsiyə olunan ədəbiyyat var.'] },
-          { k: 'Maarifləndirmə', t: 'Cinnət pandemiyası', a: 'Kənan Rəhimov', f: ['Şizofreniyanın tarixi: neolit cərrahlarından bu günə qədər.', 'Kraepelin və Bleyler, malyariya, insulin, lobotomiya: diaqnoz və müalicə necə dəyişib.', 'Əlavədə mütəxəssisi necə ayırd etməyin yolları göstərilir.'] }],
+          { k: 'Psixoterapiya metodologiyası', t: 'Feniks erası', a: 'Samirə Rəhimova, həmmüəllif — Kənan Ragimoff', f: ['Şüurlu münasibətlərə aparan yol haqqında kitab.', 'On iki münasibət modeli — «Lilit»dən «Feniks»ə qədər.', 'Sonda diaqnostik test, oyun praktikası və «Feniks» dəsti var.'] },
+          { k: 'Maarifləndirmə', t: 'Günahkarlıq virusu', a: 'Kənan Ragimoff', f: ['Günahkarlıq hissindən azad olmaq haqqında kitab.', 'Üç hissə: diaqnoz, günahkarlığın mənbələri və sağalma yolu.', 'Əlavədə özünü yoxlama testləri və tövsiyə olunan ədəbiyyat var.'] },
+          { k: 'Maarifləndirmə', t: 'Cinnət pandemiyası', a: 'Kənan Ragimoff', f: ['Şizofreniyanın tarixi: neolit cərrahlarından bu günə qədər.', 'Kraepelin və Bleyler, malyariya, insulin, lobotomiya: diaqnoz və müalicə necə dəyişib.', 'Əlavədə mütəxəssisi necə ayırd etməyin yolları göstərilir.'] }],
       next: '«Ümumi psixoterapiya» tezliklə kitablarımız sırasında olacaq: rus dilində cild artıq hazırdır.',
       lib: '2027-ci il ərzində kitabxana peşəkar ədəbiyyatla zənginləşəcək.' },
     edu: { eye: '', h: 'Təhsil', sub: 'Diplom və ya beynəlxalq sertifikatla yeddi proqram.', more: 'Ətraflı',
@@ -104,7 +104,7 @@ export const T = {
           { t: 'Psixoanaliz', d: 'Beynəlxalq sertifikat', m: ['3 ay + 6 ay superviziya', 'əvvəlcədən ödənişdə 800 AZN'], price: 'ayda 100 AZN' },
           { t: 'Ailə terapiyası', d: 'Beynəlxalq sertifikat', m: ['3 ay + 6 ay superviziya', 'əvvəlcədən ödənişdə 800 AZN'], price: 'ayda 100 AZN' }] },
     cons: { eye: '', h: 'Konsultasiyalar', sub: 'Mövzunu seçin və ya öz mövzunuzu yazın.', cta: 'Konsultasiyaya yazılın', wa: 'WhatsApp-da yazın',
-      who: 'Qəbulu Kənan Rəhimov, Samirə Rəhimova və ya hər iki mütəxəssis birlikdə aparır — seçim sizindir.',
+      who: 'Qəbulu Kənan Ragimoff, Samirə Rəhimova və ya hər iki mütəxəssis birlikdə aparır — seçim sizindir.',
       other: ['Başqa mövzu', 'Sizi nə narahat edir — WhatsApp-da yazın, hansı mütəxəssisin uyğun olduğunu deyərik.'], note: 'Qeydiyyatdan sonra ödəniş səhifəsi açılacaq: karta və ya bank köçürməsi. Ödənişdən sonra qəbzi +994 70 220 03 76 nömrəsinə WhatsApp ilə göndərin — görüş vaxtını təsdiqləyəcəyik.',
       t: [['Panik tutmaları', 'Tutma real hadisədir: bədən təhlükə olmayan yerdə qorxu ilə cavab verir.'],
           ['Depressiya', 'İradə zəifliyi deyil, psixoterapiya ilə müalicə olunan vəziyyətdir.'],
@@ -138,15 +138,15 @@ export const T = {
     hero: { school: 'School of Psychology', q: 'Doctor Ragimoff', scroll: 'Scroll down', b: ['Consultations', 'Education', 'Books', 'Training'] },
     belt: ['Psychotherapy', 'Training for psychologists', 'Books', 'Supervision', 'Family therapy', 'Training'],
     spec: { eye: '', h: 'Specialists', sub: 'More about each is on their own page.', more: 'Learn more',
-      mentors: 'Kenan Ragimov studied at the Bekhterev Institute in 2001–2003 under Professors Boris Dmitrievich Karvasarsky and Viktor Davydovich Vid.',
-      p: [{ n: 'Kenan Ragimov', r: 'Psychotherapist', f: ['Medical doctor and psychotherapist since 2003, Saint Petersburg', 'Ambassador of the International Psychotherapy Association since 2022', 'Author of textbooks and books on psychotherapy'] },
+      mentors: 'Kenan Ragimoff studied at the Bekhterev Institute in 2001–2003 under Professors Boris Dmitrievich Karvasarsky and Viktor Davydovich Vid.',
+      p: [{ n: 'Kenan Ragimoff', r: 'Psychotherapist', f: ['Medical doctor and psychotherapist since 2003, Saint Petersburg', 'Ambassador of the International Psychotherapy Association since 2022', 'Author of textbooks and books on psychotherapy'] },
           { n: 'Samira Ragimova', r: 'Psychologist', f: ['Clinical psychologist', 'Family therapist', 'Author of the book “Phoenix Era”'] }] },
     books: { eye: '', h: 'Books', sub: 'Textbook, books by Kenan and Samira, Freud in Azerbaijani.', read: 'Read for free', order: 'Order a printed copy',
-      b: [{ k: 'Textbook', t: 'Clinical Psychiatry', a: 'Kenan Ragimov', f: ['ICD-10, ICD-11 and DSM-5 are brought together in one book.', '820 printed pages in B5 format, for study and for work with patients.', 'The book exists in Azerbaijani, Russian, English and Turkish.'] },
+      b: [{ k: 'Textbook', t: 'Clinical Psychiatry', a: 'Kenan Ragimoff', f: ['ICD-10, ICD-11 and DSM-5 are brought together in one book.', '820 printed pages in B5 format, for study and for work with patients.', 'The book exists in Azerbaijani, Russian, English and Turkish.'] },
           { k: 'First in Azerbaijani', t: 'Sigmund Freud', a: 'Azerbaijani translation', f: ['The edition includes 25 books by Freud.', 'The translation was made from the German original.', 'Free to read: open a volume and judge the translation for yourself.'] },
-          { k: 'Psychotherapy methodology', t: 'Phoenix Era', a: 'Samira Ragimova, co-author Kenan Ragimov', f: ['A book on the path to conscious relationships.', 'Twelve relationship models, from “Lilith” to “Phoenix”.', 'At the end: a diagnostic test, game-based practice and the “Phoenix” deck.'] },
-          { k: 'Psychoeducation', t: 'The Guilt Virus', a: 'Kenan Ragimov', f: ['A book on how to free yourself from guilt.', 'Three parts: the diagnosis, the sources of guilt and the way to recovery.', 'The appendix has self-assessment tests and recommended reading.'] },
-          { k: 'Psychoeducation', t: 'A Pandemic of Madness', a: 'Kenan Ragimov', f: ['The history of schizophrenia, from Neolithic surgeons to the present day.', 'Kraepelin and Bleuler, malaria, insulin, lobotomy: how diagnosis and treatment changed.', 'The appendix explains how to recognise a true specialist.'] }],
+          { k: 'Psychotherapy methodology', t: 'Phoenix Era', a: 'Samira Ragimova, co-author Kenan Ragimoff', f: ['A book on the path to conscious relationships.', 'Twelve relationship models, from “Lilith” to “Phoenix”.', 'At the end: a diagnostic test, game-based practice and the “Phoenix” deck.'] },
+          { k: 'Psychoeducation', t: 'The Guilt Virus', a: 'Kenan Ragimoff', f: ['A book on how to free yourself from guilt.', 'Three parts: the diagnosis, the sources of guilt and the way to recovery.', 'The appendix has self-assessment tests and recommended reading.'] },
+          { k: 'Psychoeducation', t: 'A Pandemic of Madness', a: 'Kenan Ragimoff', f: ['The history of schizophrenia, from Neolithic surgeons to the present day.', 'Kraepelin and Bleuler, malaria, insulin, lobotomy: how diagnosis and treatment changed.', 'The appendix explains how to recognise a true specialist.'] }],
       next: 'Coming soon among our books: “General Psychotherapy”. The Russian volume is already finished.',
       lib: 'Throughout 2027 the library will grow with professional literature.' },
     edu: { eye: '', h: 'Education', sub: 'Seven programmes: diploma or international certificate.', more: 'Learn more',
@@ -158,7 +158,7 @@ export const T = {
           { t: 'Psychoanalysis', d: 'International certificate', m: ['3 months + 6 months of supervision', '800 AZN if prepaid'], price: '100 AZN a month' },
           { t: 'Family therapy', d: 'International certificate', m: ['3 months + 6 months of supervision', '800 AZN if prepaid'], price: '100 AZN a month' }] },
     cons: { eye: '', h: 'Consultations', sub: 'Choose a topic or write your own.', cta: 'Book a consultation', wa: 'Message on WhatsApp',
-      who: 'You choose whom to see: Kenan Ragimov, Samira Ragimova or both.',
+      who: 'You choose whom to see: Kenan Ragimoff, Samira Ragimova or both.',
       other: ['Another topic', 'Tell us on WhatsApp what is troubling you, and we will suggest whom to see.'], note: 'After you register, the payment page opens: transfer to our card or bank account. Once you have paid, send the receipt via WhatsApp to +994 70 220 03 76 and we will confirm the time.',
       t: [['Panic attacks', 'The attack is real: the body answers with fear where there is no danger.'],
           ['Depression', 'Not a weakness of will but a condition that psychotherapy treats.'],
@@ -196,11 +196,11 @@ const MEDIA = {
   az: { proofs: ['Peşə yenidənhazırlanması haqqında diplom — nümunə', 'Beynəlxalq sertifikat — nümunə', '«Psixologiya Məktəbi»nin qrupu müəllimlə birlikdə'],
         film: { id: 'rb68nHEF9-o', t: 'Səbinənin draması', d: 'Real hadisə əsasında çəkilmiş film. 31 dəqiqə.', cta: 'Filmə baxın' },
         vids: [['Unibank — komanda təlimi', '1JMEVec4F1c'], ['Business Party by Ragimoff', 'kEk6B3kNEoE']],
-        more: 'Kənan Rəhimovun şəxsən keçirdiyi təlimlərdə 3\u00A0000-dən çox insan iştirak edib.' },
+        more: 'Kənan Ragimoffun şəxsən keçirdiyi təlimlərdə 3\u00A0000-dən çox insan iştirak edib.' },
   en: { proofs: ['Diploma of professional retraining — sample', 'International certificate — sample', 'A School of Psychology group with their teacher'],
         film: { id: 'rb68nHEF9-o', t: 'Sabina’s drama', d: 'A screen adaptation of a real case. 31 minutes.', cta: 'Watch the film' },
         vids: [['Unibank — team training', '1JMEVec4F1c'], ['Business Party by Ragimoff', 'kEk6B3kNEoE']],
-        more: 'More than 3,000 people have attended trainings that Kenan Ragimov led in person.' },
+        more: 'More than 3,000 people have attended trainings that Kenan Ragimoff led in person.' },
 };
 for (const l of Object.keys(MEDIA)) { const m = MEDIA[l]; T[l].edu.proofs = m.proofs; T[l].cons.film = m.film; T[l].corp.vids = m.vids; T[l].corp.lead = T[l].corp.lead + ' ' + m.more; }
 
@@ -214,19 +214,19 @@ const OWN = {
     gal: [['diploma', 'Диплом о профессиональной переподготовке — образец'], ['cert', 'Международный сертификат — образец'], ['group', 'Группа «Школы психологии» с преподавателем'],
           ['supplement', 'Приложение к диплому: дисциплины и часы'], ['cert-family', 'Международный сертификат по семейной терапии — образец'], ['meeting', 'Кенан Рагимов на встрече с группой'], ['outdoor', 'Группа слушателей']] },
   az: {
-    lead: { h: 'Kvalifikasiya', items: [['2001–2003', 'Kənan Rəhimov V. M. Bexterev adına İnstitutda psixoterapiya üzrə təhsil alıb.'], ['Rəhbəri', 'Professor B. D. Karvasarski — 2012-ci ilədək Rusiya Federasiyası Səhiyyə Nazirliyinin baş psixoterapevti.'], ['Rəhbəri', 'Professor V. D. Vid — MDB ölkələrində Beynəlxalq Psixoanaliz Assosiasiyasının rəsmi diplomunu almış ilk psixoanalitik.'], ['2003-cü ildən', 'B. D. Karvasarski adına İnstitut və Sankt-Peterburq Əlavə Təhsil İnstitutu ilə əməkdaşlıq edir, tədris aparır və attestasiya komissiyasının üzvüdür.']] },
+    lead: { h: 'Kvalifikasiya', items: [['2001–2003', 'Kənan Ragimoff V. M. Bexterev adına İnstitutda psixoterapiya üzrə təhsil alıb.'], ['Rəhbəri', 'Professor B. D. Karvasarski — 2012-ci ilədək Rusiya Federasiyası Səhiyyə Nazirliyinin baş psixoterapevti.'], ['Rəhbəri', 'Professor V. D. Vid — MDB ölkələrində Beynəlxalq Psixoanaliz Assosiasiyasının rəsmi diplomunu almış ilk psixoanalitik.'], ['2003-cü ildən', 'B. D. Karvasarski adına İnstitut və Sankt-Peterburq Əlavə Təhsil İnstitutu ilə əməkdaşlıq edir, tədris aparır və attestasiya komissiyasının üzvüdür.']] },
     booksH: 'Kitablarımız', booksSub: 'Mütəxəssislərimizin kitabları və dərslik tərcümələri.',
     enlSub: 'İxtisaslı köməyə mane olan ən çox yayılmış yanlış təsəvvürlər.',
     myth: 'Mif', go: 'Ətraflı', kpt: 'KDT', galBtn: 'Fotoqalereya',
     gal: [['diploma', 'Peşə yenidənhazırlanması haqqında diplom — nümunə'], ['cert', 'Beynəlxalq sertifikat — nümunə'], ['group', '«Psixologiya Məktəbi»nin qrupu müəllimlə birlikdə'],
-          ['supplement', 'Diploma əlavə: fənlər və saatlar'], ['cert-family', 'Ailə terapiyası üzrə beynəlxalq sertifikat — nümunə'], ['meeting', 'Kənan Rəhimov qrupla görüşdə'], ['outdoor', 'Dinləyicilər qrupu']] },
+          ['supplement', 'Diploma əlavə: fənlər və saatlar'], ['cert-family', 'Ailə terapiyası üzrə beynəlxalq sertifikat — nümunə'], ['meeting', 'Kənan Ragimoff qrupla görüşdə'], ['outdoor', 'Dinləyicilər qrupu']] },
   en: {
-    lead: { h: 'Qualifications', items: [['2001–2003', 'Kenan Ragimov trained in psychotherapy at the V. M. Bekhterev Institute.'], ['Supervisor', 'Professor B. D. Karvasarsky — chief psychotherapist of the Ministry of Health of the Russian Federation until 2012.'], ['Supervisor', 'Professor V. D. Vid — the first psychoanalyst in the CIS countries officially certified by the International Psychoanalytical Association.'], ['Since 2003', 'He works with the B. D. Karvasarsky Institute and the Saint Petersburg Institute of Continuing Professional Education: he teaches and sits on the attestation commission.']] },
+    lead: { h: 'Qualifications', items: [['2001–2003', 'Kenan Ragimoff trained in psychotherapy at the V. M. Bekhterev Institute.'], ['Supervisor', 'Professor B. D. Karvasarsky — chief psychotherapist of the Ministry of Health of the Russian Federation until 2012.'], ['Supervisor', 'Professor V. D. Vid — the first psychoanalyst in the CIS countries officially certified by the International Psychoanalytical Association.'], ['Since 2003', 'He works with the B. D. Karvasarsky Institute and the Saint Petersburg Institute of Continuing Professional Education: he teaches and sits on the attestation commission.']] },
     booksH: 'Our books', booksSub: 'Books by our specialists and translated textbooks.',
     enlSub: 'Common misconceptions on the way to qualified help.',
     myth: 'Myth', go: 'Read more', kpt: 'CBT', galBtn: 'Photo gallery',
     gal: [['diploma', 'Diploma of professional retraining — sample'], ['cert', 'International certificate — sample'], ['group', 'A School of Psychology group with their teacher'],
-          ['supplement', 'Diploma supplement: subjects and hours'], ['cert-family', 'International certificate in family therapy — sample'], ['meeting', 'Kenan Ragimov at a meeting with a group'], ['outdoor', 'A group of students']] },
+          ['supplement', 'Diploma supplement: subjects and hours'], ['cert-family', 'International certificate in family therapy — sample'], ['meeting', 'Kenan Ragimoff at a meeting with a group'], ['outdoor', 'A group of students']] },
 };
 for (const l of Object.keys(OWN)) { const o = OWN[l], t = T[l];
   t.spec.lead = o.lead; t.books.h = o.booksH; t.books.sub = o.booksSub; t.enl.sub = o.enlSub; t.enl.myth = o.myth; t.enl.go = o.go; t.edu.gal = o.gal; t.edu.galBtn = o.galBtn;
@@ -250,8 +250,8 @@ ruWalk(T.ru);
 /* ── BOOK_SOON: «Общая психотерапия» — тем же шаблоном; кнопка пока ведёт на главную страницу книг (слово владельца 11.11) ── */
 const SOON = {
   ru: { k: 'Скоро', t: 'Общая психотерапия', a: 'Кенан Рагимов', f: ['Том на русском языке уже готов.', 'Азербайджанское издание готовится.', 'Скоро книга появится среди наших книг.'] },
-  az: { k: 'Tezliklə', t: 'Ümumi psixoterapiya', a: 'Kənan Rəhimov', f: ['Rus dilində cild artıq hazırdır.', 'Azərbaycan dilində nəşr hazırlanır.', 'Tezliklə kitablarımızın sırasında olacaq.'] },
-  en: { k: 'Coming soon', t: 'General psychotherapy', a: 'Kenan Ragimov', f: ['The volume in Russian is ready.', 'The Azerbaijani edition is in preparation.', 'It will soon join our books.'] },
+  az: { k: 'Tezliklə', t: 'Ümumi psixoterapiya', a: 'Kənan Ragimoff', f: ['Rus dilində cild artıq hazırdır.', 'Azərbaycan dilində nəşr hazırlanır.', 'Tezliklə kitablarımızın sırasında olacaq.'] },
+  en: { k: 'Coming soon', t: 'General psychotherapy', a: 'Kenan Ragimoff', f: ['The volume in Russian is ready.', 'The Azerbaijani edition is in preparation.', 'It will soon join our books.'] },
 };
 for (const l of Object.keys(SOON)) T[l].books.soon = SOON[l];
 
@@ -270,7 +270,7 @@ const REG = {
   az: { eye: '', h: 'Qeydiyyat', sub: 'Nəyə yazılmaq istədiyinizi seçin — qalanı bir neçə toxunuşla.',
     kinds: [['consult', 'Konsultasiya'], ['edu', 'Təhsil'], ['ind', 'Fərdi hazırlıq'], ['b2b', 'Şirkət üçün']],
     f: { fname: 'Ad', lname: 'Soyad', phone: 'Telefon', company: 'Şirkət', other: 'Sizin mövzunuz', id: 'Şəxsiyyət vəsiqəsi — foto və ya skan', dip: 'Ali təhsil haqqında diplom — varsa' },
-    who: { l: 'Mütəxəssis', o: [['kenan', 'Kənan Rəhimov'], ['samira', 'Samirə Rəhimova'], ['both', 'Hər iki mütəxəssis']] }, fmt: { l: 'Format', o: [['online', 'Onlayn'], ['offline', 'Əyani']] },
+    who: { l: 'Mütəxəssis', o: [['kenan', 'Kənan Ragimoff'], ['samira', 'Samirə Rəhimova'], ['both', 'Hər iki mütəxəssis']] }, fmt: { l: 'Format', o: [['online', 'Onlayn'], ['offline', 'Əyani']] },
     topic: 'Mövzu', topicOther: 'Başqa mövzu', prog: 'Proqram', hours: { l: 'Saatların sayı', min: 'ən azı 20' },
     b2b: { topic: 'Mövzu', other: 'Digər', free: 'Ödənişsiz müraciət', goal: { l: 'Məqsəd', o: ['Komandanın inkişafı', 'Rəhbərlərin hazırlanması', 'Satışların artırılması', 'Stres və tükənmə', 'Korporativ tədbir'] },
       count: { l: 'İştirakçı sayı', o: ['10-a qədər', '10–20', '20–50', '50-dən çox'] }, lang: { l: 'Dil', o: ['Azərbaycan dili', 'Rus dili', 'İngilis dili'] }, place: { l: 'Harada', o: ['Sizin ofisdə', 'Onlayn', 'Səyyar format'] } },
@@ -280,7 +280,7 @@ const REG = {
   en: { eye: '', h: 'Booking', sub: 'Choose what you are booking — the rest takes a few taps.',
     kinds: [['consult', 'Consultation'], ['edu', 'Education'], ['ind', 'Individual training'], ['b2b', 'For a company']],
     f: { fname: 'First name', lname: 'Last name', phone: 'Phone', company: 'Company', other: 'Your topic', id: 'Identity document — photo or scan', dip: 'Higher-education diploma — if you have one' },
-    who: { l: 'Specialist', o: [['kenan', 'Kenan Ragimov'], ['samira', 'Samira Ragimova'], ['both', 'Both specialists']] }, fmt: { l: 'Format', o: [['online', 'Online'], ['offline', 'In person']] },
+    who: { l: 'Specialist', o: [['kenan', 'Kenan Ragimoff'], ['samira', 'Samira Ragimova'], ['both', 'Both specialists']] }, fmt: { l: 'Format', o: [['online', 'Online'], ['offline', 'In person']] },
     topic: 'Topic', topicOther: 'Another topic', prog: 'Programme', hours: { l: 'Number of hours', min: '20 minimum' },
     b2b: { topic: 'Subject', other: 'Other', free: 'Request without payment', goal: { l: 'Goal', o: ['Team development', 'Training managers', 'Sales growth', 'Stress and burnout', 'Corporate event'] },
       count: { l: 'Participants', o: ['up to 10', '10–20', '20–50', 'more than 50'] }, lang: { l: 'Language', o: ['Azerbaijani', 'Russian', 'English'] }, place: { l: 'Where', o: ['At your office', 'Online', 'Off-site'] } },
@@ -297,11 +297,11 @@ const OWN2 = {
                ['Мероприятия для бизнеса', 'Корпоративные тренинги и\u00a0деловые встречи для компаний MG, Unibank, DNS\u00a0Computers и\u00a0серия Business Party by Ragimoff.']],
         soc: { h: 'Следите за\u00a0нами в\u00a0социальных сетях', l: ['Telegram', 'Instagram', 'YouTube', 'Facebook'] } },
   az: { list: [['HR məktəbi', '2008-ci ildən fəaliyyət göstərir və 2\u00a0000-dən çox nəfər hazırlayıb.'],
-               ['Təlimlər', '3\u00a0000-dən çox insan Kənan Rəhimovun şəxsən keçirdiyi təlimlərdə iştirak edib: heyətin idarə olunması, liderlik, komanda işi, ünsiyyət və satış.'],
+               ['Təlimlər', '3\u00a0000-dən çox insan Kənan Ragimoffun şəxsən keçirdiyi təlimlərdə iştirak edib: heyətin idarə olunması, liderlik, komanda işi, ünsiyyət və satış.'],
                ['Biznes üçün tədbirlər', 'MG, Unibank, DNS Computers şirkətləri üçün korporativ təlimlər və işgüzar görüşlər, Business Party by Ragimoff silsiləsi.']],
         soc: { h: 'Bizi sosial şəbəkələrdə izləyin', l: ['Telegram', 'Instagram', 'YouTube', 'Facebook'] } },
   en: { list: [['HR School', 'Working since 2008; it has trained more than 2,000 people.'],
-               ['Training', 'More than 3,000 people have attended trainings led by Kenan Ragimov in person: people management, leadership, teamwork, communication and sales.'],
+               ['Training', 'More than 3,000 people have attended trainings led by Kenan Ragimoff in person: people management, leadership, teamwork, communication and sales.'],
                ['Events for business', 'Corporate trainings and business meetings for MG, Unibank and DNS Computers, and the Business Party by Ragimoff series.']],
         soc: { h: 'Follow us on social media', l: ['Telegram', 'Instagram', 'YouTube', 'Facebook'] } },
 };
@@ -321,8 +321,8 @@ for (const l of Object.keys(PP)) T[l].pp = PP[l];
 /* ── ENUREZ_1112: ночной энурез — своя цена (слово владельца 11.11): первичная консультация 50 AZN, курс лечения 500 AZN, ведёт Кенан Рагимов ── */
 const ENU = {
   ru: { l: 'Что нужно', o: [['first', 'Первичная консультация'], ['course', 'Курс лечения']], sub: { first: 'первичная консультация · Кенан Рагимов', course: 'курс лечения · Кенан Рагимов' } },
-  az: { l: 'Nə lazımdır', o: [['first', 'İlkin konsultasiya'], ['course', 'Müalicə kursu']], sub: { first: 'ilkin konsultasiya · Kənan Rəhimov', course: 'müalicə kursu · Kənan Rəhimov' } },
-  en: { l: 'What you need', o: [['first', 'First consultation'], ['course', 'Treatment course']], sub: { first: 'first consultation · Kenan Ragimov', course: 'treatment course · Kenan Ragimov' } },
+  az: { l: 'Nə lazımdır', o: [['first', 'İlkin konsultasiya'], ['course', 'Müalicə kursu']], sub: { first: 'ilkin konsultasiya · Kənan Ragimoff', course: 'müalicə kursu · Kənan Ragimoff' } },
+  en: { l: 'What you need', o: [['first', 'First consultation'], ['course', 'Treatment course']], sub: { first: 'first consultation · Kenan Ragimoff', course: 'treatment course · Kenan Ragimoff' } },
 };
 for (const l of Object.keys(ENU)) T[l].reg.enu = ENU[l];
 
@@ -335,11 +335,11 @@ const PG = {
   az: { back: { spec: 'Mütəxəssislər', cons: 'Konsultasiyalar', page: 'Ana səhifə', blog: 'Bloq', post: 'Bütün məqalələr' }, book: 'Yazılın', other: { spec: 'Mütəxəssislər', cons: 'Digər konsultasiyalar', page: 'Bölmələr' },
         author: 'Müəllif', sources: 'Mənbələr', all: 'Hamısı', read: 'Oxuyun', none: 'Səhifə tapılmadı', home: 'Ana səhifə', pages: { contact: 'Əlaqə', corporate: 'Şirkətlər üçün təlimlər', law: 'Fəaliyyətin hüquqi əsasları', tests: 'Testlər' },
         prices: { consult: { rows: [['Bir mütəxəssislə görüş, onlayn', '100 AZN', '1 saat'], ['Bir mütəxəssislə görüş, əyani', '150 AZN', '1 saat'], ['Hər iki mütəxəssislə görüş, onlayn', '150 AZN', '1 saat'], ['Hər iki mütəxəssislə görüş, əyani', '200 AZN', '1 saat'], ['Aylıq terapiya paketi, onlayn', '400 AZN', '4 sessiya + WhatsApp dəstək (limit 100 dəq)'], ['Aylıq terapiya paketi, əyani', '600 AZN', '4 sessiya + WhatsApp dəstək (limit 100 dəq)']] },
-                  enurez: { rows: [['İlkin konsultasiya', '50 AZN', 'Kənan Rəhimov'], ['Müalicə kursu', '500 AZN', 'Kənan Rəhimov']] } } },
+                  enurez: { rows: [['İlkin konsultasiya', '50 AZN', 'Kənan Ragimoff'], ['Müalicə kursu', '500 AZN', 'Kənan Ragimoff']] } } },
   en: { back: { spec: 'Specialists', cons: 'Consultations', page: 'Home', blog: 'Blog', post: 'All articles' }, book: 'Book', other: { spec: 'Specialists', cons: 'Other consultations', page: 'Sections' },
         author: 'Author', sources: 'Sources', all: 'All', read: 'Read', none: 'Page not found', home: 'Home', pages: { contact: 'Contact', corporate: 'Training for companies', law: 'Legal basis for practice', tests: 'Tests' },
         prices: { consult: { rows: [['Session with one specialist, online', '100 AZN', '1 hour'], ['Session with one specialist, in person', '150 AZN', '1 hour'], ['Session with both specialists, online', '150 AZN', '1 hour'], ['Session with both specialists, in person', '200 AZN', '1 hour'], ['Monthly package, online', '400 AZN', '4 sessions + WhatsApp support (100 min limit)'], ['Monthly package, in person', '600 AZN', '4 sessions + WhatsApp support (100 min limit)']] },
-                  enurez: { rows: [['First consultation', '50 AZN', 'Kenan Ragimov'], ['Treatment course', '500 AZN', 'Kenan Ragimov']] } } },
+                  enurez: { rows: [['First consultation', '50 AZN', 'Kenan Ragimoff'], ['Treatment course', '500 AZN', 'Kenan Ragimoff']] } } },
 };
 const ALLBOOKS = { ru: 'Все книги', az: 'Bütün kitablar', en: 'All books' };
 for (const l of Object.keys(PG)) { T[l].pg = PG[l]; T[l].books.allBooks = ALLBOOKS[l]; T[l].foot.cols[1].l.push(PG[l].pages.tests); for (const k of Object.keys(PG[l].prices)) PG[l].prices[k].note = T[l].cons.note; }

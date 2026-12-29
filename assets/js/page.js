@@ -1,11 +1,11 @@
 /* test/11 — внутренняя страница из блоков: один сценарий на специалистов, консультации, контакты, тренинги, право, блог и статью.
    Вид страницы — <body data-kind="spec|cons|page|blog|post" data-slug="…">; данные — data/<папка>/<slug>.<lang>.json; рама — chrome.js; форма — reg.js. */
-import { initChrome, esc } from './chrome.js?v=12290510';
-import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12290510';
-import { regRender, regOpen } from './reg.js?v=12290510';
-import { CONS, CONS_TOPIC } from './content.js?v=12290510';
+import { initChrome, esc } from './chrome.js?v=12291044';
+import { renderBlocks, fixImg, fixUrl, rich, artDuo } from './blocks.js?v=12291044';
+import { regRender, regOpen } from './reg.js?v=12291044';
+import { CONS, CONS_TOPIC } from './content.js?v=12291044';
 
-const V = '12290510';
+const V = '12291044';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const kind = document.body.dataset.kind || 'page';
 const q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1)));
@@ -23,9 +23,9 @@ async function load(dir, name, lang) {                       /* нет стра�
 }
 let cat = 'all', turn = 0;
 const HUB = {   /* шапка общей страницы консультаций */
-  az: { eye: 'Psixiatr və klinik psixoloq qəbulu', lead: 'Kənan Rəhimov və Samirə Rəhimova qəbul edir — əyani və onlayn. Mövzunu seçin: hər birinin öz səhifəsi və müalicə üsulları var.' },
+  az: { eye: 'Psixiatr və klinik psixoloq qəbulu', lead: 'Kənan Ragimoff və Samirə Rəhimova qəbul edir — əyani və onlayn. Mövzunu seçin: hər birinin öz səhifəsi və müalicə üsulları var.' },
   ru: { eye: 'Приём психиатра и клинического психолога', lead: 'Принимают Кенан Рагимов и Самира Рагимова — очно и онлайн. Выберите тему: у каждой своя страница и свои методы лечения.' },
-  en: { eye: 'Psychiatrist and clinical psychologist', lead: 'Kenan Ragimov and Samira Ragimova see clients in person and online. Choose a topic: each has its own page and treatment methods.' },
+  en: { eye: 'Psychiatrist and clinical psychologist', lead: 'Kenan Ragimoff and Samira Ragimova see clients in person and online. Choose a topic: each has its own page and treatment methods.' },
 };
 
 function hero(d, u, back, backHref, cta) {

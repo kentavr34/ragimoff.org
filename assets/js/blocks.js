@@ -1,6 +1,6 @@
 /* test/11 — блоки внутренних страниц: один набор на специалистов, консультации, контакты, тренинги, право, блог.
    Данные — data/<kind>/<slug>.<lang>.json (формат: _agent/docs/DATA_SCHEMA.md), подписи — content.js (T[l].pg), стили — site.css (раздел PG). */
-import { esc } from './chrome.js?v=12290510';
+import { esc } from './chrome.js?v=12291044';
 
 /* старые адреса сайта → адреса новой версии (одно место на весь сайт) */
 const PROG = { 'umumi-psixologiya': 'general', 'klinik-psixologiya': 'clinical', 'psixoterapiya-praktikumu': 'practicum', psixodiaqnostika: 'psychodiagnostics', qisamuddetli: 'cbt', psixoanaliz: 'psychoanalysis', 'aile-terapiyasi': 'family' };
@@ -100,9 +100,9 @@ export function renderBlocks(blocks, u, ctx) {
 /* Картины шапок (слово Кенана 10.12.2026: «в блоке героя страниц обучения и общей по консультациям — скукота и примитивщина»).
    Обучение и программы — мозаика живых фото занятий; общая страница консультаций — оба специалиста. */
 const PH_ALT = {
-  az: ['Kənan Rəhimov dinləyicilərlə görüşdə', 'Məzunlar qrupu', 'Dinləyicilər qrupu'],
+  az: ['Kənan Ragimoff dinləyicilərlə görüşdə', 'Məzunlar qrupu', 'Dinləyicilər qrupu'],
   ru: ['Кенан Рагимов на встрече со слушателями', 'Группа выпускников', 'Группа слушателей'],
-  en: ['Kenan Ragimov at a meeting with students', 'A group of graduates', 'A group of students'],
+  en: ['Kenan Ragimoff at a meeting with students', 'A group of graduates', 'A group of students'],
 };
 const ea = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function artMosaic(lang) {
@@ -110,9 +110,9 @@ export function artMosaic(lang) {
   return `<figure class="pg__art pg__art--mos"><span class="mos__i mos__a"><img src="${P}meeting.jpg" alt="${ea(a[0])}" width="960" height="1280" fetchpriority="high"></span><span class="mos__i mos__b"><img src="${P}group.jpg" alt="${ea(a[1])}" width="800" height="450"></span><span class="mos__i mos__c"><img src="${P}outdoor.jpg" alt="${ea(a[2])}" width="799" height="600"></span></figure>`;
 }
 const DUO = {
-  az: [['Kənan Rəhimov', 'Psixiatr-psixoterapevt'], ['Samirə Rəhimova', 'Klinik psixoloq']],
+  az: [['Kənan Ragimoff', 'Psixiatr-psixoterapevt'], ['Samirə Rəhimova', 'Klinik psixoloq']],
   ru: [['Кенан Рагимов', 'Психиатр-психотерапевт'], ['Самира Рагимова', 'Клинический психолог']],
-  en: [['Kenan Ragimov', 'Psychiatrist-psychotherapist'], ['Samira Ragimova', 'Clinical psychologist']],
+  en: [['Kenan Ragimoff', 'Psychiatrist-psychotherapist'], ['Samira Ragimova', 'Clinical psychologist']],
 };
 export function artDuo(lang) {
   const d = DUO[lang] || DUO.az;

@@ -17,7 +17,7 @@ const FAQ_RU = [
 
 const FAQ_AZ = [
   ['Diplomun nostrifikasiyasına ehtiyac varmı?', 'Xeyr. Əlavə Təhsil diplomu Azərbaycan Respublikasında təsdiqlənmə (nostrifikasiya) prosedurundan keçmədən işləməyə qanuni hüquq verir. Diplomu aldıqdan dərhal sonra fəaliyyətə başlaya bilərsiniz.'],
-  ['Diplomu kim verir?', 'Sankt-Peterburq Əlavə Təhsil İnstitutu — təhsil fəaliyyəti üzrə müddətsiz dövlət lisenziyası olan rəsmi təhsil müəssisəsi. Kənan Rəhimov institutun müəllimi və Azərbaycandakı rəsmi nümayəndəsidir.'],
+  ['Diplomu kim verir?', 'Sankt-Peterburq Əlavə Təhsil İnstitutu — təhsil fəaliyyəti üzrə müddətsiz dövlət lisenziyası olan rəsmi təhsil müəssisəsi. Kənan Ragimoff institutun müəllimi və Azərbaycandakı rəsmi nümayəndəsidir.'],
   ['Diplomu və lisenziyanı necə yoxlamaq olar?', 'Diplomun nömrəsi Rusiyanın federal reyestrində (FİS FRDO), institutun lisenziyası isə Rosobrnadzor saytında yoxlanıla bilər. «Рагимов Кенан Ровшанович» adını institutun saytında müəllimlər siyahısında tapa bilərsiniz.'],
   ['Diplom «psixoloq» adlanmaq və psixoloji yardım göstərmək hüququ verirmi?', 'Bəli. «Psixoloji yardım haqqında» Azərbaycan Respublikası Qanununa (maddə 1.0.2 və 3.2) əsasən psixoloq ixtisasını əlavə təhsil formasında əldə edən şəxs də psixoloq sayılır; «psixoloq», «psixoterapiya» və digər sözlərdən psixoloji yardım göstərmək hüququ olan şəxslər istifadə edə bilər.'],
   ['Əlavə təhsil rəsmi təhsil formasıdırmı?', 'Bəli. «Təhsil haqqında» Azərbaycan Respublikası Qanununun 24-cü maddəsi əlavə təhsili rəsmi təhsil forması kimi tanıyır. Sankt-Peterburq İnstitutunun diplomu məhz bu kateqoriyaya aiddir.'],
@@ -27,7 +27,7 @@ const FAQ_AZ = [
 
 const FAQ_EN = [
   ['Is nostrification of the diploma required?', 'No. A diploma of additional professional education (CPD) gives the legal right to work in the Republic of Azerbaijan without a confirmation procedure (nostrification) by the Ministry of Education. You may begin practice immediately after receiving the diploma.'],
-  ['Who issues the diploma?', 'The St Petersburg Institute of Additional Professional Education for Psychologists and Psychotherapists, an official educational institution holding a permanent state licence for educational activity. Kenan Ragimov is an instructor at the institute and its official representative in Azerbaijan.'],
+  ['Who issues the diploma?', 'The St Petersburg Institute of Additional Professional Education for Psychologists and Psychotherapists, an official educational institution holding a permanent state licence for educational activity. Kenan Ragimoff is an instructor at the institute and its official representative in Azerbaijan.'],
   ['How can the diploma and licence be verified?', 'The diploma number can be checked in the Russian federal register (FIS FRDO) and the institute’s licence on the Rosobrnadzor website. The name “Ragimov Kenan Rovshanovich” can be found in the faculty list on the institute’s website.'],
   ['Does the diploma give the right to use the title “psychologist” and provide psychological assistance?', 'Yes. Under the Law of the Republic of Azerbaijan “On Psychological Assistance” (Articles 1.0.2 and 3.2), a person who has acquired the specialty of psychologist through additional education is also a psychologist; the words “psychologist”, “psychotherapy” and others may be used by persons entitled to provide psychological assistance.'],
   ['Is additional education recognised as official?', 'Yes. Article 24 of the Law of the Republic of Azerbaijan “On Education” recognises additional education as an official form of education. The diploma of the St Petersburg Institute falls precisely within this category.'],
@@ -100,7 +100,7 @@ export const PROGRAMS = {
           'Psixologiya peşəsinə keçmək istəyənlər',
           'Klinik psixologiya proqramına hazırlananlar'
         ],
-        teachers: [['Kənan Rəhimov', 'proqramı aparır; 23 illik klinik təcrübə, beynəlxalq kvalifikasiya, IPAS Ambassador']],
+        teachers: [['Kənan Ragimoff', 'proqramı aparır; 23 illik klinik təcrübə, beynəlxalq kvalifikasiya, IPAS Ambassador']],
         facts: [
           ['Müddət', '1 il (6+6 ay)'],
           ['Həcm', '1 556 akademik saat, 22 fənn'],
@@ -110,7 +110,7 @@ export const PROGRAMS = {
         ],
         includes: [
           'Psixoterapiya Praktikumu proqrama daxildir',
-          'Hər fənn üzrə Dr. Rəhimovun video dərsləri və tövsiyə olunan ədəbiyyat siyahısı',
+          'Hər fənn üzrə Dr. Ragimoffun video dərsləri və tövsiyə olunan ədəbiyyat siyahısı',
           'Hər tələbəyə fərdi klinik supervizor təyin edilir',
           'RAGIMOFF mərkəzində öz pasiyentlərini qəbul etmək imkanı'
         ],
@@ -141,7 +141,7 @@ export const PROGRAMS = {
           'Those looking to change careers and become a psychologist',
           'Those preparing for the Clinical Psychology programme'
         ],
-        teachers: [['Kenan Ragimov', 'leads the programme; 23 years of clinical practice, international qualification, IPAS Ambassador']],
+        teachers: [['Kenan Ragimoff', 'leads the programme; 23 years of clinical practice, international qualification, IPAS Ambassador']],
         facts: [
           ['Duration', '1 year (6+6 months)'],
           ['Volume', '1,556 academic hours, 22 disciplines'],
@@ -151,7 +151,7 @@ export const PROGRAMS = {
         ],
         includes: [
           'The Psychotherapy Practicum is included in the programme',
-          'Dr Ragimov’s video lessons for every discipline and a list of recommended literature',
+          'Dr Ragimoff’s video lessons for every discipline and a list of recommended literature',
           'Each student is assigned a personal clinical supervisor',
           'The option to see clients at the RAGIMOFF centre'
         ],
@@ -231,7 +231,7 @@ export const PROGRAMS = {
           'Psixoterapevt olmaq istəyənlər',
           'Öz psixologiya mərkəzini açmağı planlaşdıranlar'
         ],
-        teachers: [['Kənan Rəhimov', 'proqramı aparır; 23 illik klinik təcrübə, beynəlxalq kvalifikasiya, IPAS Ambassador']],
+        teachers: [['Kənan Ragimoff', 'proqramı aparır; 23 illik klinik təcrübə, beynəlxalq kvalifikasiya, IPAS Ambassador']],
         facts: [
           ['Müddət', '1 il (6+6 ay)'],
           ['Həcm', '1 528 akademik saat, 23 fənn'],
@@ -243,7 +243,7 @@ export const PROGRAMS = {
           'Ümumi Psixologiya proqramı bu proqrama daxildir',
           'Psixoterapiya Praktikumu proqrama daxildir',
           'Beynəlxalq IPAS/BPA sertifikatı — Əlavə Təhsil diplomu ilə paralel',
-          'Hər fənn üzrə Dr. Rəhimovun video dərsləri və həftəlik canlı praktika',
+          'Hər fənn üzrə Dr. Ragimoffun video dərsləri və həftəlik canlı praktika',
           'Real klinik keyslərin supervizor nəzarəti altında analizi'
         ],
         program: [
@@ -273,7 +273,7 @@ export const PROGRAMS = {
           'Those wishing to become a psychotherapist',
           'Those planning to open their own psychology centre'
         ],
-        teachers: [['Kenan Ragimov', 'leads the programme; 23 years of clinical practice, international qualification, IPAS Ambassador']],
+        teachers: [['Kenan Ragimoff', 'leads the programme; 23 years of clinical practice, international qualification, IPAS Ambassador']],
         facts: [
           ['Duration', '1 year (6+6 months)'],
           ['Volume', '1,528 academic hours, 23 disciplines'],
@@ -285,7 +285,7 @@ export const PROGRAMS = {
           'The General Psychology programme is included',
           'The Psychotherapy Practicum is included in the programme',
           'International IPAS/BPA certificate — alongside the CPD diploma',
-          'Dr Ragimov’s video lessons for every discipline and weekly live practice',
+          'Dr Ragimoff’s video lessons for every discipline and weekly live practice',
           'Real clinical case analysis under supervision'
         ],
         program: [
@@ -364,7 +364,7 @@ export const PROGRAMS = {
           'Rəsmi kouçinq sahəsi ilə məşğul olan və bu sahədə fəaliyyət göstərmək istəyən şəxslər',
           'Psixi sağlamlıq sahəsində peşəkar bilik və bacarıqlarını artırmaq istəyən şəxslər'
         ],
-        teachers: [['Kənan Rəhimov', 'real seansların canlı nümayişi, superviziya, yekun attestasiya']],
+        teachers: [['Kənan Ragimoff', 'real seansların canlı nümayişi, superviziya, yekun attestasiya']],
         facts: [
           ['Müddət', '12 ay'],
           ['Həcm', '864 saat: ayda 72 saat (36 canlı + 36 video); superviziya — ayda 2 fərdi sessiya'],
@@ -406,7 +406,7 @@ export const PROGRAMS = {
           'Those engaged in official coaching who want to work in this field',
           'Those who want to deepen professional knowledge and skills in mental health'
         ],
-        teachers: [['Kenan Ragimov', 'live demonstration of real sessions, supervision, final assessment']],
+        teachers: [['Kenan Ragimoff', 'live demonstration of real sessions, supervision, final assessment']],
         facts: [
           ['Duration', '12 months'],
           ['Volume', '864 hours: 72 hrs per month (36 live + 36 video); supervision — 2 individual sessions per month'],
@@ -486,14 +486,14 @@ export const PROGRAMS = {
       },
       az: {
         title: 'Psixodiaqnostika',
-        lead: 'Psixi funksiyalar və onların ölçülməsi, psixopatologiya, XBT-11 / XBT-10 / DSM-5 üzrə diaqnostika — diaqnozun əsaslandırılması. Proqramın əsas mənbəyi — Kənan Rəhimovun «Klinik Psixiatriya» sorğu kitabı: dörd dildə (Azərbaycan, rus, ingilis, türk).',
+        lead: 'Psixi funksiyalar və onların ölçülməsi, psixopatologiya, XBT-11 / XBT-10 / DSM-5 üzrə diaqnostika — diaqnozun əsaslandırılması. Proqramın əsas mənbəyi — Kənan Ragimoffun «Klinik Psixiatriya» sorğu kitabı: dörd dildə (Azərbaycan, rus, ingilis, türk).',
         forWhom: [
           'Psixoloqlar, psixoterapevtlər, həkimlər və pedaqoqlar',
           'Psixologiya tələbələri və yeni başlayan mütəxəssislər',
           'Ali təhsil tələb olunmur; psixologiya təhsili olanlar üçün daha geniş imkanlar açılır',
           'Qrupda iştirak üçün qeydiyyat — yerlərin sayı məhduddur'
         ],
-        teachers: [['Kənan Rəhimov', 'tədrisçi və proqram rəhbəri']],
+        teachers: [['Kənan Ragimoff', 'tədrisçi və proqram rəhbəri']],
         facts: [
           ['Müddət', '3 ay təlim + 6 ay qrupda superviziya'],
           ['Həcm', 'Təlim: həftədə 2 dəfə × 2 saat; superviziya: həftədə 1 dəfə, 6 ay'],
@@ -525,14 +525,14 @@ export const PROGRAMS = {
       },
       en: {
         title: 'Psychodiagnostics',
-        lead: 'Mental functions and how they are measured, psychopathology, and diagnosis under ICD-11 / ICD-10 / DSM-5 — justifying a diagnosis. The main source is Kenan Ragimov’s reference book “Clinical Psychiatry”, in four languages (Azerbaijani, Russian, English, Turkish).',
+        lead: 'Mental functions and how they are measured, psychopathology, and diagnosis under ICD-11 / ICD-10 / DSM-5 — justifying a diagnosis. The main source is Kenan Ragimoff’s reference book “Clinical Psychiatry”, in four languages (Azerbaijani, Russian, English, Turkish).',
         forWhom: [
           'Psychologists, psychotherapists, doctors and educators',
           'Psychology students and early-career specialists',
           'Higher education is not required; those with a background in psychology have wider opportunities',
           'Enrolment in the group — places are limited'
         ],
-        teachers: [['Kenan Ragimov', 'tutor and head of the programme']],
+        teachers: [['Kenan Ragimoff', 'tutor and head of the programme']],
         facts: [
           ['Duration', '3 months of training + 6 months of group supervision'],
           ['Volume', 'Classes: twice a week × 2 hours; supervision: weekly, 6 months'],
@@ -595,7 +595,7 @@ export const PROGRAMS = {
         title: "Koqnitiv-davranış terapiyası",
         lead: "Koqnitiv-davranış terapiyasının (KDT) əsasları: model, texnikalar, protokollar və müasir istiqamətlər — hər dərsdə praktika ilə.",
         forWhom: ["Psixoloqlar, psixoterapevtlər və həkimlər", "Psixologiya fakültələrinin tələbələri və fəaliyyətə yeni başlayan mütəxəssislər", "Təşviş və depressiya ilə strukturlaşdırılmış iş metodunu mənimsəmək istəyənlər"],
-        teachers: [['Kənan Rəhimov', 'proqramı aparır']],
+        teachers: [['Kənan Ragimoff', 'proqramı aparır']],
         facts: [
           ['Müddət', '3 ay təlim + 6 ay qrupda superviziya'],
           ["Həcm", "48 saat: həftədə 2 dərs, hər biri 2 saat + 24 superviziya sessiyası"],
@@ -616,7 +616,7 @@ export const PROGRAMS = {
         title: "Cognitive Behavioural Therapy",
         lead: "Foundations of cognitive behavioural therapy (CBT): the model, techniques, protocols and modern approaches — with practice in every class.",
         forWhom: ["Psychologists, psychotherapists and physicians", "Psychology students and early-career specialists", "Those who want a structured method for working with anxiety and depression"],
-        teachers: [['Kenan Ragimov', 'leads the programme']],
+        teachers: [['Kenan Ragimoff', 'leads the programme']],
         facts: [
           ['Duration', '3 months of training + 6 months of group supervision'],
           ["Volume", "48 hours: 2 classes a week, 2 hours each + 24 supervision sessions"],
@@ -686,7 +686,7 @@ export const PROGRAMS = {
           'Freyd mətnləri ilə işləməyə hazır olanlar',
           'Ali təhsil tələb olunmur; psixologiya təhsili olanlar üçün daha geniş imkanlar açılır'
         ],
-        teachers: [['Kənan Rəhimov', 'tədrisçi və proqram rəhbəri; Freyd irsinin Azərbaycan dilinə tərcüməsi layihəsinin müəllifi']],
+        teachers: [['Kənan Ragimoff', 'tədrisçi və proqram rəhbəri; Freyd irsinin Azərbaycan dilinə tərcüməsi layihəsinin müəllifi']],
         facts: [
           ['Müddət', '3 ay nəzəriyyə + 6 ay qrupda superviziya'],
           ['Həcm', '48 saat nəzəriyyə + 24 superviziya sessiyası'],
@@ -723,7 +723,7 @@ export const PROGRAMS = {
           'Those ready to work with Freud’s texts',
           'Higher education is not required; those with a background in psychology have wider opportunities'
         ],
-        teachers: [['Kenan Ragimov', 'tutor and head of the programme; author of the project translating Freud’s legacy into Azerbaijani']],
+        teachers: [['Kenan Ragimoff', 'tutor and head of the programme; author of the project translating Freud’s legacy into Azerbaijani']],
         facts: [
           ['Duration', '3 months of theory + 6 months of group supervision'],
           ['Volume', '48 hours of theory + 24 supervision sessions'],

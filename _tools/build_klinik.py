@@ -28,13 +28,13 @@ BACK = ["elave-skalalar", "elave-acde", "yekun", "melumat", "terminoloji-luget",
 
 # сведения о книге (названия и описание — из JSON-LD и титула источника; печатные страницы — из каталога магазина)
 BOOK = {
-    "az": {"t": "Klinik Psixiatriya", "author": "Kənan Rəhimov", "kind": "Dərslik", "sub": "Psixiatrik pozuntuların diaqnostikası və müalicəsi üzrə klinik bələdçi. ICD-11, DSM-5.",
+    "az": {"t": "Klinik Psixiatriya", "author": "Kənan Ragimoff", "kind": "Dərslik", "sub": "Psixiatrik pozuntuların diaqnostikası və müalicəsi üzrə klinik bələdçi. ICD-11, DSM-5.",
            "lab": ["Müəllif", "İlk nəşr", "Dillər", "Çap", "Fəsillər", "Pozuntular"], "print": "B5 · 822 səh."},
     "ru": {"t": "Клиническая психиатрия", "author": "Кенан Рагимов", "kind": "Учебник", "sub": "Клиническое руководство по диагностике и лечению психических расстройств. ICD-11, DSM-5.",
            "lab": ["Автор", "Первое издание", "Языки", "Печать", "Глав", "Расстройств"], "print": "B5 · 887 стр."},
-    "en": {"t": "Clinical Psychiatry", "author": "Kenan Ragimov", "kind": "Textbook", "sub": "A clinical guide to the diagnosis and treatment of psychiatric disorders. ICD-11, DSM-5.",
+    "en": {"t": "Clinical Psychiatry", "author": "Kenan Ragimoff", "kind": "Textbook", "sub": "A clinical guide to the diagnosis and treatment of psychiatric disorders. ICD-11, DSM-5.",
            "lab": ["Author", "First edition", "Languages", "Print", "Chapters", "Disorders"], "print": "B5 · 790 pp."},
-    "tr": {"t": "Klinik Psikiyatri", "author": "Kenan Ragimov", "kind": "Ders kitabı", "sub": "Psikiyatrik bozuklukların tanısı ve tedavisi üzerine klinik rehber. ICD-11, DSM-5.",
+    "tr": {"t": "Klinik Psikiyatri", "author": "Kenan Ragimoff", "kind": "Ders kitabı", "sub": "Psikiyatrik bozuklukların tanısı ve tedavisi üzerine klinik rehber. ICD-11, DSM-5.",
            "lab": ["Yazar", "İlk baskı", "Diller", "Baskı", "Bölüm", "Bozukluk"], "print": "B5"},
 }
 COVER = "/books/covers/klinik.jpg"
