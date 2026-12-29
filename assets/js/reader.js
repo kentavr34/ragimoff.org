@@ -3,7 +3,8 @@
    собирает _tools/build_library.py. Новая книга или язык не требуют новых страниц.
    Как в прежней читалке: одна глава на экране, листание кнопками, клавишами ←/→ и свайпом, оглавление, размер шрифта,
    сноски во всплывающем окне, место чтения запоминается. Рама (шапка, темы, язык) — chrome.js, стили — site.css (раздел RDR). */
-import { initChrome, esc } from './chrome.js?v=12291955';
+import { initChrome, esc } from './chrome.js?v=12300215';
+import { marks, markAdd, markDel, markBack, onMarks, lastOf, lastSet, openPanel, setPanel, TX, ICO } from './bookmarks.js?v=12300215';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11121146', q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))), bid = (q.get('b') || '').replace(/[^\w-]/g, '');
@@ -46,11 +47,11 @@ document.addEventListener('keydown', e => {
   }
 }, true);
 /* скопированный из книги текст уходит с подписью автора и ссылкой на источник */
+const copyTail = () => { const L = law(); return `\n\n— ${L.by}${B && B.t && B.t[lang] ? ', «' + B.t[lang] + '»' : ''}. ${L.src}: ${location.origin}${location.pathname}`; };
 document.addEventListener('copy', e => {
   const s = getSelection(), txt = s ? String(s) : '';
   if (!txt.trim() || !e.clipboardData || !s.anchorNode || !$('#rdChap') || !$('#rdChap').contains(s.anchorNode)) return;
-  const L = law(), tail = `\n\n— ${L.by}${B && B.t && B.t[lang] ? ', «' + B.t[lang] + '»' : ''}. ${L.src}: ${location.origin}${location.pathname}`;
-  e.clipboardData.setData('text/plain', txt + tail); e.preventDefault();
+  e.clipboardData.setData('text/plain', txt + copyTail()); e.preventDefault();
 });
 const SITE = ['az', 'ru', 'en'];
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -60,7 +61,7 @@ const u = () => U[B ? lang : site] || U[site] || U.ru, toc = () => (B && B.toc[l
 const idxById = id => { const k = toc().findIndex(x => x.id === id); return k < 0 ? 0 : k + 1; };
 const cd = c => esc(c).replace(/–/g, '⁠–<wbr>');   /* тире держится за первой частью; при крупном шрифте вторая часть кода уходит на новую строку (слово Кенана 23.11.2026) */
 const pad = n => String(n).padStart(2, '0');
-const hrefDyn = i => 'read.html?b=' + bid + (toc()[i - 1] && toc()[i - 1].id ? '&p=' + encodeURIComponent(toc()[i - 1].id) : '&c=' + i);
+const hrefDyn = i => 'read.html?b=' + bid + (toc()[i - 1] && toc()[i - 1].id ? '&p=' + encodeURIComponent(toc()[i - 1].id) : '&c=' + i) + '&l=' + lang;
 /* на постоянной странице (/<язык>/read/<книга>/<глава>.html) адрес главы — тоже постоянный, чтобы ссылкой можно было поделиться с превью */
 const hrefOf = i => window.__LANG && lang === window.__LANG ? '/' + lang + '/read/' + bid + '/' + (i ? (toc()[i - 1] && toc()[i - 1].id ? encodeURIComponent(toc()[i - 1].id) : i) : 'index') + '.html' : hrefDyn(i);
 const trees = () => (B && B.trees && B.trees[lang]) || null;
@@ -133,29 +134,31 @@ function turkVisitor() {
   return tz === 'Europe/Istanbul' || tz === 'Asia/Istanbul' || ls[0] === 'tr';
 }
 function frame() {
-  const t = u(), saved = +(store.get(posKey()) || 0);
+  const t = u(), lr = lastOf(bid), saved = (lr && lr.l === lang && chapOf(lr)) || +(store.get(posKey()) || 0);
   document.documentElement.style.setProperty('--rd-fs', fs + 'rem'); document.documentElement.style.setProperty('--rd-k', (fs / 1.1).toFixed(3));
   $('#rdTocT').textContent = t.toc; $('#rdTocX').setAttribute('aria-label', t.close);
   /* боковое меню книги: «Все книги» и язык книги кнопками из двух букв (слово Кенана 17.11.2026) */
   { let g = $('#rdTocLg'); if (!g) { g = document.createElement('div'); g.id = 'rdTocLg'; g.className = 'rdr__lg rdr__lg--toc'; $('.rdr__toch').after(g); }
     g.innerHTML = `<a class="rdr__lib" href="shop.html">← ${esc(t.lib)}</a>` + (B.langs.length > 1 ? `<span class="rdr__lgs" role="group" aria-label="${esc(t.lng)}">${B.langs.map(l => `<button type="button" data-rl="${l}" aria-pressed="${String(l === lang)}" aria-label="${esc((t.short && t.short[l]) || l)}">${l.toUpperCase()}</button>`).join('')}</span>` : '')
-      + `<span class="rdr__fs" role="group" aria-label="${esc(t.fs)}"><button type="button" data-fs="m" aria-label="${esc(t.fs)} −">A−</button><button type="button" data-fs="p" aria-label="${esc(t.fs)} +">A+</button></span>`; }
+      + `<span class="rdr__fs" role="group" aria-label="${esc(t.fs)}"><button type="button" data-fs="m" aria-label="${esc(t.fs)} −">A−</button><button type="button" data-fs="p" aria-label="${esc(t.fs)} +">A+</button></span>`
+      + `<button type="button" class="rdr__bml" data-rd-marks>${ICO.mark}<span>${esc((TX[lang] || TX.ru).h)}</span></button>`; }
   $('#rdTocL').innerHTML = `<li><a href="#" data-go="0"><span>—</span><b>${esc(t.title)}</b></a></li>` + toc().map(li).join('');
   /* шапка читалки = шапка сайта (один элемент): полный логотип, тема и язык — по одной кругляшке, A−, A+, меню книги */
-  $('#rdBar').innerHTML = `<a class="logo rdr__home" href="index.html" aria-label="Doctor Ragimoff — ${esc(t.home)}"><span class="logo__r">R<i></i></span><span class="logo__w">AGIMOFF</span></a><b class="rdr__bt">${esc(B.t[lang])}</b><span class="rdr__tools">${themes(t)}${B.langs.length > 1 ? `<span class="rdr__lg" role="group" aria-label="${esc(t.lng)}">${B.langs.map(l => `<button type="button" data-rl="${l}" aria-pressed="${String(l === lang)}" aria-label="${esc((t.short && t.short[l]) || l)}">${l.toUpperCase()}</button>`).join('')}</span>` : ''}<button type="button" id="rdFsM" aria-label="${esc(t.fs)} −">A−</button><button type="button" id="rdFsP" aria-label="${esc(t.fs)} +">A+</button><button type="button" id="rdTocB" class="rdr__menu" aria-label="${esc(t.toc)}"><i></i><i></i></button></span>`;
+  $('#rdBar').innerHTML = `<a class="logo rdr__home" href="index.html" aria-label="Doctor Ragimoff — ${esc(t.home)}"><span class="logo__r">R<i></i></span><span class="logo__w">AGIMOFF</span></a><b class="rdr__bt">${esc(B.t[lang])}</b><span class="rdr__tools">${themes(t)}${B.langs.length > 1 ? `<span class="rdr__lg" role="group" aria-label="${esc(t.lng)}">${B.langs.map(l => `<button type="button" data-rl="${l}" aria-pressed="${String(l === lang)}" aria-label="${esc((t.short && t.short[l]) || l)}">${l.toUpperCase()}</button>`).join('')}</span>` : ''}<button type="button" id="rdFsM" aria-label="${esc(t.fs)} −">A−</button><button type="button" id="rdFsP" aria-label="${esc(t.fs)} +">A+</button>${toolMark()}<button type="button" id="rdTocB" class="rdr__menu" aria-label="${esc(t.toc)}"><i></i><i></i></button></span>`;
   const others = B.langs.filter(l => l !== lang);
   const note = (others.length ? `<p class="rdr__langs"><span>${esc(t.other)}</span>${others.map(l => `<button type="button" class="chip" data-rl="${l}">${esc(t.short[l] || l)}</button>`).join('')}</p>` : '');
   $('#rdTitle').innerHTML = `<div class="rdr__tp">${cover()}<div class="rdr__ti">${B.kicker[lang] ? `<p class="pp__kind">${esc(B.kicker[lang])}</p>` : ''}<h1 class="pp__t${B.t[lang].length > 40 ? ' pp__t--long' : ''}">${esc(B.t[lang])}</h1>${B.sub[lang] ? `<p class="pp__lead">${esc(B.sub[lang])}</p>` : ''}
     <dl class="rdr__meta">${(B.meta[lang] || []).map(m => `<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>${note}
     <p class="rdr__more"><a class="sh__link" href="book.html?b=${bid}">${esc(t.about)}</a></p>
-    <p class="pp__cta"><button type="button" class="btn" data-go="${saved > 0 && saved <= N() ? saved : 1}">${esc(saved > 0 && saved <= N() ? t.cont : t.start)}</button></p></div></div>
+    <p class="pp__cta"><button type="button" class="btn" data-cont data-go="${saved > 0 && saved <= N() ? saved : 1}">${esc(saved > 0 && saved <= N() ? t.cont : t.start)}</button></p></div></div>
     <nav class="rdr__contents" aria-label="${esc(t.toc)}"><h2 class="pp__h">${esc(t.toc)}</h2><ol>${toc().map(li).join('')}</ol></nav>`;
-  renderTocs(); lawNote();
+  renderTocs(); lawNote(); dock();
   document.title = B.t[lang] + ' — Doctor Ragimoff'; document.documentElement.lang = lang;
 }
 
-async function show(i, push, hash) {
-  const my = ++turn, t = u();
+/* at — место внутри главы: закладка или запомненное место чтения */
+async function show(i, push, hash, at) {
+  const my = ++turn, t = u(); clearTimeout(lastT); if (cur > 0) keepPlace();
   cur = Math.max(0, Math.min(N(), i | 0));
   document.body.classList.toggle('is-reading', cur > 0); document.body.classList.remove('rd-toc-open');
   $('#rdTitle').hidden = cur !== 0; $('#rdChap').hidden = cur === 0; $('#rdPager').hidden = cur === 0;
@@ -179,7 +182,8 @@ async function show(i, push, hash) {
     nx.hidden = cur >= N(); if (cur < N()) { nx.querySelector('span').textContent = toc()[cur].t; nx.querySelector('i').textContent = t.next + ' →'; }
   }
   bodyCls();
-  scrollTo(0, 0); if (hash && cur) anchor(hash); progress();
+  scrollTo(0, 0); if (hash && cur) anchor(hash); else if (at && cur) toPlace(at); progress();
+  document.body.classList.remove('rd-dock-off'); if (cur) { clearTimeout(lastT); lastT = setTimeout(keepPlace, 700); markPaint(); hintFirst(); }
 }
 function anchor(h) { let el = null; try { el = document.getElementById(decodeURIComponent(String(h).replace(/^#/, ''))); } catch (e) {} if (el) el.scrollIntoView(); return !!el; }
 function progress() { const d = document.documentElement, h = d.scrollHeight - innerHeight, p = cur > 0 && h > 0 ? scrollY / h : 0; $('#rdProg').style.transform = 'scaleX(' + ((Math.max(0, cur - 1) + p) / Math.max(1, N())).toFixed(4) + ')'; }
@@ -194,13 +198,20 @@ const page = initChrome({
     const init = !$('#rdTocL').children.length, keep = curId; lang = want;
     frame();
     const oldCh = (location.hash.match(/^#ch(\d+)$/) || [])[1];
-    if (init) show(Math.min(oldCh ? +oldCh : startIdx(), N()), false, oldCh ? '' : location.hash); else show(keep ? (idxById(keep) || cur) : cur, false);
+    if (!init) { const m = hereRec(); show(keep ? (idxById(keep) || cur) : cur, false, '', m && m.l === lang ? m : null); return; }
+    /* 30.12.2026: вход в книгу. z — открыть закладку (номер) или запомненное место (last). Вход «с начала книги» (кнопка «Читать» на странице
+       книги ведёт на index) и повторное открытие той же главы — на то место, где читатель остановился. */
+    const z = q.get('z'), lr = lastOf(bid), mk = z && z !== 'last' ? marks().find(x => x.id === z) : null, same = lr && lr.l === lang ? lr : null;
+    let at = mk || (z === 'last' ? same : null), to = Math.min(oldCh ? +oldCh : startIdx(), N());
+    if (!at && !oldCh && !location.hash && same) { const k = chapOf(same); if (k && k <= N() && (k === to || /\/read\/[\w-]+\/(index(\.html)?)?$/.test(location.pathname))) at = same; }
+    if (at && chapOf(at) && chapOf(at) <= N()) { await show(chapOf(at), false, '', at); if (!mk && (at.i > 2 || chapOf(at) > 1)) toast(w().here, w().top, () => scrollTo(0, 0)); }
+    else show(to, false, oldCh ? '' : location.hash);
   },
 });
 page.watch();
 
 document.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); show(+go.dataset.go, true); return; }
+  const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); const lr = go.hasAttribute('data-cont') ? lastOf(bid) : null; show(+go.dataset.go, true, '', lr && lr.l === lang && chapOf(lr) === +go.dataset.go ? lr : null); return; }
   let rl = e.target.closest('[data-rl]');
   /* язык книги в шапке — одна кругляшка: нажатие на текущий язык — следующий язык издания (AZ → RU → EN → TR) */
   if (rl && rl.closest('.rdr__bar') && rl.getAttribute('aria-pressed') === 'true') { const all = [...rl.parentElement.querySelectorAll('[data-rl]')]; rl = all[(all.indexOf(rl) + 1) % all.length]; }
@@ -248,7 +259,7 @@ const selected = () => { const s = getSelection(); return !!s && !s.isCollapsed;
 let sw = null;
 document.addEventListener('touchstart', e => {
   const p = e.touches[0], el = e.target.nodeType === 1 ? e.target : e.target.parentElement, vv = window.visualViewport;
-  if (!B || e.touches.length > 1 || !el || document.body.classList.contains('rd-toc-open') || selected() || (vv && vv.scale > 1.05) || el.closest('input, textarea, select, #rdToc, #rdPop, #lb') || sideScroll(el)) { sw = null; return; }
+  if (!B || e.touches.length > 1 || !el || document.documentElement.classList.contains('bm-open') || document.body.classList.contains('rd-hint') || el.closest('.rdr__dock, .rdr__sel, .rdr__toast') || document.body.classList.contains('rd-toc-open') || selected() || (vv && vv.scale > 1.05) || el.closest('input, textarea, select, #rdToc, #rdPop, #lb') || sideScroll(el)) { sw = null; return; }
   sw = { x: p.clientX, y: p.clientY, lx: p.clientX, ly: p.clientY, t: Date.now() };
 }, { passive: true });
 document.addEventListener('touchmove', e => { if (!sw) return; if (e.touches.length > 1) { sw = null; return; } sw.lx = e.touches[0].clientX; sw.ly = e.touches[0].clientY; }, { passive: true });
@@ -258,19 +269,137 @@ const swipeEnd = e => {
   if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4 || Date.now() - g.t > 1500 || selected()) return;
   if (dx > 0) { if (cur > 0) show(cur - 1, true); return; }
   if (cur > 0) { if (cur < N()) show(cur + 1, true); return; }
-  const s = +(store.get(posKey()) || 0); show(s > 0 && s <= N() ? s : 1, true);   /* титул: то же, что кнопка «Начать / Продолжить чтение» */
+  const cb = $('#rdTitle [data-cont]'); if (cb) cb.click();   /* титул: то же, что кнопка «Начать / Продолжить чтение» */
 };
 document.addEventListener('touchend', swipeEnd, { passive: true }); document.addEventListener('touchcancel', swipeEnd, { passive: true });
 
 /* МЕСТО ЧТЕНИЯ при повороте телефона и смене размера букв: строка, которая была вверху экрана, остаётся вверху (25.12.2026) */
 const topLine = () => {
   if (!cur) return null; const b = $('#rdBar').getBoundingClientRect().bottom + 4;
-  for (const el of $$('#rdChap .rdr__ch > *, #rdChap .rdr__body p, #rdChap .rdr__body li, #rdChap .rdr__body tr, #rdChap .rdr__body h2, #rdChap .rdr__body h3, #rdChap .rdr__body h4')) { const r = el.getBoundingClientRect(); if (r.height && r.bottom > b) return { el, f: Math.max(0, (b - r.top) / r.height), d: Math.max(0, r.top - b) }; }
+  for (const el of blocks()) { const r = el.getBoundingClientRect(); if (r.height && r.bottom > b) return { el, f: Math.max(0, (b - r.top) / r.height), d: Math.max(0, r.top - b) }; }
   return null;
 };
 const toLine = m => { if (!m || !m.el.isConnected) return; const r = m.el.getBoundingClientRect(), b = $('#rdBar').getBoundingClientRect().bottom + 4; scrollBy(0, r.top + r.height * m.f - b - m.d); };
 let mark = null, vw = innerWidth, rst = 0, quiet = 0;
 addEventListener('scroll', () => { if (innerWidth !== vw || Date.now() < quiet) return; clearTimeout(rst); rst = setTimeout(() => { mark = topLine(); }, 120); }, { passive: true });
-addEventListener('resize', () => { if (innerWidth === vw) return; vw = innerWidth; quiet = Date.now() + 500; clearTimeout(rst); const m = scrollY > 40 ? mark : null; if (!m) return; toLine(m); setTimeout(() => { toLine(m); progress(); }, 250); });
+addEventListener('resize', () => { if (innerWidth === vw) return; vw = innerWidth; quiet = Date.now() + 500; dq = quiet; clearTimeout(rst); const m = scrollY > 40 ? mark : null; if (!m) return; toLine(m); setTimeout(() => { toLine(m); progress(); }, 250); });
+/* ЗАКЛАДКИ, МЕСТО ЧТЕНИЯ, КОПИРОВАНИЕ, ПОДСКАЗКИ (слово Кенана 30.12.2026, со слов студентов). Хранение и панель — bookmarks.js. */
+const W = {
+  ru: { add: 'Поставить закладку', rem: 'Убрать закладку', ok: 'Закладка поставлена', bad: 'Не удалось сохранить: память браузера закрыта или заполнена', all: 'Все закладки', here: 'Продолжаем с места, где вы остановились', top: 'В начало главы', copy: 'Копировать', copied: 'Скопировано', nocopy: 'Не удалось скопировать', mark: 'В закладки',
+        ht: 'Как удобнее читать', h: ['Размер букв — попробуйте прямо здесь', 'Закладка на этом месте — одним нажатием', 'Все ваши закладки: открыть или удалить', 'Выделите текст — появится кнопка «Копировать»', 'Листайте главы вбок. Экран можно повернуть'], hs: 'Место, где вы остановились, запоминается само.', hk: 'Понятно' },
+  az: { add: 'Əlfəcin qoyun', rem: 'Əlfəcini götürün', ok: 'Əlfəcin qoyuldu', bad: 'Yadda saxlamaq mümkün olmadı: brauzerin yaddaşı bağlıdır və ya doludur', all: 'Bütün əlfəcinlər', here: 'Dayandığınız yerdən davam edirik', top: 'Fəslin əvvəlinə', copy: 'Kopyalayın', copied: 'Kopyalandı', nocopy: 'Kopyalamaq mümkün olmadı', mark: 'Əlfəcinlərə',
+        ht: 'Necə daha rahat oxumalı', h: ['Hərflərin ölçüsü — elə burada yoxlayın', 'Bu yerə əlfəcin — bir toxunuşla', 'Bütün əlfəcinləriniz: açın və ya silin', 'Mətni seçin — «Kopyalayın» düyməsi görünəcək', 'Fəsilləri yana sürüşdürün. Ekranı çevirmək olar'], hs: 'Dayandığınız yer özü yadda qalır.', hk: 'Aydındır' },
+  en: { add: 'Add a bookmark', rem: 'Remove the bookmark', ok: 'Bookmark added', bad: 'Could not save: browser storage is blocked or full', all: 'All bookmarks', here: 'Continuing from where you stopped', top: 'To the start of the chapter', copy: 'Copy', copied: 'Copied', nocopy: 'Could not copy', mark: 'Bookmark',
+        ht: 'Reading tips', h: ['Text size — try it right here', 'Bookmark this place with one tap', 'All your bookmarks: open or delete', 'Select text and a Copy button appears', 'Swipe sideways to change chapters. You can rotate the screen'], hs: 'The place where you stopped is remembered automatically.', hk: 'Got it' },
+  tr: { add: 'Yer imi koy', rem: 'Yer imini kaldır', ok: 'Yer imi kondu', bad: 'Kaydedilemedi: tarayıcı belleği kapalı veya dolu', all: 'Tüm yer imleri', here: 'Kaldığınız yerden devam ediyoruz', top: 'Bölümün başına', copy: 'Kopyala', copied: 'Kopyalandı', nocopy: 'Kopyalanamadı', mark: 'Yer imi',
+        ht: 'Daha rahat okumak için', h: ['Yazı boyutu — hemen burada deneyin', 'Bu yere tek dokunuşla yer imi', 'Tüm yer imleriniz: açın veya silin', 'Metni seçin, «Kopyala» düğmesi çıkar', 'Bölümler arasında yana kaydırın. Ekranı çevirebilirsiniz'], hs: 'Kaldığınız yer kendiliğinden hatırlanır.', hk: 'Anladım' },
+};
+const w = () => W[lang] || W[site] || W.ru;
+const blocks = () => $$('#rdChap .rdr__ch > *, #rdChap .rdr__body p, #rdChap .rdr__body li, #rdChap .rdr__body tr, #rdChap .rdr__body h2, #rdChap .rdr__body h3, #rdChap .rdr__body h4');
+const snip = el => el.textContent.replace(/\s+/g, ' ').trim().slice(0, 90);
+const rec = (el, f) => { const x = toc()[cur - 1] || {}; return { b: bid, l: lang, p: x.id || '', c: cur, i: Math.max(0, blocks().indexOf(el)), f: +(f || 0).toFixed(3), s: snip(el), ct: x.t || '', bt: B.t[lang] || '' }; };
+const hereRec = () => { if (!cur || !$('#rdChap .rdr__body') || $('#rdChap .rdr__load')) return null; const m = scrollY > 40 ? topLine() : null, el = m ? m.el : blocks()[0]; return el ? rec(el, m ? m.f : 0) : null; };
+/* абзац закладки: по номеру, а если книгу с тех пор исправили — по началу абзаца, ближайший к прежнему номеру */
+function blockOf(r) {
+  const a = blocks(); if (!a.length) return null;
+  if (a[r.i] && (!r.s || snip(a[r.i]) === r.s)) return a[r.i];
+  const k = String(r.s || '').slice(0, 40), h = k ? a.filter(x => snip(x).slice(0, 40) === k) : [];
+  return h.length ? h.reduce((p, x) => Math.abs(a.indexOf(x) - r.i) < Math.abs(a.indexOf(p) - r.i) ? x : p) : a[Math.min(r.i || 0, a.length - 1)];
+}
+function toPlace(r) {
+  const el = blockOf(r); if (!el || !(r.i > 0 || r.f > 0)) return false; dq = Date.now() + 600;
+  const m = { el, f: r.f || 0, d: 0 }, go = () => { if (el.getBoundingClientRect().height) toLine(m); };
+  go(); const y = scrollY; setTimeout(() => { if (Math.abs(scrollY - y) < 4) go(); progress(); }, 300);   /* шрифт и картинки догрузились */
+  return true;
+}
+const chapOf = r => (r.p && idxById(r.p)) || (+r.c || 0);
+/* запомнить место: после остановки прокрутки и при сворачивании приложения */
+let lastT = 0;
+const keepPlace = () => { const r = B && hereRec(); if (r) lastSet(r); };
+addEventListener('scroll', () => { clearTimeout(lastT); lastT = setTimeout(() => { keepPlace(); markState(); }, 400); }, { passive: true });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepPlace(); });
+addEventListener('pagehide', keepPlace);
+
+/* закладки этой главы, видимые сейчас на экране */
+const mine = () => marks().filter(m => m.b === bid && m.l === lang && chapOf(m) === cur);
+const seenMarks = () => { const t = $('#rdBar').getBoundingClientRect().bottom, z = innerHeight; return mine().filter(m => { const el = blockOf(m); if (!el) return false; const r = el.getBoundingClientRect(); return r.height && r.bottom > t + 2 && r.top < z; }); };
+function markState() {
+  const on = cur > 0 && seenMarks().length > 0;
+  $$('[data-rd-mark]').forEach(b => { b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? w().rem : w().add); b.title = on ? w().rem : w().add; });
+}
+function markPaint() { $$('#rdChap .rd-mk').forEach(x => x.classList.remove('rd-mk')); if (cur) mine().forEach(m => { const el = blockOf(m); if (el && el.tagName !== 'TR') el.classList.add('rd-mk'); }); markState(); }
+onMarks(() => { if (B) markPaint(); });
+function markToggle() {
+  const on = seenMarks();
+  if (on.length) { on.forEach(m => markDel(m.id)); toast(TX[lang] ? TX[lang].gone : TX.ru.gone, (TX[lang] || TX.ru).undo, () => on.forEach(markBack)); return; }
+  const r = hereRec(); if (r) toast(markAdd(r) ? w().ok : w().bad, w().all, openPanel);
+}
+
+let toastT = 0;
+function toast(text, act, fn) {
+  let b = $('#rdToast'); if (!b) { b = document.createElement('div'); b.id = 'rdToast'; b.className = 'rdr__toast'; b.setAttribute('role', 'status'); document.body.appendChild(b); void b.offsetHeight; }
+  b.innerHTML = `<span>${esc(text)}</span>${act ? `<button type="button">${esc(act)}</button>` : ''}`;
+  const off = () => b.classList.remove('is-in'); if (act) b.querySelector('button').onclick = () => { off(); fn(); };
+  b.classList.add('is-in'); clearTimeout(toastT); toastT = setTimeout(off, 6000);
+}
+
+/* кнопки чтения: на компьютере — в шапке, на телефоне и планшете — внизу под большим пальцем (уходят при чтении вниз, возвращаются при движении вверх) */
+const toolMark = () => `<button type="button" class="rdr__mk" data-rd-mark aria-pressed="false">${ICO.mark}</button><button type="button" class="rdr__mk" data-rd-marks aria-label="${esc(w().all)}" title="${esc(w().all)}">${ICO.list}</button>`;
+function dock() {
+  let d = $('#rdDock'); if (!d) { d = document.createElement('div'); d.id = 'rdDock'; d.className = 'rdr__dock'; d.setAttribute('role', 'toolbar'); document.body.appendChild(d); }
+  d.innerHTML = `<button type="button" data-fs="m" aria-label="${esc(u().fs)} −">A−</button><button type="button" data-fs="p" aria-label="${esc(u().fs)} +">A+</button>` + toolMark(); markState();
+}
+let dy = 0, dl = 0, dq = 0;   /* dq — прокрутка самой читалкой (закладка, поворот, новая глава): кнопки не прячем */
+addEventListener('scroll', () => { const y = scrollY, k = y - dl; dl = y; if (Date.now() < dq) { dy = 0; return; } if ((k > 0) !== (dy > 0)) dy = 0; dy += k; const end = innerHeight + y > document.documentElement.scrollHeight - 80; if (y < 80 || dy < -24 || end) document.body.classList.remove('rd-dock-off'); else if (dy > 60 && !document.body.classList.contains('rd-hint')) document.body.classList.add('rd-dock-off'); }, { passive: true });
+
+/* выделил текст — «Копировать» и «В закладки»; скопированное уходит с подписью автора (обработчик copy выше) */
+let selT = 0, selTxt = '', selEl = null;
+function selBar() {
+  const s = getSelection(), a = s && s.rangeCount ? s.getRangeAt(0).startContainer : null, box = $('#rdChap .rdr__body'), n = a && (a.nodeType === 1 ? a : a.parentElement);
+  let b = $('#rdSel'); const ok = !!s && !s.isCollapsed && !!box && !!n && box.contains(n) && String(s).trim().length > 1;
+  document.body.classList.toggle('rd-sel', ok);
+  if (!ok) return;
+  selTxt = String(s).replace(/\s+/g, ' ').trim(); selEl = n.closest('p, li, tr, h2, h3, h4') || blocks()[0];
+  if (!b) {
+    b = document.createElement('div'); b.id = 'rdSel'; b.className = 'rdr__sel'; b.setAttribute('role', 'toolbar'); document.body.appendChild(b);
+    b.addEventListener('pointerdown', e => e.preventDefault()); b.addEventListener('mousedown', e => e.preventDefault());   /* выделение не должно сняться */
+    b.addEventListener('click', e => {
+      if (e.target.closest('[data-sel="copy"]')) copySel();
+      else if (e.target.closest('[data-sel="mark"]') && selEl) { const r = rec(blocks().indexOf(selEl) < 0 ? blocks()[0] : selEl, 0); r.q = selTxt.slice(0, 160); getSelection().removeAllRanges(); toast(markAdd(r) ? w().ok : w().bad, w().all, openPanel); }
+    });
+  }
+  b.innerHTML = `<button type="button" data-sel="copy">${esc(w().copy)}</button><button type="button" data-sel="mark">${esc(w().mark)}</button>`;
+}
+async function copySel() {
+  const txt = String(getSelection()); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  if (!ok) { try { await navigator.clipboard.writeText(txt + copyTail()); ok = true; } catch (e) {} }
+  if (ok) getSelection().removeAllRanges(); toast(ok ? w().copied : w().nocopy);
+}
+document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(selBar, 220); });
+
+/* подсказка о возможностях: сама — один раз, при первом открытии главы; потом — из панели закладок */
+function hint() {
+  if ($('#rdHint')) return; const t = w(), d = document.createElement('div'); d.id = 'rdHint'; d.className = 'rdr__hint'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-labelledby', 'rdHintT');
+  const ic = [`<span class="rdr__ha"><button type="button" data-fs="m" aria-label="${esc(u().fs)} −">A−</button><button type="button" data-fs="p" aria-label="${esc(u().fs)} +">A+</button></span>`, ICO.mark, ICO.list, `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 9h10v11H9zM15 9V4H5v11h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`, `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`];
+  const touch = matchMedia('(pointer: coarse)').matches;
+  d.innerHTML = `<h2 id="rdHintT">${esc(t.ht)}</h2><ul>${t.h.map((x, i) => i === 4 && !touch ? '' : `<li><i>${ic[i]}</i><span>${esc(x)}</span></li>`).join('')}</ul><p>${esc(t.hs)}</p><button type="button" class="btn btn--sm" data-hint-ok>${esc(t.hk)}</button>`;
+  document.body.appendChild(d); document.body.classList.remove('rd-dock-off'); document.body.classList.add('rd-hint'); store.set('r11_rd_hint', '1');
+  setTimeout(() => { const b = d.querySelector('[data-hint-ok]'); if (b) b.focus({ preventScroll: true }); }, 60);
+}
+const hintOff = () => { const d = $('#rdHint'); if (d) { d.remove(); document.body.classList.remove('rd-hint'); } };
+let hintT = 0;
+function hintFirst() { if (store.get('r11_rd_hint') || hintT || navigator.webdriver) return; hintT = setTimeout(() => { hintT = 0; if (cur > 0 && !store.get('r11_rd_hint')) hint(); }, 1200); }
+
+setPanel({ lang: () => lang, help: () => { if (cur < 1) show(1, true).then(hint); else hint(); },
+  go: r => { if (r.b !== bid || r.l !== lang) return false; const k = chapOf(r); if (!k) return false; document.body.classList.remove('rd-toc-open'); show(k, k !== cur, '', r); return true; } });
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-rd-mark]')) { markToggle(); return; }
+  if (e.target.closest('[data-rd-marks]')) { document.body.classList.remove('rd-toc-open'); openPanel(); return; }
+  if (e.target.closest('[data-hint-ok]')) hintOff();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hintOff(); });
+/* читалка целиком — в память приложения: закладка откроется и без интернета, если глава уже читалась */
+if ('serviceWorker' in navigator && navigator.serviceWorker.controller) setTimeout(() => { fetch('/read.html', { headers: { Accept: 'text/html' } }).catch(() => {}); }, 3000);
+
 /* приложение, установленное до 25.12.2026, держит экран вертикально: просим разрешить поворот (где браузер это не поддерживает — без последствий) */
 if (matchMedia('(display-mode: standalone)').matches && screen.orientation && screen.orientation.lock) { try { screen.orientation.lock('any').catch(() => {}); } catch (e) {} }
