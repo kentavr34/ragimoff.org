@@ -1,6 +1,6 @@
 /* Данные семи образовательных программ (ru / az / en).
    Источник: живые страницы site/{ru,az,en}/telim/*.html; правила владельца от 11.11.2026
-   (краткие программы: 3 мес. + 6 мес. групповой супервизии, 300 AZN/мес. или 800 AZN при предоплате;
+   (краткие программы: 3 мес. + 6 мес. групповой супервизии, рассрочка 9 × 100 AZN (слово Кенана 29.12.2026) или 800 AZN при предоплате;
    даты начала не указываются). */
 
 /* ---------- Общие блоки для «Общей» и «Клинической» психологии (страница «Юридические основы») ---------- */
@@ -479,7 +479,7 @@ export const PROGRAMS = {
           d: 'Программу проводит RAGIMOFF; успешно завершившие обучение получают сертификат International Psychotherapy Association. Подлинность сертификата можно проверить по QR-коду на нём или на сайте ассоциации (intpas.com).'
         },
         price: {
-          rows: [['Помесячно', '300 AZN × 3 месяца'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
+          rows: [['Помесячно', '100 AZN × 9 месяцев'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -518,7 +518,7 @@ export const PROGRAMS = {
           d: 'Proqramı RAGIMOFF keçirir; uğurla bitirən iştirakçılar International Psychotherapy Association sertifikatını alır. Sertifikatın həqiqiliyini üzərindəki QR-kodla və ya assosiasiyanın saytında (intpas.com) yoxlamaq olar.'
         },
         price: {
-          rows: [['Aylıq ödəniş', '300 AZN × 3 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
+          rows: [['Aylıq ödəniş', '100 AZN × 9 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -557,7 +557,7 @@ export const PROGRAMS = {
           d: 'The programme is run by RAGIMOFF; graduates receive a certificate of the International Psychotherapy Association. Its authenticity can be checked with the QR code on it or on the association’s website (intpas.com).'
         },
         price: {
-          rows: [['Monthly', '300 AZN × 3 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
+          rows: [['Monthly', '100 AZN × 9 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -586,7 +586,7 @@ export const PROGRAMS = {
         program: [{"t": "Модуль 1 — Основы КПТ", "items": ["История КПТ и три «волны». Когнитивная модель А. Бека и модель ABC А. Эллиса", "Структура терапии и сессии. Терапевтический альянс, совместный эмпиризм", "Когнитивная концептуализация случая", "Оценка, цели, психообразование, план лечения"]}, {"t": "Модуль 2 — Когнитивные техники", "items": ["Автоматические мысли. Дневник мыслей", "Когнитивные искажения. Сократовский диалог", "Когнитивная реструктуризация. Промежуточные убеждения и правила", "Глубинные убеждения. «Падающая стрела». Поведенческие эксперименты"]}, {"t": "Модуль 3 — Поведенческие техники", "items": ["Поведенческая активация и планирование активности", "Экспозиция: принципы, иерархия, типичные ошибки", "Навыки: решение проблем, ассертивность, релаксация и дыхание", "Домашние задания, профилактика рецидива, завершение терапии"]}, {"t": "Модуль 4 — Протоколы КПТ", "items": ["Депрессия", "Паническое расстройство и агорафобия", "Социальная тревога и генерализованное тревожное расстройство", "Обсессивно-компульсивное расстройство: экспозиция с предотвращением реакции", "ПТСР: травма-фокусированная КПТ и пролонгированная экспозиция", "Бессонница и расстройства пищевого поведения — обзор"]}, {"t": "Модуль 5 — Современные направления", "items": ["Рационально-эмотивно-поведенческая терапия А. Эллиса", "Схема-терапия Дж. Янга", "Терапия принятия и ответственности (ACT)", "Диалектическая поведенческая терапия, терапия на основе осознанности, терапия, сфокусированная на сострадании"]}, {"t": "Модуль 6 — Сравнение школ и интеграция", "items": ["КПТ и другие школы: логотерапия, личностно-ориентированная (реконструктивная) психотерапия, клиент-центрированная терапия — в чём разница", "Разбор случаев, итоговая аттестация, переход к супервизии"]}, {"t": "Супервизия · 6 месяцев (1 раз в неделю)", "items": ["Еженедельные супервизионные сессии на собственных случаях (материал анонимизируется, разбор — в группе) · 24 сессии"]}],
         doc: { t: 'Международный сертификат', d: '' },
         price: {
-          rows: [['Помесячно', '300 AZN × 3 месяца'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
+          rows: [['Помесячно', '100 AZN × 9 месяцев'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -607,7 +607,7 @@ export const PROGRAMS = {
         program: [{"t": "Modul 1 — KDT-nin əsasları", "items": ["KDT-nin tarixi və üç «dalğa». A. Bekin koqnitiv modeli və A. Ellisin ABC modeli", "Terapiyanın və sessiyanın strukturu. Terapevtik alyans, birgə empirizm", "Klinik halın koqnitiv konseptuallaşdırılması", "Qiymətləndirmə, məqsədlər, psixoedukasiya, müalicə planı"]}, {"t": "Modul 2 — Koqnitiv texnikalar", "items": ["Avtomatik fikirlər. Fikir gündəliyi", "Koqnitiv təhriflər. Sokrat dialoqu", "Koqnitiv yenidən strukturlaşdırma. Aralıq inanclar və qaydalar", "Dərin inanclar. «Düşən ox» texnikası. Davranış eksperimentləri"]}, {"t": "Modul 3 — Davranış texnikaları", "items": ["Davranış aktivasiyası və fəaliyyətin planlaşdırılması", "Ekspozisiya: prinsiplər, iyerarxiya, tipik səhvlər", "Bacarıqlar: problem həlli, assertivlik, relaksasiya və nəfəs", "Ev tapşırıqları, residivin profilaktikası, terapiyanın tamamlanması"]}, {"t": "Modul 4 — KDT protokolları", "items": ["Depressiya", "Panik pozuntusu və aqorafobiya", "Sosial təşviş və ümumiləşmiş təşviş pozuntusu", "Obsessiv-kompulsiv pozuntu: ekspozisiya və reaksiyanın qarşısının alınması", "PTSP: travmaya yönəlmiş KDT və uzadılmış ekspozisiya", "Yuxusuzluq və qida qəbulu pozuntuları — icmal"]}, {"t": "Modul 5 — Müasir istiqamətlər", "items": ["A. Ellisin rasional-emotiv-davranış terapiyası", "C. Yanqın sxem-terapiyası", "Qəbul və öhdəlik terapiyası (ACT)", "Dialektik davranış terapiyası, şüurlu diqqətlilik əsaslı koqnitiv terapiya, şəfqətə yönəlmiş terapiya"]}, {"t": "Modul 6 — Məktəblərin müqayisəsi və inteqrasiya", "items": ["KDT və digər məktəblər: loqoterapiya, şəxsiyyətə yönəlmiş (rekonstruktiv) psixoterapiya, kliyentə mərkəzləşmiş terapiya — fərq nədədir", "Klinik halların təhlili, yekun attestasiya, superviziyaya keçid"]}, {"t": "Superviziya · 6 ay (həftədə 1 dəfə)", "items": ["Öz klinik hallarınız üzrə həftəlik superviziya sessiyaları (material anonimləşdirilir, təhlil qrupda aparılır) · 24 sessiya"]}],
         doc: { t: 'Beynəlxalq sertifikat', d: '' },
         price: {
-          rows: [['Aylıq ödəniş', '300 AZN × 3 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
+          rows: [['Aylıq ödəniş', '100 AZN × 9 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -628,7 +628,7 @@ export const PROGRAMS = {
         program: [{"t": "Module 1 — Foundations of CBT", "items": ["History of CBT and its three “waves”. A. Beck’s cognitive model and A. Ellis’s ABC model", "Structure of therapy and of a session. Therapeutic alliance, collaborative empiricism", "Cognitive case conceptualisation", "Assessment, goals, psychoeducation, treatment plan"]}, {"t": "Module 2 — Cognitive techniques", "items": ["Automatic thoughts. Thought record", "Cognitive distortions. Socratic dialogue", "Cognitive restructuring. Intermediate beliefs and rules", "Core beliefs. The downward arrow. Behavioural experiments"]}, {"t": "Module 3 — Behavioural techniques", "items": ["Behavioural activation and activity scheduling", "Exposure: principles, hierarchy, common mistakes", "Skills: problem solving, assertiveness, relaxation and breathing", "Homework, relapse prevention, ending therapy"]}, {"t": "Module 4 — CBT protocols", "items": ["Depression", "Panic disorder and agoraphobia", "Social anxiety and generalised anxiety disorder", "Obsessive-compulsive disorder: exposure and response prevention", "PTSD: trauma-focused CBT and prolonged exposure", "Insomnia and eating disorders — an overview"]}, {"t": "Module 5 — Modern approaches", "items": ["A. Ellis’s rational emotive behaviour therapy", "J. Young’s schema therapy", "Acceptance and commitment therapy (ACT)", "Dialectical behaviour therapy, mindfulness-based cognitive therapy, compassion-focused therapy"]}, {"t": "Module 6 — Comparing schools and integration", "items": ["CBT and other schools: logotherapy, personality-oriented (reconstructive) psychotherapy, client-centred therapy — what differs", "Case reviews, final assessment, transition to supervision"]}, {"t": "Supervision · 6 months (weekly)", "items": ["Weekly supervision sessions on your own cases (material is anonymised and discussed in the group) · 24 sessions"]}],
         doc: { t: 'International certificate', d: '' },
         price: {
-          rows: [['Monthly', '300 AZN × 3 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
+          rows: [['Monthly', '100 AZN × 9 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -672,7 +672,7 @@ export const PROGRAMS = {
           d: 'Программу проводит RAGIMOFF; успешно завершившие обучение получают сертификат International Psychotherapy Association. Подлинность сертификата можно проверить по QR-коду на нём или на сайте ассоциации (intpas.com).'
         },
         price: {
-          rows: [['Помесячно', '300 AZN × 3 месяца'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
+          rows: [['Помесячно', '100 AZN × 9 месяцев'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -709,7 +709,7 @@ export const PROGRAMS = {
           d: 'Proqramı RAGIMOFF keçirir; uğurla bitirən iştirakçılar International Psychotherapy Association sertifikatını alır. Sertifikatın həqiqiliyini üzərindəki QR-kodla və ya assosiasiyanın saytında (intpas.com) yoxlamaq olar.'
         },
         price: {
-          rows: [['Aylıq ödəniş', '300 AZN × 3 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
+          rows: [['Aylıq ödəniş', '100 AZN × 9 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -746,7 +746,7 @@ export const PROGRAMS = {
           d: 'The programme is run by RAGIMOFF; graduates receive a certificate of the International Psychotherapy Association. Its authenticity can be checked with the QR code on it or on the association’s website (intpas.com).'
         },
         price: {
-          rows: [['Monthly', '300 AZN × 3 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
+          rows: [['Monthly', '100 AZN × 9 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
           note: ''
         },
         faq: []
@@ -795,7 +795,7 @@ export const PROGRAMS = {
           d: 'Программу проводит RAGIMOFF; успешно завершившие обучение получают сертификат International Psychotherapy Association. Подлинность сертификата можно проверить по QR-коду на нём или на сайте ассоциации (intpas.com).'
         },
         price: {
-          rows: [['Помесячно', '300 AZN × 3 месяца'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
+          rows: [['Помесячно', '100 AZN × 9 месяцев'], ['Единовременно (3 месяца обучения + 6 месяцев супервизии)', '800 AZN']],
           note: 'Цена одинакова очно и онлайн.'
         },
         faq: []
@@ -836,7 +836,7 @@ export const PROGRAMS = {
           d: 'Proqramı RAGIMOFF keçirir; uğurla bitirən iştirakçılar International Psychotherapy Association sertifikatını alır. Sertifikatın həqiqiliyini üzərindəki QR-kodla və ya assosiasiyanın saytında (intpas.com) yoxlamaq olar.'
         },
         price: {
-          rows: [['Aylıq ödəniş', '300 AZN × 3 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
+          rows: [['Aylıq ödəniş', '100 AZN × 9 ay'], ['Birdəfəlik ödəniş (3 ay təhsil + 6 ay superviziya)', '800 AZN']],
           note: 'Əyani və onlayn üçün qiymət eynidir.'
         },
         faq: []
@@ -877,7 +877,7 @@ export const PROGRAMS = {
           d: 'The programme is run by RAGIMOFF; graduates receive a certificate of the International Psychotherapy Association. Its authenticity can be checked with the QR code on it or on the association’s website (intpas.com).'
         },
         price: {
-          rows: [['Monthly', '300 AZN × 3 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
+          rows: [['Monthly', '100 AZN × 9 months'], ['Paid at once (3 months of training + 6 months of supervision)', '800 AZN']],
           note: 'The price is the same in person and online.'
         },
         faq: []

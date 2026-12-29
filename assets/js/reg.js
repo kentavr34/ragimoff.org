@@ -2,7 +2,7 @@
    Отправка: заявка на api.ragimoff.org/api/training-reg, затем своя страница оплаты: перевод на карту или счёт и чек боту (без ePoint — слово Кенана 27.12.2026).
    Слово Кенана 10.12.2026: опция, которая сформирована на форме, она же и уходит на оплату; цифры сайта и ePoint совпадают;
    два модуля семейной терапии — отдельные программы; корпоративный тренинг — у каждой программы свои часы (минимум 6), цена видна. */
-import { phoneFull, PHONE_HINT } from './phone.js?v=12290358';
+import { phoneFull, PHONE_HINT } from './phone.js?v=12290510';
 const API = 'https://api.ragimoff.org';
 const WA = 'https://wa.me/994702200376';
 const RATE = { one: { online: 100, offline: 150 }, both: { online: 150, offline: 200 } };          /* AZN за час, слово владельца 08.11 */
@@ -17,7 +17,7 @@ const CORP_RATE = { online: 100, offline: 150 }, CORP_MIN = 6, CORP_H = [6, 12, 
 /* СВОЯ РАССРОЧКА (слово Кенана 23–24.12.2026): клиент сам выбирает срок, первый взнос платит сразу через ePoint любой картой, дальше раз в месяц
    по личной ссылке; напоминает сервер (/opt/ragimoff-api, taksit_core.py). Цена: предоплата +10 % за каждый год срока, вверх до сотни.
    Решает сервер (/api/taksit/options): закрыта или программы в ответе нет — остаётся прежняя рассрочка банка. «Практикум» — цены Кенана 24.12.2026: 3300 / 3600 / 3800 / 3900. */
-const TK_BASE = { 0: 3800, 1: 6000 }, TK_TERMS = [6, 12, 18, 24], TK_SHORT = { months: 3, total: 900, first: 300, monthly: 300 }, TK_PRAK = [[6, 3300], [12, 3600], [18, 3800], [24, 3900]].map(([m, t]) => { const x = Math.floor(t / m); return { months: m, total: t, first: x + t - x * m, monthly: x }; });
+const TK_BASE = { 0: 3800, 1: 6000 }, TK_TERMS = [6, 12, 18, 24], TK_SHORT = { months: 9, total: 900, first: 100, monthly: 100 }  /* 9 × 100: слово Кенана 29.12.2026 */, TK_PRAK = [[6, 3300], [12, 3600], [18, 3800], [24, 3900]].map(([m, t]) => { const x = Math.floor(t / m); return { months: m, total: t, first: x + t - x * m, monthly: x }; });
 const tkOpt = (b, m) => { const t = Math.ceil(b * (120 + m) / 12000) * 100, x = Math.floor(t / m); return { months: m, total: t, first: x + t - x * m, monthly: x }; };
 const tkSrv = {};                                                                                     /* ответ сервера по коду программы: список сроков или null */
 const L3 = {
