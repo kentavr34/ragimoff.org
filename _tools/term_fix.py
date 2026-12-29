@@ -145,7 +145,8 @@ BASE = {
         ("(TSSP)", "(PTSP)"),
         ("premenstrual disforik sindrom", "premenstrual disforik pozuntu"), ("Premenstrual disforik sindrom", "Premenstrual disforik pozuntu"),
         ("Bədənin Qoxusu Pozuntu", "Qoxu Pozuntu"), ("Bədənin qoxusu pozuntu", "Qoxu pozuntu"), ("bədənin qoxusu pozuntu", "qoxu pozuntu"),
-        ("identikliyin formalaşması", "şəxsiyyət kimliyinin formalaşması"),     # Klinik v26: возврат исходного текста
+        # 29.12.2026 отменено: ("identikliyin formalaşması" → "şəxsiyyət kimliyinin formalaşması", Klinik v26) — в базе истины
+        # с AZ_X3zzzn (B15552, замечание Qwen) стоит «identikliyin formalaşması», как в названии «Dissosiativ identiklik pozuntusu»
         ("Sosial İştirakın Məhdudlaşdırılması Pozuntusu", "Dezinhibə Olunmuş Sosial Qatılma Pozuntusu"),   # DSED 6B45 ≈ medium
         ("sado-mazoxizm", "sadomazoxizm"),                              # XBT-10 AZ F65.5 Sadomazoxizm
         ("Mani-depressiv", "Manik-depressiv"),                          # manik-depressiv (Klinik, серия)
