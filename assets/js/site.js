@@ -1,15 +1,15 @@
 /* test/11 — главная: отрисовка из content.js, герой на кадрах, лента программ, книги в объёме, мифы, меню. */
-import { initTop } from './totop.js?v=12300544';
-import { T, LINKS3 as LINKS } from './content.js?v=12300544';
-import { regRender, regOpen } from './reg.js?v=12300544';
-import { initLight } from './light.js?v=12300544';
-import { initStats } from './stats.js?v=12300544';
-import { initApp } from './app.js?v=12300544';
-import { initAlign } from './align.js?v=12300544';
-import { initSeo, switchLang } from './seo.js?v=12300544';
-import { initCartIcon } from './cart.js?v=12300544';
-import { initMarks } from './bookmarks.js?v=12300544';
-import { EDU } from './cal.js?v=12300544';
+import { initTop } from './totop.js?v=12300748';
+import { T, LINKS3 as LINKS } from './content.js?v=12300748';
+import { regRender, regOpen } from './reg.js?v=12300748';
+import { initLight } from './light.js?v=12300748';
+import { initStats } from './stats.js?v=12300748';
+import { initApp } from './app.js?v=12300748';
+import { initAlign } from './align.js?v=12300748';
+import { initSeo, switchLang } from './seo.js?v=12300748';
+import { initCartIcon } from './cart.js?v=12300748';
+import { initMarks } from './bookmarks.js?v=12300748';
+import { EDU } from './cal.js?v=12300748';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,7 +40,7 @@ function render() {
     { k: 'corp', href: L.corp || 'corporate.html', sub: t.corp.t.map(x => [L.corp, x]) },
     /* 19.12.2026 (слово Кенана): «Тесты» — вход в личный кабинет; «Веб-услуги» — студия Rokki & Mikki (/game/) */
     { k: 'tests', href: '/kabinet/', sub: [] },
-    { k: 'web', href: '/game/', sub: [['/game/#sites', t.nav.webSites], ['/game/#games', t.nav.webGames], ['/game/#worlds', t.nav.webStyles], ['/game/#contact', t.nav.webContact]] },
+    { k: 'web', href: '/game/', sub: [['/game/#myfinance', 'MyFinance'], ['/game/#sites', t.nav.webSites], ['/game/#games', t.nav.webGames], ['/game/#worlds', t.nav.webStyles], ['/game/#contact', t.nav.webContact]] },
   ];
   $('#nav').innerHTML = groups.map(g => `<div class="nav__i"><a class="nav__l" href="${g.href}"${g.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(t.nav[g.k])}${g.sub.length ? CHEV : ''}</a>${g.sub.length ? `<div class="nav__dd">${g.sub.map(s => `<a href="${s[0]}">${esc(s[1])}</a>`).join('')}</div>` : ''}</div>`).join('');
   $('#mobIn').innerHTML = groups.map(g => `<div class="mob__g"><div class="mob__row"><a class="mob__big" href="${g.href}"${g.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(t.nav[g.k])}</a>${g.sub.length ? `<button class="mob__tog" type="button" aria-label="+">${CHEV.replace('<svg', '<svg width="14" height="14"')}</button>` : ''}</div>${g.sub.length ? `<div class="mob__sub">${g.sub.map(s => `<a href="${s[0]}">${esc(s[1])}</a>`).join('')}</div>` : ''}</div>`).join('');

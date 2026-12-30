@@ -1,10 +1,10 @@
 /* Страница «Обучение» (education.html, слово Кенана 10.12.2026): расписание 2027 года и все программы.
    Пункт меню «Обучение» ведёт сюда. Данные программ — programs.js, расписание — cal.js, форма — reg.js. */
-import { PROGRAMS } from './programs.js?v=12300544';
-import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12300544';
-import { renderCal, EDU, calGroups } from './cal.js?v=12300544';
-import { regRender, regOpen } from './reg.js?v=12300544';
-import { artMosaic } from './blocks.js?v=12300544';
+import { PROGRAMS } from './programs.js?v=12300748';
+import { initChrome, esc, ARR, progUrl } from './chrome.js?v=12300748';
+import { renderCal, EDU, calGroups } from './cal.js?v=12300748';
+import { regRender, regOpen } from './reg.js?v=12300748';
+import { artMosaic } from './blocks.js?v=12300748';
 
 const $ = s => document.querySelector(s);
 const FACT = [0, 3, 4];   /* в карточке: длительность, начало, документ (порядок facts одинаков у всех программ) */
