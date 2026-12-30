@@ -3,8 +3,8 @@
    собирает _tools/build_library.py. Новая книга или язык не требуют новых страниц.
    Как в прежней читалке: одна глава на экране, листание кнопками, клавишами ←/→ и свайпом, оглавление, размер шрифта,
    сноски во всплывающем окне, место чтения запоминается. Рама (шапка, темы, язык) — chrome.js, стили — site.css (раздел RDR). */
-import { initChrome, esc } from './chrome.js?v=12300215';
-import { marks, markAdd, markDel, markBack, onMarks, lastOf, lastSet, openPanel, setPanel, TX, ICO } from './bookmarks.js?v=12300215';
+import { initChrome, esc } from './chrome.js?v=12300544';
+import { marks, markAdd, markDel, markBack, onMarks, lastOf, lastSet, openPanel, setPanel, TX, ICO } from './bookmarks.js?v=12300544';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = '11121146', q = new URLSearchParams(((window.__Q || '').replace(/^[?]/, '') + '&' + location.search.slice(1))), bid = (q.get('b') || '').replace(/[^\w-]/g, '');
@@ -309,16 +309,19 @@ function blockOf(r) {
 function toPlace(r) {
   const el = blockOf(r); if (!el || !(r.i > 0 || r.f > 0)) return false; dq = Date.now() + 600;
   const m = { el, f: r.f || 0, d: 0 }, go = () => { if (el.getBoundingClientRect().height) toLine(m); };
-  go(); const y = scrollY; setTimeout(() => { if (Math.abs(scrollY - y) < 4) go(); progress(); }, 300);   /* шрифт и картинки догрузились */
+  /* 30.12.2026: при первом открытии шрифт книги догружается уже после перехода и текст сдвигается: возвращаемся к абзацу, пока читатель сам не коснулся экрана */
+  let own = false; const ev = ['touchstart', 'pointerdown', 'wheel', 'keydown'], stop = () => { own = true; ev.forEach(n => removeEventListener(n, stop, true)); }; ev.forEach(n => addEventListener(n, stop, { capture: true, passive: true }));
+  const again = () => { if (own || !el.isConnected) return; dq = Date.now() + 600; go(); progress(); };
+  go(); [120, 350, 900, 1800].forEach(ms => setTimeout(again, ms)); setTimeout(stop, 1900); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(again));
   return true;
 }
 const chapOf = r => (r.p && idxById(r.p)) || (+r.c || 0);
 /* запомнить место: после остановки прокрутки и при сворачивании приложения */
-let lastT = 0;
-const keepPlace = () => { const r = B && hereRec(); if (r) lastSet(r); };
-addEventListener('scroll', () => { clearTimeout(lastT); lastT = setTimeout(() => { keepPlace(); markState(); }, 400); }, { passive: true });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepPlace(); });
-addEventListener('pagehide', keepPlace);
+let lastT = 0, moved = false;   /* moved — листали после последней записи; при сворачивании без листания место не перемеряем */
+const keepPlace = () => { const r = B && hereRec(); if (r) { lastSet(r); moved = false; } };
+addEventListener('scroll', () => { moved = true; clearTimeout(lastT); lastT = setTimeout(() => { keepPlace(); markState(); }, 400); }, { passive: true });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && moved) keepPlace(); });
+addEventListener('pagehide', () => { if (moved) keepPlace(); });
 
 /* закладки этой главы, видимые сейчас на экране */
 const mine = () => marks().filter(m => m.b === bid && m.l === lang && chapOf(m) === cur);
